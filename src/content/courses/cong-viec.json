@@ -48,14 +48,14 @@
       ],
       "images": [
         {
-          "src": "../../assets/lessons/cs-tu-vung.png",
-          "alt": "Từ vựng nơi làm việc: colleague, department, kèm ví dụ và câu hỏi luyện nói",
-          "caption": "Từ vựng đúng với chủ đề, kèm ví dụ để hiểu và thực hành ngay"
+          "src": "../../assets/lessons/cs-tinh-huong.png",
+          "alt": "Small talk ở máy pha cà phê: hội thoại giữa Huy và Anna, kèm các cụm từ How's your first day going, So far so good",
+          "caption": "Học các từ/cụm từ từ tình huống thật"
         },
         {
-          "src": "../../assets/lessons/cs-mau-cau.png",
-          "alt": "Mẫu câu dùng ngay: I work in the … department, I'm in charge of …, I joined …",
-          "caption": "Mẫu câu thực tế kèm ví dụ, áp dụng ngay"
+          "src": "../../assets/lessons/cs-thuc-hanh.png",
+          "alt": "Practice A: trả lời câu hỏi về Anna theo mẫu câu She's in charge of …, and she reports to …",
+          "caption": "Thực hành nói ngay với các mẫu câu dễ áp dụng"
         },
         {
           "src": "../../assets/lessons/cs-phat-am-l-r.png",
@@ -63,9 +63,9 @@
           "caption": "Phân biệt các cặp âm dễ nhầm lẫn với hướng dẫn chi tiết"
         },
         {
-          "src": "../../assets/lessons/cs-speaking.png",
-          "alt": "Nói theo chủ đề: giới thiệu bản thân với đồng nghiệp mới",
-          "caption": "Luyện nói theo tình huống thực tế nơi làm việc"
+          "src": "../../assets/lessons/cs-chu-de.png",
+          "alt": "Speaking questions: Talk about your work life, chủ đề nói về công ty của bạn kèm mẫu câu và câu trả lời mẫu",
+          "caption": "Luyện nói theo chủ đề thực tế trong công việc"
         }
       ]
     }

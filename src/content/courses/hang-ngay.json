@@ -48,14 +48,14 @@
       ],
       "images": [
         {
-          "src": "../../assets/lessons/mau-cau.png",
-          "alt": "Mẫu câu dùng ngay: Useful Chunks và Speaking Structures",
-          "caption": "Mẫu câu thực tế kèm ví dụ, áp dụng ngay"
+          "src": "../../assets/lessons/hn-tinh-huong.png",
+          "alt": "Tình huống Nam's lifestyle change: đoạn Before & After kèm bảng Words & Phrases như used to, stay up late, cut down on",
+          "caption": "Học các từ/cụm từ từ tình huống thật"
         },
         {
-          "src": "../../assets/lessons/cum-tu-catch-up.png",
-          "alt": "Cụm từ thông dụng: catch up, kèm ví dụ và câu luyện nói",
-          "caption": "Từ vựng đúng với chủ đề, kèm ví dụ để hiểu và thực hành ngay"
+          "src": "../../assets/lessons/hn-thuc-hanh.png",
+          "alt": "Practice: trả lời câu hỏi bằng mẫu câu gợi ý như I used to …, but now I …",
+          "caption": "Thực hành nói ngay với các mẫu câu dễ áp dụng"
         },
         {
           "src": "../../assets/lessons/phat-am-i.png",
@@ -63,9 +63,9 @@
           "caption": "Phân biệt các cặp âm dễ nhầm lẫn với hướng dẫn chi tiết"
         },
         {
-          "src": "../../assets/lessons/speaking-friend.png",
-          "alt": "Nói theo chủ đề: kể về một người bạn thân",
-          "caption": "Thực hành nói ngay với những topic nhỏ"
+          "src": "../../assets/lessons/hn-chu-de.png",
+          "alt": "Speaking topic: Healthy habits and bad habits, câu hỏi kèm mẫu câu và cụm từ nên dùng",
+          "caption": "Luyện nói theo chủ đề thực tế"
         }
       ]
     },
