@@ -1,0 +1,83 @@
+# Kế hoạch từ khóa SEO – Blog tienganhevad.com
+
+File này do scheduled task "SEO – viết bài blog" đọc và cập nhật mỗi lần chạy.
+- Mỗi lần chạy: lấy 1 dòng `- [ ]` đầu tiên theo VÒNG XOAY nhóm (xem "Lượt tiếp theo"), viết bài, đổi thành `- [x]` kèm slug và ngày.
+- Được thêm từ khóa mới vào cuối nhóm phù hợp (tối đa 3 dòng mỗi lần chạy), không xoá dòng của người khác.
+- Không viết trùng ý với bài đã có (xem src/content/blog).
+
+Lượt tiếp theo: A
+
+## Vòng xoay nhóm (lặp lại theo thứ tự)
+A → B → A → C → A → D → B → E → A → F → C → G → (quay lại A)
+(Nhóm A nhiều lượt nhất vì lượng tìm kiếm lớn nhất.)
+
+## A. Người học tiếng Anh – "Câu này tiếng Anh nói sao?" (CTA: /quatang, /testdauvao)
+- [x] không sao đâu tiếng anh → khong-sao-dau-tieng-anh (2026-12-01)
+- [x] bạn làm nghề gì tiếng anh → ban-lam-nghe-gi-tieng-anh (2026-12-01)
+- [ ] cố lên tiếng anh nói sao
+- [ ] tùy bạn tiếng anh là gì
+- [ ] nói "đợi chút" bằng tiếng anh lịch sự
+- [ ] cảm ơn bằng tiếng anh thay cho thank you
+- [ ] xin lỗi tiếng anh ngoài sorry
+- [ ] hẹn gặp lại tiếng anh tự nhiên
+- [ ] khen ai đó bằng tiếng anh
+- [ ] từ chối khéo bằng tiếng anh
+- [ ] "ăn cơm chưa" tiếng anh nói sao
+- [ ] chúc ngủ ngon tiếng anh ngoài good night
+- [ ] hỏi đường bằng tiếng anh
+- [ ] gọi món ở nhà hàng bằng tiếng anh
+- [ ] small talk tiếng anh là gì, cách bắt chuyện
+
+## B. Lỗi người Việt hay mắc & phát âm (CTA: /quatang)
+- [x] ngữ điệu tiếng anh → ngu-dieu-tieng-anh (2026-12-01)
+- [ ] lỗi phát âm âm cuối của người việt
+- [ ] phân biệt /i:/ và /ɪ/ (ship – sheep)
+- [ ] cách phát âm th trong tiếng anh
+- [ ] trọng âm tiếng anh quy tắc dễ nhớ
+- [ ] nối âm trong tiếng anh
+- [ ] lỗi dịch word-by-word người việt hay mắc
+- [ ] "I very like" sai ở đâu
+- [ ] shadowing là gì, cách luyện nói
+
+## C. Người đi làm / tiếng Anh công sở (CTA: /khoa-hoc/cong-viec, /testdauvao)
+- [ ] mẫu câu tiếng anh trong cuộc họp
+- [ ] viết email tiếng anh xin nghỉ phép
+- [ ] giới thiệu bản thân bằng tiếng anh khi phỏng vấn
+- [ ] trả lời "tell me about yourself"
+- [ ] tiếng anh giao tiếp với khách hàng nước ngoài
+- [ ] cách nhắc deadline bằng tiếng anh lịch sự
+- [ ] tiếng anh cho nhân viên sales
+- [ ] small talk với sếp nước ngoài
+
+## D. Phụ huynh có con 6–18 tuổi (CTA: /quatang, /testdauvao, /lien-he)
+- [ ] con mất gốc tiếng anh phải làm sao
+- [ ] cách giúp con học tiếng anh tại nhà
+- [ ] nên cho con học tiếng anh online 1 kèm 1 không
+- [ ] lộ trình tiếng anh cho học sinh cấp 2
+- [ ] ôn thi tiếng anh vào lớp 10 cho con
+- [ ] con ngại nói tiếng anh phải làm sao
+- [ ] chọn gia sư tiếng anh cho con cần lưu ý gì
+
+## E. Giáo viên / gia sư khởi nghiệp (CTA: /coaching-giao-vien)
+- [ ] cách tìm học viên dạy tiếng anh online
+- [ ] làm gia sư tiếng anh online cần gì
+- [ ] định giá học phí gia sư tiếng anh
+- [ ] xây kênh tiktok cho giáo viên tiếng anh
+- [ ] cách chốt học viên khi tư vấn
+- [ ] giáo viên tiếng anh freelance kiếm bao nhiêu
+
+## F. Đi nước ngoài: du lịch, định cư, du học (CTA: /khoa-hoc/ca-nhan-hoa, /testdauvao)
+- [ ] tiếng anh khi đi máy bay, ở sân bay
+- [ ] tiếng anh check-in khách sạn
+- [ ] tiếng anh cần biết khi mới sang mỹ
+- [ ] phỏng vấn visa mỹ bằng tiếng anh
+- [ ] tiếng anh cho người sắp định cư úc, canada
+- [ ] đi siêu thị ở mỹ nói tiếng anh thế nào
+
+## G. Ngành nghề đặc thù (CTA: /khoa-hoc/ca-nhan-hoa, /lien-he)
+- [ ] tiếng anh cho nghề nail ở mỹ
+- [ ] tiếng anh cho nhân viên nhà hàng, khách sạn
+- [ ] tiếng anh cho môi giới bất động sản
+- [ ] tiếng anh cho virtual assistant (VA) amazon
+- [ ] tiếng anh cho nhân viên spa
+- [ ] tiếng anh cho barista, pha chế
