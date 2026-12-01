@@ -63,4 +63,20 @@ const reviews = defineCollection({
     }),
 });
 
-export const collections = { courses, reviews };
+// Bài viết blog (SEO): file .md trong src/content/blog. Tên file = đường dẫn /blog/<tên-file>.
+const blog = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/blog' }),
+  schema: z.object({
+    title: z.string(),
+    // Mô tả hiện trên Google (khoảng 140–160 ký tự)
+    description: z.string(),
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    // Từ khóa chính của bài, dùng để theo dõi
+    keyword: z.string().default(''),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { courses, reviews, blog };

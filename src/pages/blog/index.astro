@@ -1,0 +1,36 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+---
+<Base title="Blog học tiếng Anh giao tiếp" description="Mẹo nói tiếng Anh tự nhiên như người bản xứ: câu này tiếng Anh nói sao, lỗi người Việt hay mắc, ngữ điệu, tiếng Anh công sở. Viết bởi Duy, 6 năm sống ở Mỹ.">
+  <PageHero title="Blog tiếng Anh thực tế" lead="Câu này tiếng Anh nói sao, lỗi người Việt hay mắc và cách nói tự nhiên như người bản xứ. Đọc 3 phút, dùng được ngay." />
+
+  <section class="wrap pb-16 sm:pb-24">
+    <a href="/quatang/" class="card mb-10 flex flex-col gap-4 bg-[linear-gradient(120deg,#102a5e,#2f6fe0)] p-6 transition hover:-translate-y-0.5 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <div>
+        <span class="chip !bg-gold/15 !text-gold">🎁 Quà tặng miễn phí</span>
+        <p class="mt-3 text-xl font-extrabold text-heading sm:text-2xl">Cẩm nang cải thiện ngữ điệu tiếng Anh</p>
+        <p class="mt-1 text-ink/80">5 quy tắc giúp bạn nói bớt "đều đều" + lịch luyện 7 ngày.</p>
+      </div>
+      <span class="btn btn-cta shrink-0">Nhận cẩm nang</span>
+    </a>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((p) => (
+        <a href={`/blog/${p.id}`} class="card group flex flex-col p-6 transition hover:-translate-y-1 hover:shadow-lift">
+          {p.data.tags[0] && <span class="chip self-start">{p.data.tags[0]}</span>}
+          <h2 class="mt-4 text-xl leading-snug group-hover:text-glow">{p.data.title}</h2>
+          <p class="mt-3 flex-1 text-[0.95rem] leading-relaxed text-ink/75">{p.data.description}</p>
+          <span class="mt-5 text-sm font-semibold text-glow">Đọc bài · {fmt(p.data.date)}</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>

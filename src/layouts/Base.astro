@@ -18,6 +18,7 @@ const fullTitle = title === site.name ? `${site.name} | ${site.tagline}` : `${ti
 const og = await getImage({ src: logo, width: 1200, format: 'png' });
 const icon = await getImage({ src: logo, width: 64, format: 'png' });
 const ogUrl = Astro.site ? new URL(og.src, Astro.site).href : og.src;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 
 const organization = {
   '@context': 'https://schema.org',
@@ -37,6 +38,8 @@ const jsonLd = [organization, ...schema];
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#091a3d" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="vi_VN" />
     <meta property="og:site_name" content={site.name} />

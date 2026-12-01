@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tienganhevad.com/sitemap-index.xml

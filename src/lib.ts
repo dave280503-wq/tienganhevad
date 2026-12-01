@@ -51,4 +51,5 @@ export const nav = [
   { href: '/danh-gia', label: 'Đánh giá' },
   { href: '/tim-khoa-hoc', label: 'Tìm khóa theo ngân sách' },
   { href: '/coaching-giao-vien', label: 'Coaching giáo viên' },
+  { href: '/blog', label: 'Blog' },
 ];
