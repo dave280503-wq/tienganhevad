@@ -16,7 +16,6 @@ interface Props { title: string; description?: string; schema?: object[]; }
 const { title, description = site.description, schema = [] } = Astro.props;
 const fullTitle = title === site.name ? `${site.name} | ${site.tagline}` : `${title} | ${site.name}`;
 const og = await getImage({ src: logo, width: 1200, format: 'png' });
-const icon = await getImage({ src: logo, width: 64, format: 'png' });
 const ogUrl = Astro.site ? new URL(og.src, Astro.site).href : og.src;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 
@@ -47,7 +46,10 @@ const jsonLd = [organization, ...schema];
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogUrl} />
     <meta name="twitter:card" content="summary" />
-    <link rel="icon" href={icon.src} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {jsonLd.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
     <ClientRouter />
   </head>
