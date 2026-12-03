@@ -5,7 +5,7 @@ File này do scheduled task "SEO – viết bài blog" đọc và cập nhật m
 - Được thêm từ khóa mới vào cuối nhóm phù hợp (tối đa 3 dòng mỗi lần chạy), không xoá dòng của người khác.
 - Không viết trùng ý với bài đã có (xem src/content/blog).
 
-Lượt tiếp theo: A
+Lượt tiếp theo: C
 
 ## Vòng xoay nhóm (lặp lại theo thứ tự)
 A → B → A → C → A → D → B → E → A → F → C → G → (quay lại A)
@@ -15,7 +15,7 @@ A → B → A → C → A → D → B → E → A → F → C → G → (quay l�
 - [x] không sao đâu tiếng anh → khong-sao-dau-tieng-anh (2026-12-01)
 - [x] bạn làm nghề gì tiếng anh → ban-lam-nghe-gi-tieng-anh (2026-12-01)
 - [x] cố lên tiếng anh nói sao → co-len-tieng-anh (2026-12-02)
-- [ ] tùy bạn tiếng anh là gì
+- [x] tùy bạn tiếng anh là gì → tuy-ban-tieng-anh (2026-12-03)
 - [ ] nói "đợi chút" bằng tiếng anh lịch sự
 - [ ] cảm ơn bằng tiếng anh thay cho thank you
 - [ ] xin lỗi tiếng anh ngoài sorry
