@@ -1,6 +1,8 @@
 {
   "title": "Coaching giáo viên 1-1",
   "lead": "Dành cho giáo viên và gia sư muốn kinh doanh từ chính dịch vụ dạy học của mình.",
+  "_videoNote": "Có video thì điền src (file trong public/videos) và poster. Để src trống thì trang hiện khung chờ video.",
+  "video": { "src": "", "poster": "", "caption": "" },
   "promises": [
     "To-do list mỗi ngày",
     "Cam kết kiếm được học viên",
