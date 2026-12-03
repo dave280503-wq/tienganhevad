@@ -5,9 +5,7 @@ import Base from '../../layouts/Base.astro';
 import PriceDrop from '../../components/PriceDrop.astro';
 import VideoCard from '../../components/VideoCard.astro';
 import { priceLabel, ctaHref, ctaExternal } from '../../lib';
-import appOverview from '../../assets/software/tong-quan.png';
-import appSchedule from '../../assets/software/lich-hoc.png';
-import appNotes from '../../assets/software/luu-y-thong-ke.png';
+import { appShots } from '../../software';
 
 export async function getStaticPaths() {
   const courses = (await getCollection('courses')).sort((a, b) => a.data.order - b.data.order);
@@ -25,11 +23,6 @@ const hasOutcome = c.outcome.length > 0;
 const multiPhase = c.roadmap.length > 1;
 const cta = { href: ctaHref, target: ctaExternal ? '_blank' : undefined, rel: ctaExternal ? 'noopener' : undefined };
 
-const appShots = [
-  { src: appOverview, alt: 'Trang tổng quan: buổi học sắp tới, tiến độ và feedback mới' },
-  { src: appSchedule, alt: 'Lịch học theo tuần, bấm vào buổi học để mở link Teams' },
-  { src: appNotes, alt: 'Lưu ý của giáo viên, tài liệu học và thống kê buổi học' },
-];
 const zoomed = await Promise.all(appShots.map((s) => getImage({ src: s.src, width: 1600 })));
 // Ảnh minh họa trong lộ trình: bản phóng to giữ nguyên kích thước gốc
 const phaseZoom = await Promise.all(
@@ -40,6 +33,7 @@ const appFeatures = [
   'Nhận tài liệu, nộp bài tập về nhà',
   'Nghe lại feedback ghi âm của giáo viên cho từng bài',
   'Theo dõi số buổi đã học và tiến độ khóa',
+  'Lưu từ vựng, ôn tập mỗi ngày và xếp hạng cùng các bạn học',
 ];
 const check = 'M5 12l5 5L20 7';
 ---
@@ -214,7 +208,7 @@ const check = 'M5 12l5 5L20 7';
               ))}
             </ul>
           </div>
-          <div class="grid grid-cols-2 gap-3">
+          <div class="grid grid-cols-2 items-start gap-3">
             {appShots.map((shot, i) => (
               <button type="button" data-zoom={zoomed[i].src} data-alt={shot.alt} aria-label={`Phóng to ảnh: ${shot.alt}`}
                 class={`group overflow-hidden rounded-2xl bg-white ring-1 ring-white/20 transition hover:ring-[#8fc0ff] ${i === 0 ? 'col-span-2' : ''}`}>

@@ -8,9 +8,7 @@ import VideoCard from '../components/VideoCard.astro';
 import coaching from '../content/coaching.json';
 import founder from '../content/founder.json';
 import { ctaHref, ctaExternal, vnd } from '../lib';
-import appOverview from '../assets/software/tong-quan.png';
-import appSchedule from '../assets/software/lich-hoc.png';
-import appNotes from '../assets/software/luu-y-thong-ke.png';
+import { appShots } from '../software';
 import duyTeaching from '../assets/founder/duy-teaching.jpg';
 
 const cta = { href: ctaHref, target: ctaExternal ? '_blank' : undefined, rel: ctaExternal ? 'noopener' : undefined };
@@ -18,11 +16,6 @@ const check = 'M5 12l5 5L20 7';
 const cross = 'M6 6l12 12M18 6L6 18';
 const hasVideo = Boolean(coaching.video?.src);
 
-const appShots = [
-  { src: appOverview, alt: 'Trang tổng quan: buổi học sắp tới, tiến độ và feedback mới' },
-  { src: appSchedule, alt: 'Lịch học theo tuần của lớp' },
-  { src: appNotes, alt: 'Lưu ý của giáo viên, tài liệu và thống kê buổi học' },
-];
 const zoomed = await Promise.all(appShots.map((s) => getImage({ src: s.src, width: 1600 })));
 
 // Thứ tự trong coaching.json: blueprint, live, daily, tools, software, refund, presence, script, scale
@@ -169,7 +162,7 @@ const priceLine = `${vnd(coaching.price)} ${coaching.priceUnit}`;
               <p class="mt-3 text-lg text-ink/80">{software.text} Đây là phần mềm Evad English đang dùng cho chính các lớp của mình.</p>
               <p class="mt-6 text-sm text-ink/60">Bấm vào ảnh để xem rõ.</p>
             </div>
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-2 items-start gap-3">
               {appShots.map((shot, i) => (
                 <button type="button" data-zoom={zoomed[i].src} data-alt={shot.alt} aria-label={`Phóng to ảnh: ${shot.alt}`}
                   class:list={['group overflow-hidden rounded-2xl bg-white ring-1 ring-white/20 transition hover:ring-glow', i === 0 && 'col-span-2']}>
