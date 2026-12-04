@@ -5,7 +5,7 @@ File này do scheduled task "SEO – viết bài blog" đọc và cập nhật m
 - Được thêm từ khóa mới vào cuối nhóm phù hợp (tối đa 3 dòng mỗi lần chạy), không xoá dòng của người khác.
 - Không viết trùng ý với bài đã có (xem src/content/blog).
 
-Lượt tiếp theo: D
+Lượt tiếp theo: B
 
 ## Vòng xoay nhóm (lặp lại theo thứ tự)
 A → B → A → C → A → D → B → E → A → F → C → G → (quay lại A)
@@ -50,7 +50,7 @@ A → B → A → C → A → D → B → E → A → F → C → G → (quay l�
 - [ ] small talk với sếp nước ngoài
 
 ## D. Phụ huynh có con 6–18 tuổi (CTA: /quatang, /testdauvao, /lien-he)
-- [ ] con mất gốc tiếng anh phải làm sao
+- [x] con mất gốc tiếng anh phải làm sao → con-mat-goc-tieng-anh (2026-12-04)
 - [ ] cách giúp con học tiếng anh tại nhà
 - [ ] nên cho con học tiếng anh online 1 kèm 1 không
 - [ ] lộ trình tiếng anh cho học sinh cấp 2
