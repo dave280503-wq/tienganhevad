@@ -115,7 +115,7 @@ import { ctaHref, ctaExternal } from '../lib';
   .dai-fab:hover { transform: translateY(-3px) rotate(-3deg); }
   .dai-fab:focus-visible, .dai-tip button:focus-visible, .dai-card :focus-visible { outline: 3px solid #fbcf6e; outline-offset: 3px; }
   :global(.dai-duy) { display: block; }
-  .dai-tip { position: absolute; left: 92px; top: 18px; display: flex; align-items: center; gap: 2px; background: var(--paper); color: var(--ink); border-radius: 6px; box-shadow: 4px 4px 0 rgb(0 0 0 / 0.25); transform: rotate(-2deg); white-space: nowrap; animation: daiPop .5s ease-out .6s both; }
+  .dai-tip { position: absolute; left: 92px; top: -18px; display: flex; align-items: center; gap: 2px; background: var(--paper); color: var(--ink); border-radius: 6px; box-shadow: 4px 4px 0 rgb(0 0 0 / 0.25); transform: rotate(-2deg); white-space: nowrap; animation: daiPop .5s ease-out .6s both; }
   .dai-tip-text { border: 0; background: none; color: inherit; font: 800 17px/1 inherit; font-family: inherit; padding: 12px 4px 12px 16px; cursor: pointer; }
   .dai-tip-x { border: 0; background: #efe6d6; color: #6a5e54; width: 22px; height: 22px; border-radius: 50%; margin-right: 8px; font: 700 15px/1 system-ui, sans-serif; cursor: pointer; display: grid; place-items: center; }
   .dai[data-open="true"] .dai-tip { display: none; }
@@ -141,8 +141,8 @@ import { ctaHref, ctaExternal } from '../lib';
   @media (max-width: 767px) {
     .dai { left: 12px; top: 110px; }
     .dai-fab { width: 62px; height: 62px; }
-    .dai-tip { left: 76px; top: 12px; }
-    .dai-tip-text { font-size: 15px; padding: 10px 4px 10px 14px; }
+    .dai-tip { left: 68px; top: -10px; }
+    .dai-tip-text { font-size: 14px; padding: 8px 4px 8px 12px; }
     .dai-card { top: 76px; max-height: calc(100dvh - 290px); }
   }
   @media (prefers-reduced-motion: reduce) { .dai-fab, .dai-tip, .dai-card { animation: none; } }
