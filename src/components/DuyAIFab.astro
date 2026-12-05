@@ -104,6 +104,7 @@ import { ctaHref, ctaExternal } from '../lib';
     <p class="dai-note">Duy AI có sẵn trong web lớp học của học viên Evad English, dùng được trên điện thoại và máy tính.</p>
     <div class="dai-actions">
       <a class="dai-cta" href={ctaHref} target={ctaExternal ? '_blank' : undefined} rel={ctaExternal ? 'noopener' : undefined}>Đăng ký học để dùng Duy AI</a>
+      <a class="dai-cta dai-cta2" href={ctaHref} target={ctaExternal ? '_blank' : undefined} rel={ctaExternal ? 'noopener' : undefined}>Đăng ký sử dụng Duy AI</a>
       <a class="dai-more" href="/#duy-ai" data-dai-more>Xem chi tiết</a>
     </div>
   </section>
@@ -135,7 +136,10 @@ import { ctaHref, ctaExternal } from '../lib';
   .dai-actions { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
   .dai-cta { flex: 1 1 auto; text-align: center; background: #fbcf6e; color: #061330 !important; font-weight: 800; font-size: 15px; padding: 12px 16px; border-radius: 999px; text-decoration: none; }
   .dai-cta:hover { background: #f5bf4a; }
-  .dai-more { font-weight: 700; font-size: 15px; color: var(--blue) !important; padding: 12px 6px; }
+  .dai-cta { flex-basis: 100%; }
+  .dai-cta2 { background: var(--blue); color: #fff !important; }
+  .dai-cta2:hover { background: #2559b0; }
+  .dai-more { margin: 0 auto; font-weight: 700; font-size: 15px; color: var(--blue) !important; padding: 12px 6px; }
   @keyframes daiBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
   @keyframes daiPop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; } }
   @media (max-width: 767px) {
