@@ -4,6 +4,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PriceDrop from '../../components/PriceDrop.astro';
 import VideoCard from '../../components/VideoCard.astro';
+import DuyAI from '../../components/DuyAI.astro';
 import { priceLabel, ctaHref, ctaExternal } from '../../lib';
 import { appShots } from '../../software';
 
@@ -186,6 +187,8 @@ const check = 'M5 12l5 5L20 7';
           )}
         </section>
       )}
+
+      <DuyAI />
 
       <section aria-labelledby="phan-mem" class="relative overflow-hidden rounded-[2.5rem] bg-[#091a3d] px-6 py-12 text-[#dfeaff] sm:px-12 sm:py-16">
         <div class="pointer-events-none absolute -left-24 bottom-0 size-80 rounded-full bg-[#2f6fe0]/30 blur-3xl" aria-hidden="true"></div>

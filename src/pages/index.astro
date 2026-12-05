@@ -9,6 +9,7 @@ import CourseRow from '../components/CourseRow.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import VideoCard from '../components/VideoCard.astro';
+import DuyAI from '../components/DuyAI.astro';
 import faq from '../content/faq.json';
 import site from '../content/site.json';
 import { ctaHref, ctaExternal } from '../lib';
@@ -198,6 +199,9 @@ const faqSchema = {
         </div>
       </div>
     </section>
+
+    <!-- Duy AI speaking buddy -->
+    <div class="wrap pb-16 sm:pb-24"><DuyAI /></div>
 
     <!-- Đánh giá: gọn trong một khối tối -->
     <section id="danh-gia" class="wrap pb-16 sm:pb-24" aria-labelledby="fb-title">

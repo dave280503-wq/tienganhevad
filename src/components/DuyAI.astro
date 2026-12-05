@@ -1,0 +1,62 @@
+---
+// Mục Duy AI speaking buddy: dùng ở trang chủ và trang từng khóa học.
+// Chữ lấy từ 3 ảnh giới thiệu Duy AI.
+import { Image, getImage } from 'astro:assets';
+import intro from '../assets/duy-ai/gioi-thieu.webp';
+import chat from '../assets/duy-ai/noi-chuyen.webp';
+import feedback from '../assets/duy-ai/feedback.webp';
+
+const shots = [
+  { src: intro, alt: 'Duy AI speaking buddy: luyện nói tiếng Anh mỗi ngày, kể cả khi không có buổi học' },
+  { src: chat, alt: 'Bấm mic và nói với Duy AI, chọn chủ đề: cảm xúc hôm nay, xin lời khuyên học tập, công việc, nói chuyện phiếm, luyện từ vựng, phát âm' },
+  { src: feedback, alt: 'Feedback của Duy AI: sửa từng câu, giải thích lỗi và lưu từ mới vào My vocabulary' },
+];
+const zoomed = await Promise.all(shots.map((s) => getImage({ src: s.src, width: 2000 })));
+
+const points = [
+  { title: 'Bấm mic và nói, không cần gõ', text: 'Duy AI nghe giọng bạn, trả lời bằng giọng đọc như người bản xứ và hỏi tiếp để bạn nói nhiều hơn.', icon: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3' },
+  { title: 'Nói xong, biết ngay mình sai ở đâu', text: 'Duy AI chỉ ra câu cần sửa, gợi ý cách nói tự nhiên hơn và lưu từ mới vào sổ từ vựng của bạn.', icon: 'M5 12l5 5L20 7' },
+  { title: 'Chọn chủ đề bạn thích', text: 'Cảm xúc hôm nay, xin lời khuyên học tập, công việc, nói chuyện phiếm, luyện từ vựng và phát âm.', icon: 'M3 10v4M7 7v10M11 4v16M15 8v8M19 11v2' },
+  { title: 'Luyện bất cứ lúc nào', text: 'Ngay trên web lớp học, trên điện thoại hay máy tính.', icon: 'M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2' },
+];
+---
+<section aria-labelledby="duy-ai" class="relative overflow-hidden rounded-[2.5rem] bg-[linear-gradient(135deg,#1f5fd6,#3170d6_55%,#2a63c9)] px-6 py-12 text-white sm:px-12 sm:py-16">
+  <div class="pointer-events-none absolute inset-0 opacity-[0.08] [background-image:repeating-linear-gradient(135deg,#fff_0_2px,transparent_2px_22px)]" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -right-24 -top-24 size-96 rounded-full bg-gold/25 blur-3xl" aria-hidden="true"></div>
+
+  <div class="relative grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:items-center">
+    <div>
+      <span class="inline-block -rotate-2 rounded-md bg-gold px-4 py-1.5 text-sm font-extrabold text-deep shadow-[0_10px_24px_-10px_rgb(0_0_0/0.5)]">Mới! Duy AI speaking buddy</span>
+      <h2 id="duy-ai" class="mt-6 text-3xl font-extrabold leading-tight !text-white sm:text-4xl lg:text-5xl">
+        Luyện nói tiếng Anh <span class="text-gold">mỗi ngày</span>, kể cả khi không có buổi học
+      </h2>
+      <p class="mt-5 text-lg leading-relaxed text-white/85">Học viên Evad English được trò chuyện với Duy AI ngay trên web lớp học: nói bằng giọng thật, AI nghe, trả lời và sửa lỗi cho bạn.</p>
+      <ul class="mt-8 grid gap-5 sm:grid-cols-2">
+        {points.map((p) => (
+          <li class="rounded-2xl bg-white/10 p-5 ring-1 ring-white/20 backdrop-blur-sm">
+            <span class="grid size-10 place-items-center rounded-xl bg-gold text-deep" aria-hidden="true">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d={p.icon} /></svg>
+            </span>
+            <p class="mt-3 font-extrabold text-white">{p.title}</p>
+            <p class="mt-1 text-sm leading-relaxed text-white/80">{p.text}</p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-8 inline-flex items-center gap-2 rounded-full bg-deep/30 px-4 py-2 text-sm font-bold text-white ring-1 ring-white/20">
+        <svg class="size-4 text-gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z" /></svg>
+        Có sẵn cho học viên các khóa học tại Evad English
+      </p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      {shots.map((shot, i) => (
+        <button type="button" data-zoom={zoomed[i].src} data-alt={shot.alt} aria-label={`Phóng to ảnh: ${shot.alt}`}
+          class:list={['group overflow-hidden rounded-2xl bg-white shadow-[0_24px_50px_-24px_rgb(0_0_0/0.6)] ring-1 ring-white/30 transition hover:ring-gold', i === 0 && 'col-span-2']}>
+          <Image src={shot.src} alt={shot.alt} widths={[480, 960, 1400]} sizes={i === 0 ? '(min-width: 1024px) 680px, 100vw' : '(min-width: 1024px) 340px, 50vw'}
+            class="block aspect-video h-auto w-full object-cover transition duration-500 group-hover:scale-[1.02]" loading="lazy" />
+        </button>
+      ))}
+      <p class="col-span-2 text-center text-sm text-white/70">Bấm vào ảnh để xem rõ.</p>
+    </div>
+  </div>
+</section>
