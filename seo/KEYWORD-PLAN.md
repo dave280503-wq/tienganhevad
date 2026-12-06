@@ -5,7 +5,7 @@ File này do scheduled task "SEO – viết bài blog" đọc và cập nhật m
 - Được thêm từ khóa mới vào cuối nhóm phù hợp (tối đa 3 dòng mỗi lần chạy), không xoá dòng của người khác.
 - Không viết trùng ý với bài đã có (xem src/content/blog).
 
-Lượt tiếp theo: F
+Lượt tiếp theo: C
 
 ## Vòng xoay nhóm (lặp lại theo thứ tự)
 A → B → A → C → A → D → B → E → A → F → C → G → (quay lại A)
@@ -67,7 +67,7 @@ A → B → A → C → A → D → B → E → A → F → C → G → (quay l�
 - [ ] giáo viên tiếng anh freelance kiếm bao nhiêu
 
 ## F. Đi nước ngoài: du lịch, định cư, du học (CTA: /khoa-hoc/ca-nhan-hoa, /testdauvao)
-- [ ] tiếng anh khi đi máy bay, ở sân bay
+- [x] tiếng anh khi đi máy bay, ở sân bay → tieng-anh-o-san-bay (2026-12-06)
 - [ ] tiếng anh check-in khách sạn
 - [ ] tiếng anh cần biết khi mới sang mỹ
 - [ ] phỏng vấn visa mỹ bằng tiếng anh
