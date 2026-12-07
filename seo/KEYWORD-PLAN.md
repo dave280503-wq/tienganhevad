@@ -5,7 +5,7 @@ File này do scheduled task "SEO – viết bài blog" đọc và cập nhật m
 - Được thêm từ khóa mới vào cuối nhóm phù hợp (tối đa 3 dòng mỗi lần chạy), không xoá dòng của người khác.
 - Không viết trùng ý với bài đã có (xem src/content/blog).
 
-Lượt tiếp theo: C
+Lượt tiếp theo: G
 
 ## Vòng xoay nhóm (lặp lại theo thứ tự)
 A → B → A → C → A → D → B → E → A → F → C → G → (quay lại A)
@@ -41,7 +41,7 @@ A → B → A → C → A → D → B → E → A → F → C → G → (quay l�
 
 ## C. Người đi làm / tiếng Anh công sở (CTA: /khoa-hoc/cong-viec, /testdauvao)
 - [x] mẫu câu tiếng anh trong cuộc họp → mau-cau-tieng-anh-trong-cuoc-hop (2026-12-03)
-- [ ] viết email tiếng anh xin nghỉ phép
+- [x] viết email tiếng anh xin nghỉ phép → email-xin-nghi-phep-tieng-anh (2026-12-07)
 - [ ] giới thiệu bản thân bằng tiếng anh khi phỏng vấn
 - [ ] trả lời "tell me about yourself"
 - [ ] tiếng anh giao tiếp với khách hàng nước ngoài
