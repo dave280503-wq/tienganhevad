@@ -5,7 +5,7 @@ File này do scheduled task "SEO – viết bài blog" đọc và cập nhật m
 - Được thêm từ khóa mới vào cuối nhóm phù hợp (tối đa 3 dòng mỗi lần chạy), không xoá dòng của người khác.
 - Không viết trùng ý với bài đã có (xem src/content/blog).
 
-Lượt tiếp theo: G
+Lượt tiếp theo: A
 
 ## Vòng xoay nhóm (lặp lại theo thứ tự)
 A → B → A → C → A → D → B → E → A → F → C → G → (quay lại A)
@@ -75,7 +75,7 @@ A → B → A → C → A → D → B → E → A → F → C → G → (quay l�
 - [ ] đi siêu thị ở mỹ nói tiếng anh thế nào
 
 ## G. Ngành nghề đặc thù (CTA: /khoa-hoc/ca-nhan-hoa, /lien-he)
-- [ ] tiếng anh cho nghề nail ở mỹ
+- [x] tiếng anh cho nghề nail ở mỹ → tieng-anh-nghe-nail (2026-12-07)
 - [ ] tiếng anh cho nhân viên nhà hàng, khách sạn
 - [ ] tiếng anh cho môi giới bất động sản
 - [ ] tiếng anh cho virtual assistant (VA) amazon
