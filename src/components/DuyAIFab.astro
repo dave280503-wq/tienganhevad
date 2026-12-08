@@ -142,13 +142,23 @@ import { ctaHref, ctaExternal } from '../lib';
   .dai-more { margin: 0 auto; font-weight: 700; font-size: 15px; color: var(--blue) !important; padding: 12px 6px; }
   @keyframes daiBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
   @keyframes daiPop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; } }
-  @media (max-width: 767px) {
-    .dai { left: 12px; top: 110px; }
-    .dai-fab { width: 62px; height: 62px; }
-    .dai-tip { left: 68px; top: -10px; }
-    .dai-tip-text { font-size: 14px; padding: 8px 4px 8px 12px; }
-    .dai-card { top: 76px; max-height: calc(100dvh - 290px); }
+  /* Lời nhắn tự ẩn sau vài giây để không che nội dung */
+  .dai-tip { animation: daiPop .5s ease-out .6s both, daiOut .4s ease-in 8s forwards; }
+  /* Màn hình chưa đủ rộng (khung nội dung sát mép): chuyển xuống góc dưới bên trái để không che chữ */
+  @media (max-width: 1439px) {
+    .dai { top: auto; bottom: 24px; }
+    .dai-tip { top: 18px; }
+    .dai-card { top: auto; bottom: 92px; max-height: calc(100dvh - 140px); }
   }
+  @media (max-width: 767px) {
+    /* Điện thoại: nằm góc dưới bên trái, trên thanh "Nhắn Zalo", không che tiêu đề */
+    .dai { left: 12px; top: auto; bottom: calc(96px + env(safe-area-inset-bottom)); }
+    .dai-fab { width: 58px; height: 58px; }
+    .dai-tip { left: 66px; top: 10px; }
+    .dai-tip-text { font-size: 14px; padding: 8px 4px 8px 12px; }
+    .dai-card { top: auto; bottom: 72px; max-height: calc(100dvh - 220px); }
+  }
+  @keyframes daiOut { to { opacity: 0; visibility: hidden; } }
   @media (prefers-reduced-motion: reduce) { .dai-fab, .dai-tip, .dai-card { animation: none; } }
 </style>
 

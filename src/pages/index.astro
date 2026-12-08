@@ -72,7 +72,7 @@ const faqSchema = {
             {headline.split(' ').map((w, i) => <><span class="word" style={`--i:${i}`} aria-hidden="true">{w}</span>{' '}</>)}
           </h1>
 
-          <div class="mt-6 grid gap-8 md:grid-cols-[1.15fr_0.85fr] md:items-start md:gap-10">
+          <div class="mt-6 grid gap-8 md:grid-cols-[1.15fr_0.85fr] md:items-start md:gap-10 [&>*]:min-w-0">
             <div class="relative">
               <VideoCard video={site.introVideo} label="Phát video giới thiệu Evad English" />
               <span class="sticker absolute -right-2 -top-5 z-10 hidden rotate-6 rounded-2xl bg-gold px-4 py-2 text-sm font-extrabold text-deep shadow-lg sm:block">Tiếng Mỹ thực chiến ✦</span>
@@ -83,7 +83,7 @@ const faqSchema = {
                 Evad English hoạt động dựa trên tinh thần ưu tiên kết nối với học viên, từ đó hiểu rõ nhu cầu và giúp tháo gỡ những vướng mắc.
               </p>
               <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a href={ctaHref} target={ctaExternal ? '_blank' : undefined} rel={ctaExternal ? 'noopener' : undefined} class="btn btn-cta" data-magnetic>Đăng ký ngay để được tặng công cụ luyện nói mỗi ngày</a>
+                <a href={ctaHref} target={ctaExternal ? '_blank' : undefined} rel={ctaExternal ? 'noopener' : undefined} class="btn btn-cta !whitespace-normal py-3 text-center leading-snug" data-magnetic>Đăng ký ngay để được tặng công cụ luyện nói mỗi ngày</a>
                 <a href="#founder" class="btn btn-ghost">Xem thông tin người sáng lập</a>
                 <a href={ctaHref} target={ctaExternal ? '_blank' : undefined} rel={ctaExternal ? 'noopener' : undefined} class="btn btn-ghost">Đăng ký test trình độ FREE</a>
               </div>
