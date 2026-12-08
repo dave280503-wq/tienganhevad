@@ -5,7 +5,7 @@ File này do scheduled task "SEO – viết bài blog" đọc và cập nhật m
 - Được thêm từ khóa mới vào cuối nhóm phù hợp (tối đa 3 dòng mỗi lần chạy), không xoá dòng của người khác.
 - Không viết trùng ý với bài đã có (xem src/content/blog).
 
-Lượt tiếp theo: A
+Lượt tiếp theo: B
 
 ## Vòng xoay nhóm (lặp lại theo thứ tự)
 A → B → A → C → A → D → B → E → A → F → C → G → (quay lại A)
@@ -18,7 +18,7 @@ A → B → A → C → A → D → B → E → A → F → C → G → (quay l�
 - [x] tùy bạn tiếng anh là gì → tuy-ban-tieng-anh (2026-12-03)
 - [x] nói "đợi chút" bằng tiếng anh lịch sự → doi-chut-tieng-anh (2026-12-04)
 - [x] cảm ơn bằng tiếng anh thay cho thank you → cam-on-tieng-anh (2026-12-06)
-- [ ] xin lỗi tiếng anh ngoài sorry
+- [x] xin lỗi tiếng anh ngoài sorry → xin-loi-tieng-anh (2026-12-08)
 - [ ] hẹn gặp lại tiếng anh tự nhiên
 - [ ] khen ai đó bằng tiếng anh
 - [ ] từ chối khéo bằng tiếng anh
