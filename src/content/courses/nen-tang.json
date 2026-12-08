@@ -2,9 +2,16 @@
   "order": 1,
   "title": "Nền tảng tiếng Anh",
   "summary": "Bắt đầu từ con số 0. Lộ trình 16 buổi trong 2 tháng để lấy gốc và tự tin bắt đầu nói tiếng Anh.",
+  "cardPoints": [
+      "Bạn là một số 0 “tròn trĩnh”",
+      "Bạn muốn XÂY NỀN để học các lớp trình độ cao hơn",
+      "Bạn biết 1 chút nhưng vẫn muốn RÈN CHẮC gốc rễ ngôn ngữ"
+  ],
   "audience": "Bắt đầu từ số 0",
-  "cover": "../../assets/team/team-group.jpg",
+  "cover": "../../assets/team/team-group-che.jpg",
   "coverPosition": "center 35%",
+  "card": "../../assets/courses/nen-tang.webp",
+  "cardPosition": "center 45%",
   "video": {
     "src": "/videos/nen-tang.mp4",
     "poster": "/videos/nen-tang-poster.webp",
@@ -32,6 +39,16 @@
     "Nghe và hiểu được tiếng Anh cơ bản",
     "Nắm vững gốc và cấu trúc để sẵn sàng “phóng” tiếng Anh"
   ],
+  "journey": {
+    "start": "Con số 0",
+    "end": "Có nền để bắt đầu nói và viết",
+    "steps": [
+      {
+        "time": "2 tháng · 16 buổi",
+        "label": "Xây nền từ gốc"
+      }
+    ]
+  },
   "roadmap": [
     {
       "title": "Lộ trình 16 buổi, 2 tháng",

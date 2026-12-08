@@ -1,0 +1,50 @@
+---
+// Mục Phần mềm hỗ trợ học tập: dùng ở trang chủ và trang từng khóa học.
+// live: hiện dòng nhắc "vẫn học trực tiếp 1-1 với giáo viên".
+import { Image, getImage } from 'astro:assets';
+import { appShots } from '../software';
+
+interface Props { live?: boolean; }
+const { live = true } = Astro.props;
+const zoomed = await Promise.all(appShots.map((s) => getImage({ src: s.src, width: 1600 })));
+const appFeatures = [
+  'Xem lịch học và vào lớp Teams chỉ với một lần bấm',
+  'Nhận tài liệu, nộp bài tập về nhà',
+  'Nghe lại feedback ghi âm của giáo viên cho từng bài',
+  'Theo dõi số buổi đã học và tiến độ khóa',
+  'Lưu từ vựng, ôn tập mỗi ngày và xếp hạng cùng các bạn học',
+];
+const check = 'M5 12l5 5L20 7';
+---
+  <section aria-labelledby="phan-mem" class="relative overflow-hidden rounded-[2.5rem] bg-[#091a3d] px-6 py-12 text-[#dfeaff] sm:px-12 sm:py-16">
+    <div class="pointer-events-none absolute -left-24 bottom-0 size-80 rounded-full bg-[#2f6fe0]/30 blur-3xl" aria-hidden="true"></div>
+    <div class="relative grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+      <div>
+        <h2 id="phan-mem" class="text-3xl font-extrabold leading-tight !text-white sm:text-4xl">Phần mềm hỗ trợ quá trình học tập hiệu quả</h2>
+        <p class="mt-4 text-lg text-[#dfeaff]/80">Phần mềm chuyên nghiệp, dễ sử dụng. Mọi thứ về việc học của bạn nằm ở một chỗ.</p>
+        {live && (
+          <p class="mt-6 flex items-start gap-3 rounded-2xl bg-gold/15 p-4 font-bold text-white ring-1 ring-gold/40">
+            <svg class="mt-0.5 size-5 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.6 3 5.2" /></svg>
+            <span>Bạn vẫn học trực tiếp 1-1 với giáo viên dày dặn kinh nghiệm. Phần mềm chỉ giúp việc học thuận tiện hơn.</span>
+          </p>
+        )}
+        <ul class="mt-8 grid gap-4">
+          {appFeatures.map((f) => (
+            <li class="flex items-start gap-3">
+              <svg class="mt-1 size-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>
+              <span>{f}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="grid grid-cols-2 items-start gap-3">
+        {appShots.map((shot, i) => (
+          <button type="button" data-zoom={zoomed[i].src} data-alt={shot.alt} aria-label={`Phóng to ảnh: ${shot.alt}`}
+            class={`group overflow-hidden rounded-2xl bg-white ring-1 ring-white/20 transition hover:ring-[#8fc0ff] ${i === 0 ? 'col-span-2' : ''}`}>
+            <Image src={shot.src} alt={shot.alt} widths={[480, 900]} sizes="(min-width: 1024px) 640px, 100vw"
+              class="block h-auto w-full transition duration-500 group-hover:scale-[1.02]" />
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>

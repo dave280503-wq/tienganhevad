@@ -5,8 +5,8 @@ import Base from '../../layouts/Base.astro';
 import PriceDrop from '../../components/PriceDrop.astro';
 import VideoCard from '../../components/VideoCard.astro';
 import DuyAI from '../../components/DuyAI.astro';
+import Software from '../../components/Software.astro';
 import { priceLabel, ctaHref, ctaExternal } from '../../lib';
-import { appShots } from '../../software';
 
 export async function getStaticPaths() {
   const courses = (await getCollection('courses')).sort((a, b) => a.data.order - b.data.order);
@@ -24,18 +24,10 @@ const hasOutcome = c.outcome.length > 0;
 const multiPhase = c.roadmap.length > 1;
 const cta = { href: ctaHref, target: ctaExternal ? '_blank' : undefined, rel: ctaExternal ? 'noopener' : undefined };
 
-const zoomed = await Promise.all(appShots.map((s) => getImage({ src: s.src, width: 1600 })));
 // Ảnh minh họa trong lộ trình: bản phóng to giữ nguyên kích thước gốc
 const phaseZoom = await Promise.all(
   c.roadmap.map((p) => Promise.all(p.images.map(async (img) => (await getImage({ src: img.src })).src))),
 );
-const appFeatures = [
-  'Xem lịch học và vào lớp Teams chỉ với một lần bấm',
-  'Nhận tài liệu, nộp bài tập về nhà',
-  'Nghe lại feedback ghi âm của giáo viên cho từng bài',
-  'Theo dõi số buổi đã học và tiến độ khóa',
-  'Lưu từ vựng, ôn tập mỗi ngày và xếp hạng cùng các bạn học',
-];
 const check = 'M5 12l5 5L20 7';
 ---
 <Base title={c.title} description={c.summary}>
@@ -53,7 +45,7 @@ const check = 'M5 12l5 5L20 7';
     <div class="wrap pb-28 pt-28 sm:pb-36 sm:pt-36">
       <a href="/khoa-hoc" class="inline-flex items-center gap-2 text-sm font-bold text-glow transition-colors hover:text-heading">
         <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
-        Các khóa học
+        Các lớp học
       </a>
       <div class:list={[c.video && 'grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-14']}>
       <div class="max-w-2xl">
@@ -85,14 +77,22 @@ const check = 'M5 12l5 5L20 7';
 
       {(hasEntry || hasOutcome) && (
         <section aria-labelledby="dau-vao-ra">
-          <h2 id="dau-vao-ra" class="h-section max-w-2xl">Bạn bắt đầu từ đâu, và đi tới đâu</h2>
-          <div class={`mt-10 grid items-stretch gap-4 ${hasEntry && hasOutcome ? 'lg:grid-cols-[1fr_3.5rem_1.15fr]' : ''}`}>
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <h2 id="dau-vao-ra" class="h-section max-w-2xl">Bạn bắt đầu từ đâu, và đi tới đâu</h2>
+            {c.roadmap.length > 0 && (
+              <a href="#lo-trinh" class="btn btn-cta gap-2" data-magnetic>
+                Xem chi tiết lộ trình
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+              </a>
+            )}
+          </div>
+          <div class={`mt-7 grid items-stretch gap-3 ${hasEntry && hasOutcome ? 'lg:grid-cols-[1fr_2.75rem_1fr]' : ''}`}>
             {hasEntry && (
-              <div class="rounded-[2rem] bg-white p-7 ring-1 ring-sky/40 sm:p-9">
-                <h3 class="text-base font-bold text-ink/70">Đầu vào: khóa học phù hợp nếu bạn</h3>
-                {c.entryLevel && <p class="mt-3 text-2xl font-extrabold leading-snug text-heading">{c.entryLevel}</p>}
+              <div class="rounded-[1.5rem] bg-white p-5 ring-1 ring-sky/40 sm:p-6">
+                <h3 class="text-sm font-bold text-ink/70">Đầu vào: khóa học phù hợp nếu bạn</h3>
+                {c.entryLevel && <p class="mt-1.5 text-lg font-extrabold leading-snug text-heading">{c.entryLevel}</p>}
                 {c.entry.length > 0 && (
-                  <ul class="mt-6 grid gap-4">
+                  <ul class="mt-4 grid gap-2.5 text-[0.95rem]">
                     {c.entry.map((item) => (
                       <li class="flex items-start gap-3 text-ink/85">
                         <span class="mt-[0.45rem] size-2.5 shrink-0 rounded-full ring-2 ring-glow/70" aria-hidden="true"></span>
@@ -105,18 +105,18 @@ const check = 'M5 12l5 5L20 7';
             )}
             {hasEntry && hasOutcome && (
               <div class="grid place-items-center" aria-hidden="true">
-                <span class="grid size-12 rotate-90 place-items-center rounded-full bg-gold text-deep shadow-card lg:rotate-0">
+                <span class="grid size-10 rotate-90 place-items-center rounded-full bg-gold text-deep shadow-card lg:rotate-0">
                   <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                 </span>
               </div>
             )}
             {hasOutcome && (
-              <div class="relative overflow-hidden rounded-[2rem] bg-[linear-gradient(150deg,#0f2f73,#091a3d_70%)] p-7 text-[#dfeaff] shadow-lift sm:p-9">
+              <div class="relative overflow-hidden rounded-[1.5rem] bg-[linear-gradient(150deg,#0f2f73,#091a3d_70%)] p-5 text-[#dfeaff] shadow-lift sm:p-6">
                 <div class="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-[#2f6fe0]/40 blur-3xl" aria-hidden="true"></div>
-                <h3 class="relative text-base font-bold !text-[#8fc0ff]">Đầu ra: sau khóa học, bạn sẽ</h3>
-                <ul class="relative mt-6 grid gap-4">
+                <h3 class="relative text-sm font-bold !text-[#8fc0ff]">Đầu ra: sau khóa học, bạn sẽ</h3>
+                <ul class="relative mt-4 grid gap-2.5">
                   {c.outcome.map((item) => (
-                    <li class="flex items-start gap-3 text-lg font-semibold leading-snug text-white">
+                    <li class="flex items-start gap-3 text-[0.95rem] font-semibold leading-snug text-white">
                       <svg class="mt-1 size-5 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>
                       <span>{item}</span>
                     </li>
@@ -129,8 +129,47 @@ const check = 'M5 12l5 5L20 7';
       )}
 
       {c.roadmap.length > 0 && (
-        <section id="lo-trinh" aria-labelledby="lo-trinh-h">
-          <h2 id="lo-trinh-h" class="h-section">Lộ trình học</h2>
+        <section id="lo-trinh" class="scroll-mt-28" aria-labelledby="lo-trinh-h">
+          <div class="grid gap-8 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-14">
+            <h2 id="lo-trinh-h" class="h-section">Lộ trình học</h2>
+            {c.journey && (() => {
+              const cols = c.journey.steps.length + 2;
+              const edge = `${50 / cols}%`;
+              return (
+                <div class="-mx-2 overflow-x-auto px-2 pb-2">
+                  <ol class="relative grid min-w-[34rem]" style={`grid-template-columns: repeat(${cols}, minmax(0, 1fr))`}>
+                    <span class="pointer-events-none absolute top-[3.6rem] h-1.5 rounded-full bg-[linear-gradient(90deg,#9ac5ff,#2f6fe0_60%,#f5b93a)]" style={`left:${edge};right:${edge}`} aria-hidden="true"></span>
+                    <li class="relative flex flex-col items-center text-center">
+                      <p class="flex h-9 items-end text-[0.7rem] font-extrabold uppercase tracking-[0.16em] text-ink/55">Đầu vào</p>
+                      <span class="my-3 grid size-12 place-items-center rounded-full bg-white ring-4 ring-baby shadow-card" aria-hidden="true">
+                        <span class="size-3.5 rounded-full bg-sky"></span>
+                      </span>
+                      <p class="max-w-[11rem] font-extrabold leading-snug text-heading">{c.journey.start}</p>
+                    </li>
+                    {c.journey.steps.map((st) => (
+                      <li class="relative flex flex-col items-center text-center">
+                        <p class="flex h-9 items-end">
+                          <span class="rounded-full bg-azure px-3.5 py-1 text-sm font-extrabold text-white shadow-[0_10px_20px_-10px_rgb(47_111_224/0.95)]">{st.time}</span>
+                        </p>
+                        <span class="my-3 grid size-12 place-items-center" aria-hidden="true">
+                          <span class="size-4 rounded-full bg-white ring-[5px] ring-azure"></span>
+                        </span>
+                        <p class="max-w-[11rem] text-sm font-bold leading-snug text-ink/75">{st.label}</p>
+                      </li>
+                    ))}
+                    <li class="relative flex flex-col items-center text-center">
+                      <p class="flex h-9 items-end text-[0.7rem] font-extrabold uppercase tracking-[0.16em] text-gold-deep">Đầu ra</p>
+                      <span class="relative my-3 grid size-12 place-items-center rounded-full bg-gold text-deep shadow-[0_10px_24px_-8px_rgb(245_185_58/0.95)]" aria-hidden="true">
+                        <span class="absolute inset-0 animate-ping rounded-full bg-gold/40 motion-reduce:hidden"></span>
+                        <svg class="relative size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.1 1.2 6L12 16.5 6.6 19.4l1.2-6L3.3 9.3l6.1-.7z" /></svg>
+                      </span>
+                      <p class="max-w-[11rem] font-extrabold leading-snug text-heading">{c.journey.end}</p>
+                    </li>
+                  </ol>
+                </div>
+              );
+            })()}
+          </div>
           <ol class="mt-10 border-t border-sky/40">
             {c.roadmap.map((phase, i) => (
               <li class="grid gap-6 border-b border-sky/40 py-9 lg:grid-cols-[19rem_1fr] lg:gap-12">
@@ -190,38 +229,7 @@ const check = 'M5 12l5 5L20 7';
 
       <DuyAI />
 
-      <section aria-labelledby="phan-mem" class="relative overflow-hidden rounded-[2.5rem] bg-[#091a3d] px-6 py-12 text-[#dfeaff] sm:px-12 sm:py-16">
-        <div class="pointer-events-none absolute -left-24 bottom-0 size-80 rounded-full bg-[#2f6fe0]/30 blur-3xl" aria-hidden="true"></div>
-        <div class="relative grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-          <div>
-            <h2 id="phan-mem" class="text-3xl font-extrabold leading-tight !text-white sm:text-4xl">Phần mềm hỗ trợ quá trình học tập hiệu quả</h2>
-            <p class="mt-4 text-lg text-[#dfeaff]/80">Phần mềm chuyên nghiệp, dễ sử dụng. Mọi thứ về việc học của bạn nằm ở một chỗ.</p>
-            {c.live && (
-              <p class="mt-6 flex items-start gap-3 rounded-2xl bg-gold/15 p-4 font-bold text-white ring-1 ring-gold/40">
-                <svg class="mt-0.5 size-5 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.6 3 5.2" /></svg>
-                <span>Bạn vẫn học trực tiếp 1-1 với giáo viên dày dặn kinh nghiệm. Phần mềm chỉ giúp việc học thuận tiện hơn.</span>
-              </p>
-            )}
-            <ul class="mt-8 grid gap-4">
-              {appFeatures.map((f) => (
-                <li class="flex items-start gap-3">
-                  <svg class="mt-1 size-4 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div class="grid grid-cols-2 items-start gap-3">
-            {appShots.map((shot, i) => (
-              <button type="button" data-zoom={zoomed[i].src} data-alt={shot.alt} aria-label={`Phóng to ảnh: ${shot.alt}`}
-                class={`group overflow-hidden rounded-2xl bg-white ring-1 ring-white/20 transition hover:ring-[#8fc0ff] ${i === 0 ? 'col-span-2' : ''}`}>
-                <Image src={shot.src} alt={shot.alt} widths={[480, 900]} sizes="(min-width: 1024px) 640px, 100vw"
-                  class="block h-auto w-full transition duration-500 group-hover:scale-[1.02]" />
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Software live={c.live} />
 
       <section id="hoc-phi" aria-labelledby="hoc-phi-h" class="grid gap-10 rounded-[2.5rem] bg-white p-7 ring-1 ring-sky/40 sm:p-12 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
@@ -251,10 +259,10 @@ const check = 'M5 12l5 5L20 7';
           {others.map((o) => (
             <li>
               <a href={`/khoa-hoc/${o.id}`} class="group relative isolate flex h-full min-h-44 flex-col justify-end overflow-hidden rounded-3xl bg-[#091a3d] p-5 text-white">
-                {o.data.cover && (
-                  <Image src={o.data.cover} alt="" width={480} aria-hidden="true"
+                {(o.data.card ?? o.data.cover) && (
+                  <Image src={o.data.card ?? o.data.cover!} alt="" width={480} aria-hidden="true"
                     class="absolute inset-0 -z-10 size-full object-cover opacity-45 grayscale transition duration-500 group-hover:scale-105 group-hover:opacity-60"
-                    style={`object-position: ${o.data.coverPosition}`} />
+                    style={`object-position: ${o.data.card ? o.data.cardPosition : o.data.coverPosition}`} />
                 )}
                 <span class="absolute inset-0 -z-10 bg-gradient-to-t from-[#061330] via-[#061330]/70 to-[#2f6fe0]/30" aria-hidden="true"></span>
                 <span class="text-xs font-bold text-[#8fc0ff]">{o.data.audience}</span>

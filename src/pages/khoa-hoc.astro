@@ -4,15 +4,41 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CourseRow from '../components/CourseRow.astro';
 import CtaBand from '../components/CtaBand.astro';
-import cover from '../assets/founder/duy-teaching.jpg';
 
 const courses = (await getCollection('courses')).sort((a, b) => a.data.order - b.data.order);
+// 4 điểm nổi bật ở cột phải phần đầu trang
+const highlights = [
+  { text: 'Lộ trình rõ ràng', icon: 'M4 19h4l10-10-4-4L4 15v4zM13 6l4 4' },
+  { text: 'Chỉ đóng tiền theo tháng, không ép cả lộ trình', icon: 'M4 7h16v12H4zM4 11h16M8 3v4M16 3v4' },
+  { text: 'Đổi giáo trình, giáo viên nếu chưa phù hợp', icon: 'M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4' },
+  { text: 'Mọi cam kết được làm chứng bằng văn bản', icon: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 14l2 2 4-4' },
+];
 ---
-<Base title="Các khóa học" description="5 khóa học tiếng Anh giao tiếp của Evad English: nền tảng, hàng ngày, công việc, cá nhân hóa và tự học có hướng dẫn.">
-  <PageHero title="Các khóa học" cover={cover} coverPosition="center 25%"
-    lead="Chọn khóa gần với mục tiêu của bạn nhất rồi bấm Xem chi tiết. Chưa chắc chọn khóa nào thì nhắn Zalo, bên mình sẽ tư vấn." />
+<Base title="Các lớp học" description="5 khóa học tiếng Anh giao tiếp của Evad English: nền tảng, hàng ngày, công việc, cá nhân hóa và tự học có hướng dẫn.">
+  <PageHero title="Các lớp học" highlight="lớp học" eyebrow={`${courses.length} lớp học online`}
+    lead="Các lớp học phù hợp cho mọi lứa tuổi, vì chúng tôi không sử dụng một giáo trình cho tất cả mọi người. Tìm hiểu lộ trình ngay!">
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+      <a href="#danh-sach" class="btn btn-cta" data-magnetic>Xem các khóa học</a>
+      <a href="/tim-khoa-hoc" class="btn btn-ghost">Tìm khóa theo ngân sách</a>
+    </div>
+    <a href="https://drive.google.com/drive/folders/1cET8AdffURY8itLkkJ2zanbFBGhqweq3" target="_blank" rel="noopener"
+      class="btn mt-3 gap-2 bg-gold/10 text-gold ring-2 ring-gold/50 hover:bg-gold/20">
+      <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z" /></svg>
+      Xem lại các buổi học thật
+    </a>
+    <ul slot="aside" class="grid gap-3 sm:grid-cols-2">
+      {highlights.map((h, i) => (
+        <li class:list={['rounded-[1.75rem] bg-surface/80 p-6 shadow-card ring-1 ring-sky/40 backdrop-blur', i % 2 === 1 && 'sm:translate-y-6']}>
+          <span class="grid size-11 place-items-center rounded-2xl bg-gold text-deep" aria-hidden="true">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d={h.icon} /></svg>
+          </span>
+          <p class="mt-4 text-lg font-extrabold leading-snug text-heading">{h.text}</p>
+        </li>
+      ))}
+    </ul>
+  </PageHero>
   <div class="sheet theme-light">
-    <div class="wrap section !pb-8">
+    <div id="danh-sach" class="wrap section scroll-mt-24 !pb-8">
       <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-6">
         {courses.map((c) => <CourseRow course={c} />)}
       </ul>

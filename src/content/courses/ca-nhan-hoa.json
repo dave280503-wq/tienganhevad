@@ -2,9 +2,16 @@
   "order": 4,
   "title": "Chương trình học cá nhân hóa",
   "summary": "Mọi đầu vào, mọi nhu cầu: định cư, du học, làm sale, thuyết trình... Học đúng thứ bạn cần.",
+  "cardPoints": [
+      "Bạn có MỤC TIÊU RIÊNG: định cư, du học, làm sale, thuyết trình...",
+      "Bạn ở BẤT KỲ trình độ nào",
+      "Bạn muốn một LỘ TRÌNH THIẾT KẾ RIÊNG cho mình"
+  ],
   "audience": "Mọi đầu vào",
   "cover": "../../assets/founder/duy-my.jpg",
   "coverPosition": "center 15%",
+  "card": "../../assets/courses/ca-nhan-hoa.webp",
+  "cardPosition": "center 45%",
   "highlights": [
     "Học trực tiếp 1-1 với giáo viên dày dặn kinh nghiệm",
     "Mọi đầu vào",
@@ -21,6 +28,16 @@
   "outcome": [
     "Được hỗ trợ cực chuyên sâu, học đúng thứ bạn cần"
   ],
+  "journey": {
+    "start": "Mọi đầu vào",
+    "end": "Đạt đúng mục tiêu của bạn",
+    "steps": [
+      {
+        "time": "Theo lộ trình riêng",
+        "label": "Thiết kế cho từng người"
+      }
+    ]
+  },
   "roadmap": [
     {
       "title": "Lộ trình thiết kế riêng",

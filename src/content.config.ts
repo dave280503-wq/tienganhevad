@@ -12,6 +12,17 @@ const courses = defineCollection({
     // Ảnh chìm ở phần tiêu đề trang chi tiết; coverPosition chỉnh phần ảnh được giữ lại (CSS object-position)
     cover: image().optional(),
     coverPosition: z.string().default('center 30%'),
+    // Ảnh riêng cho thẻ khóa học (danh sách lớp, trang chủ, Các khóa khác); không có thì dùng cover
+    card: image().optional(),
+    // Các ô bo tròn trên thẻ khóa học: khóa này dành cho ai
+    cardPoints: z.array(z.string()).default([]),
+    // Mũi tên thời gian ở phần Lộ trình học: đầu vào -> các chặng (thời gian + tên) -> đầu ra
+    journey: z.object({
+      start: z.string(),
+      end: z.string(),
+      steps: z.array(z.object({ time: z.string(), label: z.string() })),
+    }).optional(),
+    cardPosition: z.string().default('center'),
     // Video giới thiệu ở đầu trang chi tiết (file trong public/videos)
     video: z.object({ src: z.string(), poster: z.string(), caption: z.string().default('') }).optional(),
     // true: học trực tiếp 1-1 với giáo viên (phần mềm chỉ hỗ trợ). false: khóa tự học

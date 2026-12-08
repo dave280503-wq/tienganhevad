@@ -3,9 +3,10 @@
 interface Props {
   video: { src: string; poster: string; caption?: string };
   label: string;
+  button?: string;
   class?: string;
 }
-const { video, label, class: className } = Astro.props;
+const { video, label, button = 'Xem video giới thiệu', class: className } = Astro.props;
 ---
 <figure class:list={['video-card relative', className]}>
   <div class="pointer-events-none absolute -inset-6 -z-10 rounded-[3rem] bg-azure/30 blur-3xl" aria-hidden="true"></div>
@@ -21,7 +22,7 @@ const { video, label, class: className } = Astro.props;
             <span class="absolute inset-0 animate-ping rounded-full bg-deep/30 motion-reduce:hidden" aria-hidden="true"></span>
             <svg class="relative ml-0.5 size-4 sm:size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" /></svg>
           </span>
-          Xem video giới thiệu
+          {button}
         </span>
       </button>
     </div>
@@ -44,4 +45,10 @@ const { video, label, class: className } = Astro.props;
     video.controls = true;
     video.play();
   });
+  // Chỉ một video phát cùng lúc
+  document.addEventListener('play', (e) => {
+    document.querySelectorAll<HTMLVideoElement>('[data-intro-video]').forEach((v) => {
+      if (v !== e.target) v.pause();
+    });
+  }, true);
 </script>

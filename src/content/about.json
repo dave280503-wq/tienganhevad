@@ -1,17 +1,18 @@
 {
   "intro": "Evad English bắt đầu “có hình có dạng” từ đầu năm 2026, khi Duy, người sáng lập, quyết định trở về Việt Nam. Duy dùng thế mạnh của mình là tiếng Anh thực tế để xây dựng một nơi giúp học viên có hứng học hơn, cùng một đội ngũ giáo viên cực kỳ chất lượng.",
+  "_commitmentsNote": "Mục Chúng tôi cam kết ở trang chủ. note hiện như một nhãn nhỏ dưới tiêu đề.",
   "differences": [
     {
-      "title": "Không nhận học viên tràn lan",
-      "text": "Tùy trình độ và nhu cầu của bạn, Evad English mới sắp xếp giáo viên và lớp học phù hợp."
+      "title": "Thật sự hoàn thành trách nhiệm giảng dạy",
+      "text": "Có ký hợp đồng trước khi hoàn tất đăng ký"
     },
     {
-      "title": "Giáo trình đổi theo bạn",
-      "text": "Trong quá trình học, giáo trình được điều chỉnh và cải tiến để hợp với bạn hơn."
+      "title": "Đổi giáo trình, giáo viên khi cảm thấy chưa phù hợp",
+      "text": "Cam kết bằng văn bản"
     },
     {
-      "title": "Luôn lắng nghe",
-      "text": "Học kèm 1-1 nên giáo viên luôn lắng nghe và thay đổi cách dạy cho từng học viên."
+      "title": "Luôn lắng nghe nhu cầu để điều chỉnh tiến độ và giáo trình học",
+      "text": "Cam kết bằng văn bản"
     }
   ],
   "teachers": {

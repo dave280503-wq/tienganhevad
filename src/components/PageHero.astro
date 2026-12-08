@@ -1,11 +1,17 @@
 ---
 // Phần đầu trang dùng chung: ảnh chìm bên phải (nhuộm xanh, tan vào nền), tiêu đề lớn, vạch vàng.
 // slot "top": phía trên tiêu đề · slot mặc định: dưới đoạn mô tả · slot "aside": cột bên phải (thay cho ảnh).
+// eyebrow: nhãn nhỏ trên tiêu đề · highlight: cụm chữ trong tiêu đề tô vàng
+// photo: ảnh đóng khung nghiêng ở cột phải (photoCaption: nhãn dán trên ảnh)
 import { Image } from 'astro:assets';
 
-interface Props { title: string; lead?: string; cover?: ImageMetadata; coverPosition?: string; }
-const { title, lead, cover, coverPosition = 'center 30%' } = Astro.props;
-const hasAside = Astro.slots.has('aside');
+interface Props {
+  title: string; lead?: string; cover?: ImageMetadata; coverPosition?: string;
+  eyebrow?: string; highlight?: string; photo?: ImageMetadata; photoPosition?: string; photoCaption?: string;
+}
+const { title, lead, cover, coverPosition = 'center 30%', eyebrow, highlight, photo, photoPosition = 'center', photoCaption } = Astro.props;
+const hasAside = Astro.slots.has('aside') || Boolean(photo);
+const [before, after] = highlight && title.includes(highlight) ? title.split(highlight) : [title, undefined];
 ---
 <header class="page-hero">
   {cover && (
@@ -20,11 +26,40 @@ const hasAside = Astro.slots.has('aside');
   <div class:list={['wrap pb-28 pt-28 sm:pb-36 sm:pt-40', hasAside && 'grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center']}>
     <div class="max-w-2xl">
       <slot name="top" />
-      <h1 class="text-[2.6rem] font-extrabold leading-[1.04] tracking-tight text-heading sm:text-6xl lg:text-7xl">{title}</h1>
-      <span class="mt-7 block h-1.5 w-16 rounded-full bg-gold" aria-hidden="true"></span>
-      {lead && <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink/85 sm:text-xl">{lead}</p>}
+      {eyebrow && (
+        <p class="mb-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-bold text-heading ring-1 ring-sky/40">
+          <span class="size-2 rounded-full bg-gold" aria-hidden="true"></span>{eyebrow}
+        </p>
+      )}
+      <h1 class="text-[2.6rem] font-extrabold leading-[1.04] tracking-tight text-heading sm:text-6xl lg:text-7xl">
+        {after === undefined ? title : <>{before}<span class="whitespace-nowrap text-gold">{highlight}</span>{after}</>}
+      </h1>
+      {photo ? (
+        lead && <p class="mt-7 max-w-xl border-l-4 border-gold pl-5 text-lg font-medium leading-relaxed text-ink/90 sm:text-xl">{lead}</p>
+      ) : (
+        <>
+          <span class="mt-7 block h-1.5 w-16 rounded-full bg-gold" aria-hidden="true"></span>
+          {lead && <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink/85 sm:text-xl">{lead}</p>}
+        </>
+      )}
       <slot />
     </div>
-    {hasAside && <div><slot name="aside" /></div>}
+    {hasAside && (
+      <div>
+        <slot name="aside" />
+        {photo && (
+          <figure class="relative mx-auto max-w-lg">
+            <div class="pointer-events-none absolute -inset-6 -z-10 rounded-[3rem] bg-azure/40 blur-3xl" aria-hidden="true"></div>
+            <div class="overflow-hidden rounded-[2rem] bg-surface p-2 shadow-lift ring-1 ring-sky/50 lg:rotate-2">
+              <Image src={photo} alt="" widths={[480, 900]} sizes="(min-width: 1024px) 520px, 100vw" loading="eager"
+                class="aspect-[4/3] w-full rounded-[1.5rem] object-cover" style={`object-position: ${photoPosition}`} />
+            </div>
+            {photoCaption && (
+              <figcaption class="absolute -bottom-5 left-4 -rotate-2 rounded-2xl bg-gold px-4 py-2 text-sm font-extrabold text-deep shadow-lg">{photoCaption}</figcaption>
+            )}
+          </figure>
+        )}
+      </div>
+    )}
   </div>
 </header>

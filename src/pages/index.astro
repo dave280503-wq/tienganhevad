@@ -2,34 +2,39 @@
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Ticker from '../components/Ticker.astro';
 import ReviewSpotlight from '../components/ReviewSpotlight.astro';
-import Marquee from '../components/Marquee.astro';
 import CourseRow from '../components/CourseRow.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Faq from '../components/Faq.astro';
 import VideoCard from '../components/VideoCard.astro';
 import DuyAI from '../components/DuyAI.astro';
+import Software from '../components/Software.astro';
+import { ctaHref, ctaExternal } from '../lib';
 import faq from '../content/faq.json';
 import site from '../content/site.json';
-import { ctaHref, ctaExternal } from '../lib';
 import founderData from '../content/founder.json';
 import about from '../content/about.json';
-import duyTeaching from '../assets/founder/duy-teaching.jpg';
 import duyUs from '../assets/founder/duy-my.jpg';
 import duyWork from '../assets/founder/duy-work.jpg';
 import cert from '../assets/founder/tesol-cert.jpg';
 
+// Đoạn giới thiệu: tô nổi vài cụm chính (phần tử lẻ sau khi tách là cụm được tô)
+const introParts = about.intro.split(/(“có hình có dạng”|tiếng Anh thực tế|có hứng học hơn|cực kỳ chất lượng)/);
+
+const duyVideos = [
+  { src: '/videos/duy-openyourmouth.mp4', poster: '/videos/duy-openyourmouth-poster.webp', caption: 'Your mouth is just not open (1 phút 43 giây)' },
+  { src: '/videos/duy-rolemodel.mp4', poster: '/videos/duy-rolemodel-poster.webp', caption: "I'm up here just to speak English (1 phút 23 giây)" },
+];
+
 const courses = (await getCollection('courses')).sort((a, b) => a.data.order - b.data.order);
 // Ô số liệu: [0] năm ở Mỹ (có ảnh nền), [1] điểm /10 (thanh đo), [2] số học viên (chấm tròn)
-const [years, score, learners] = site.stats;
-// Biểu tượng cho 3 điểm khác biệt: chọn lọc, giáo trình điều chỉnh, lắng nghe
+// Biểu tượng cho 3 cam kết: hợp đồng, đổi giáo trình/giáo viên, lắng nghe
 const diffIcons = [
-  'M4 5h16l-6 8v5l-4 2v-7L4 5z',
+  'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 14l2 2 4-4',
   'M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4',
   'M7 18c0-3 1-4 2.5-5.5S12 10 12 8a3 3 0 0 0-6 0M15 7a5 5 0 0 1 0 6M18 4a9 9 0 0 1 0 12',
 ];
-const headline = 'Tiếng Anh dùng được ngay, học 1-1 theo nhịp của bạn';
+const headline = 'Học tiếng Anh áp dụng thực tế 1-1, không lý thuyết suông';
 
 const steps = [
   { title: 'Nhắn Zalo cho Evad', text: 'Cho biết mục tiêu và ngân sách của bạn.' },
@@ -46,7 +51,7 @@ const faqSchema = {
 <Base title="Evad English" schema={[faqSchema]}>
   <!-- Hero tối -->
   <section class="hero-bg">
-    <div class="wrap pb-10 pt-24 sm:pb-16 sm:pt-32">
+    <div class="wrap pb-8 pt-24 sm:pb-12 sm:pt-28">
       <div class="hero-window relative overflow-hidden rounded-[2rem] bg-surface/70 shadow-lift ring-1 ring-sky/50 backdrop-blur">
         <div class="flex items-center gap-2 border-b border-sky/30 bg-baby/80 px-5 py-3">
           <span class="size-3 rounded-full bg-[#ff6b6b]" aria-hidden="true"></span>
@@ -62,29 +67,30 @@ const faqSchema = {
           <span class="ml-auto text-xs font-bold tabular-nums text-heading/60" data-call-timer aria-hidden="true">24:10</span>
         </div>
 
-        <div class="p-6 sm:p-12">
-          <h1 class="h-display max-w-4xl" aria-label={headline}>
+        <div class="p-6 sm:px-10 sm:py-8">
+          <h1 class="h-display max-w-5xl lg:!text-6xl" aria-label={headline}>
             {headline.split(' ').map((w, i) => <><span class="word" style={`--i:${i}`} aria-hidden="true">{w}</span>{' '}</>)}
           </h1>
 
-          <div class="mt-10 grid gap-10 md:grid-cols-[1.15fr_0.85fr] md:items-center md:gap-12">
+          <div class="mt-6 grid gap-8 md:grid-cols-[1.15fr_0.85fr] md:items-start md:gap-10">
             <div class="relative">
               <VideoCard video={site.introVideo} label="Phát video giới thiệu Evad English" />
               <span class="sticker absolute -right-2 -top-5 z-10 hidden rotate-6 rounded-2xl bg-gold px-4 py-2 text-sm font-extrabold text-deep shadow-lg sm:block">Tiếng Mỹ thực chiến ✦</span>
             </div>
 
             <div>
-              <p class="lead">
-                Evad English dạy tiếng Anh giao tiếp online, một giáo viên kèm một học viên. Học để dùng thật: viết email, nói chuyện hằng ngày, làm việc với người nước ngoài.
+              <p class="lead md:mt-1">
+                Evad English hoạt động dựa trên tinh thần ưu tiên kết nối với học viên, từ đó hiểu rõ nhu cầu và giúp tháo gỡ những vướng mắc.
               </p>
-              <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a href={ctaHref} target={ctaExternal ? '_blank' : undefined} rel={ctaExternal ? 'noopener' : undefined} class="btn btn-cta" data-magnetic>Nhắn Zalo đăng ký</a>
-                <a href="/tim-khoa-hoc" class="btn btn-ghost">Tìm khóa theo ngân sách</a>
+              <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <a href={ctaHref} target={ctaExternal ? '_blank' : undefined} rel={ctaExternal ? 'noopener' : undefined} class="btn btn-cta" data-magnetic>Đăng ký ngay để được tặng công cụ luyện nói mỗi ngày</a>
+                <a href="#founder" class="btn btn-ghost">Xem thông tin người sáng lập</a>
+                <a href={ctaHref} target={ctaExternal ? '_blank' : undefined} rel={ctaExternal ? 'noopener' : undefined} class="btn btn-ghost">Đăng ký test trình độ FREE</a>
               </div>
             </div>
           </div>
 
-          <a href="#thong-so" aria-label="Xuống xem tiếp" class="bounce mx-auto mt-10 block w-fit text-heading/60 hover:text-heading">
+          <a href="#gioi-thieu" aria-label="Xuống xem tiếp" class="bounce mx-auto mt-4 block w-fit text-heading/60 hover:text-heading">
             <svg class="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
           </a>
         </div>
@@ -92,128 +98,84 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- Dải chữ chạy -->
-  <section class="bg-mist">
-    <Marquee words={['Nói tự tin', 'Nghe hiểu', 'Viết email', 'Giao tiếp 1-1']} />
-  </section>
-
-  <!-- Thông số -->
-  <section id="thong-so" class="bg-mist pb-24 pt-8 sm:pb-32" aria-label="Evad English qua những con số">
-    <ul class="wrap grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[auto_auto]">
-      {years && (
-        <li class="relative isolate flex min-h-[18rem] flex-col justify-end overflow-hidden rounded-[2rem] p-7 ring-1 ring-sky/30 sm:p-9 md:row-span-2">
-          <Image src={duyUs} alt="" width={720} aria-hidden="true" class="absolute inset-0 -z-10 size-full object-cover object-[55%_20%] opacity-80 grayscale" />
-          <span class="absolute inset-0 -z-10 bg-azure mix-blend-color" aria-hidden="true"></span>
-          <span class="absolute inset-0 -z-10 bg-gradient-to-t from-deep via-deep/60 to-deep/10" aria-hidden="true"></span>
-          <p class="text-7xl font-extrabold tracking-tight text-white sm:text-8xl" data-count={years.value} data-suffix={years.suffix}>{years.value}{years.suffix}</p>
-          <p class="mt-2 max-w-xs text-lg font-semibold text-white/85">{years.label}</p>
-        </li>
-      )}
-      {score && (
-        <li class="rounded-[2rem] bg-surface/70 p-7 ring-1 ring-sky/30 sm:p-9">
-          <p class="text-6xl font-extrabold tracking-tight text-heading" data-count={score.value} data-suffix={score.suffix}>{score.value}{score.suffix}</p>
-          <div class="mt-6 flex gap-1.5" aria-hidden="true">
-            {Array.from({ length: 10 }, (_, i) => (
-              <span class:list={['meter-seg h-8 flex-1 rounded-md', i < score.value ? 'bg-gold' : 'bg-white/10']} style={`--i:${i}`}></span>
-            ))}
-          </div>
-          <p class="mt-4 font-semibold text-ink/80">{score.label}</p>
-        </li>
-      )}
-      {learners && (
-        <li class="rounded-[2rem] bg-surface/70 p-7 ring-1 ring-sky/30 sm:p-9">
-          <p class="text-6xl font-extrabold tracking-tight text-heading" data-count={learners.value} data-suffix={learners.suffix}>{learners.value}{learners.suffix}</p>
-          <div class="mt-6 grid grid-cols-[repeat(20,minmax(0,1fr))] gap-1.5" aria-hidden="true">
-            {Array.from({ length: Math.min(learners.value, 60) }, (_, i) => (
-              <span class="aspect-square rounded-full bg-glow/70" style={`opacity:${0.45 + (i % 7) * 0.08}`}></span>
-            ))}
-          </div>
-          <p class="mt-4 font-semibold text-ink/80">{learners.label}</p>
-        </li>
-      )}
-      <li class="rounded-[2rem] bg-surface/70 p-7 ring-1 ring-sky/30 sm:p-9 md:col-span-2 lg:col-span-2">
-        <div class="flex flex-wrap items-end gap-x-5 gap-y-2">
-          <p class="text-6xl font-extrabold tracking-tight text-heading" data-count={courses.length}>{courses.length}</p>
-          <p class="pb-2 font-semibold text-ink/80">khóa học cho từng mục tiêu</p>
-        </div>
-        <ul class="mt-6 flex flex-wrap gap-2">
-          {courses.map((c) => (
-            <li><a href={`/khoa-hoc/${c.id}`} class="block rounded-full bg-baby px-4 py-2 text-sm font-bold text-heading ring-1 ring-sky/30 transition hover:bg-azure hover:text-white">{c.data.title}</a></li>
-          ))}
-        </ul>
-      </li>
-    </ul>
-  </section>
 
   <!-- Nội dung sáng -->
   <div class="sheet theme-light">
     <section id="gioi-thieu" class="wrap section">
-      <div class="grid gap-6 lg:grid-cols-[0.7fr_1.3fr] lg:gap-14">
-        <h2 class="h-section">Về Evad English</h2>
-        <p class="text-xl font-semibold leading-relaxed text-heading sm:text-2xl sm:leading-relaxed">{about.intro}</p>
+      <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
+        <div class="lg:sticky lg:top-28 lg:self-start">
+          <h2 class="h-section">Về Evad English</h2>
+          <div class="relative mt-8 rounded-[2rem] bg-white p-7 shadow-card ring-1 ring-sky/40 sm:p-9">
+            <span class="pointer-events-none absolute -top-7 left-6 select-none font-serif text-8xl leading-none text-gold" aria-hidden="true">“</span>
+            <p class="text-lg font-semibold leading-relaxed text-heading sm:text-xl sm:leading-relaxed">
+              {introParts.map((part, i) => (i % 2 ? <mark class="rounded-md bg-gold/45 px-0.5 text-heading [box-decoration-break:clone]">{part}</mark> : part))}
+            </p>
+            <div class="mt-7 flex items-center gap-4 border-t border-sky/30 pt-6">
+              <Image src={duyUs} alt="" width={112} class="size-14 rounded-full object-cover ring-4 ring-baby" aria-hidden="true" />
+              <div>
+                <p class="font-extrabold text-heading">{founderData.name}</p>
+                <p class="text-sm text-ink/70">{founderData.role}</p>
+              </div>
+            </div>
+          </div>
+          <ul class="mt-5 flex flex-wrap gap-2">
+            {site.stats.filter((st) => st.suffix !== '/10').map((st) => (
+              <li class="rounded-full bg-baby px-4 py-2 text-sm font-bold text-heading ring-1 ring-sky/40">
+                <span class="text-glow">{st.value}{st.suffix}</span> {st.label}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-2xl sm:text-3xl">Video Duy nói tiếng Anh</h3>
+          <div class="mt-6 grid gap-10">
+            {duyVideos.map((v) => (
+              <VideoCard video={v} label={`Phát video: ${v.caption}`} button="Xem video" />
+            ))}
+          </div>
+        </div>
       </div>
 
-      <!-- Điểm khác biệt: khối tối nổi giữa tờ sáng -->
-      <div class="theme-dark relative mt-14 overflow-hidden rounded-[2.5rem] px-6 py-10 sm:px-10 sm:py-12">
+      <!-- Đánh giá: bản gọn, ngay sau phần giới thiệu -->
+      <section id="danh-gia" class="mt-16 scroll-mt-28" aria-labelledby="fb-title">
+        <div class="theme-dark overflow-hidden rounded-[2.5rem] px-6 py-8 sm:px-10 sm:py-10">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <h2 id="fb-title" class="text-2xl sm:text-3xl">Học viên nói gì sau những buổi học</h2>
+            <div class="flex flex-wrap gap-2">
+              <a href="#cam-ket" class="btn btn-cta !px-5 !py-2.5 text-sm">Chúng tôi cam kết những gì</a>
+              <a href="#trai-nghiem" class="btn btn-ghost !px-5 !py-2.5 text-sm">Trải nghiệm của học viên</a>
+            </div>
+          </div>
+          <div class="mt-6"><ReviewSpotlight compact /></div>
+        </div>
+      </section>
+
+      <!-- Chúng tôi cam kết: khối tối nổi giữa tờ sáng -->
+      <div id="cam-ket" class="theme-dark relative mt-14 scroll-mt-28 overflow-hidden rounded-[2.5rem] px-6 py-10 sm:px-10 sm:py-12">
         <div class="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-azure/40 blur-3xl" aria-hidden="true"></div>
-        <h3 class="relative text-2xl sm:text-3xl">Điểm khác biệt</h3>
+        <h3 class="relative text-2xl sm:text-3xl">Chúng tôi cam kết</h3>
         <ul class="relative mt-8 grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-white/15">
           {about.differences.map((d, i) => (
             <li class:list={['md:px-8', i === 0 && 'md:pl-0', i === about.differences.length - 1 && 'md:pr-0']}>
               <span class="grid size-12 place-items-center rounded-2xl bg-gold text-deep" aria-hidden="true">
                 <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d={diffIcons[i % diffIcons.length]} /></svg>
               </span>
-              <p class="mt-5 text-xl font-extrabold text-heading">{d.title}</p>
-              <p class="mt-2 leading-relaxed text-ink/80">{d.text}</p>
+              <p class="mt-5 text-xl font-extrabold leading-snug text-heading">{d.title}</p>
+              <p class="mt-3 inline-flex items-start gap-2 rounded-xl bg-gold/15 px-3 py-1.5 text-sm font-bold text-gold ring-1 ring-gold/40">
+                <svg class="mt-0.5 size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
+                {d.text}
+              </p>
             </li>
           ))}
         </ul>
       </div>
-
-      <h3 class="mt-20 text-2xl sm:text-3xl">Một buổi học 1-1 làm được gì cho bạn</h3>
-      <div class="mt-10 grid gap-4 lg:grid-cols-4 lg:grid-rows-2">
-        <div class="card relative min-h-[22rem] overflow-hidden lg:col-span-2 lg:row-span-2">
-          <div data-tilt class="absolute inset-0">
-            <Image src={duyTeaching} alt="Thầy Duy đang dạy" width={760} class="size-full object-cover" />
-          </div>
-          <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-deep/90 to-transparent p-7 pt-24">
-            <p class="text-2xl font-extrabold text-white">Giáo viên được đào tạo bài bản để dạy ngôn ngữ</p>
-            <p class="mt-2 text-sm text-white/80">Chứng chỉ TESOL 120 giờ, được ALAP công nhận.</p>
-          </div>
-        </div>
-        <div class="card p-7">
-          <h3 class="text-xl">Một giáo viên, một học viên</h3>
-          <p class="mt-3 leading-relaxed text-ink/80">Cả buổi tập trung vào bạn, nên bạn được nói nhiều hơn.</p>
-        </div>
-        <div class="card p-7">
-          <h3 class="text-xl">Tốc độ do bạn quyết định</h3>
-          <p class="mt-3 leading-relaxed text-ink/80">Thấy nhanh hay chậm, nói với giáo viên và buổi sau sẽ được điều chỉnh.</p>
-        </div>
-        <div class="card p-7">
-          <h3 class="text-xl">Dùng được vào việc thật</h3>
-          <p class="mt-3 leading-relaxed text-ink/80">Học viên đem bài học vào viết email, báo cáo và làm nội dung bằng tiếng Anh.</p>
-        </div>
-        <div class="card p-7">
-          <h3 class="text-xl">Học online, ở đâu cũng được</h3>
-          <p class="mt-3 leading-relaxed text-ink/80">Chỉ cần điện thoại hoặc máy tính và đường truyền ổn định.</p>
-        </div>
-      </div>
     </section>
 
-    <!-- Duy AI speaking buddy -->
-    <div class="wrap pb-16 sm:pb-24"><DuyAI /></div>
-
-    <!-- Đánh giá: gọn trong một khối tối -->
-    <section id="danh-gia" class="wrap pb-16 sm:pb-24" aria-labelledby="fb-title">
-      <div class="theme-dark overflow-hidden rounded-[2.5rem] pt-10 sm:pt-12">
-        <div class="flex flex-wrap items-end justify-between gap-3 px-6 sm:px-10">
-          <h2 id="fb-title" class="text-2xl sm:text-3xl">Học viên nói gì sau những buổi học</h2>
-          <a href="/danh-gia" class="font-bold text-gold underline underline-offset-4">Xem tất cả đánh giá</a>
-        </div>
-        <div class="mt-8 px-6 sm:px-10"><ReviewSpotlight compact /></div>
-        <div class="mt-6 pb-4"><Ticker compact /></div>
-      </div>
-    </section>
+    <!-- Trải nghiệm của học viên: Duy AI speaking buddy + phần mềm -->
+    <div id="trai-nghiem" class="wrap grid scroll-mt-28 gap-10 pb-16 sm:pb-24">
+      <DuyAI />
+      <Software />
+    </div>
 
     <!-- Người sáng lập -->
     <section id="founder" class="wrap pb-16 sm:pb-24">

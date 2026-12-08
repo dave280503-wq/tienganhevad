@@ -46,10 +46,8 @@ export const inTier = (c: Course, t: Tier) => {
 
 export const nav = [
   { href: '/', label: 'Giới thiệu' },
-  { href: '/khoa-hoc', label: 'Các khóa học' },
+  { href: '/khoa-hoc', label: 'Các lớp học' },
   { href: '/doi-ngu-giao-vien', label: 'Đội ngũ giáo viên' },
-  { href: '/danh-gia', label: 'Đánh giá' },
-  { href: '/tim-khoa-hoc', label: 'Tìm khóa theo ngân sách' },
   { href: '/coaching-giao-vien', label: 'Coaching giáo viên' },
   { href: '/blog', label: 'Blog' },
 ];

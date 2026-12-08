@@ -2,9 +2,16 @@
   "order": 3,
   "title": "Tiếng Anh chốn công sở",
   "summary": "Lộ trình 2 tháng với các chủ đề nơi làm việc. Có sẵn mẫu câu để tự tin giao tiếp trong công việc.",
-  "audience": "Nền tảng cơ bản (A1+–A2)",
+  "cardPoints": [
+      "Bạn đi làm và cần GIAO TIẾP tự tin ở công sở",
+      "Bạn biết từ vựng nhưng chưa dùng được trong công việc",
+      "Bạn muốn có sẵn MẪU CÂU để dùng ngay khi làm việc"
+  ],
+  "audience": "Nền tảng cơ bản (đầu vào A1–A2)",
   "cover": "../../assets/founder/duy-teaching.jpg",
   "coverPosition": "center 25%",
+  "card": "../../assets/courses/cong-viec.webp",
+  "cardPosition": "center 30%",
   "video": {
     "src": "/videos/cong-viec.mp4",
     "poster": "/videos/cong-viec-poster.webp",
@@ -36,6 +43,16 @@
     "Phát âm chuẩn bản xứ",
     "Dùng slang và các cụm từ tự nhiên, không sách vở"
   ],
+  "journey": {
+    "start": "A1+–A2, biết từ nhưng chưa dùng được",
+    "end": "Tự tin giao tiếp nơi làm việc",
+    "steps": [
+      {
+        "time": "2 tháng",
+        "label": "Chủ đề công sở"
+      }
+    ]
+  },
   "roadmap": [
     {
       "title": "Lộ trình 2 tháng",

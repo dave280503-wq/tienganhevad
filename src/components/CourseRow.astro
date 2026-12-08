@@ -14,26 +14,47 @@ const c = course.data;
 const href = `/khoa-hoc/${course.id}`;
 const price = priceLabel(c);
 const arrow = 'M5 12h14M13 6l6 6-6 6';
+// Cụm VIẾT HOA trong cardPoints được tô nổi và chuyển về chữ thường (vd "XÂY NỀN" -> "xây nền")
+const emphasize = (t: string) =>
+  t.split(/(\p{Lu}{2,}(?:\s+\p{Lu}{2,})*)/u).filter(Boolean)
+    .map((part) => (/^\p{Lu}{2,}/u.test(part) ? { text: part.toLocaleLowerCase('vi'), strong: true } : { text: part, strong: false }));
 ---
 {variant === 'summary' ? (
   // Hai khóa đầu rộng hơn trên máy tính (lưới 6 cột: 3 + 3, rồi 2 + 2 + 2)
   <li class:list={['group md:last:odd:col-span-2', c.order <= 2 ? 'lg:col-span-3' : 'lg:col-span-2']}>
     <a href={href} class="flex h-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-card ring-1 ring-sky/40 transition duration-300 hover:-translate-y-1.5 hover:shadow-lift">
       <div class="relative isolate h-48 overflow-hidden bg-[#091a3d] sm:h-56">
-        {c.cover && (
-          <Image src={c.cover} alt="" width={720} aria-hidden="true"
-            class="absolute inset-0 -z-10 size-full object-cover opacity-75 grayscale transition duration-700 group-hover:scale-105 group-hover:opacity-95"
-            style={`object-position: ${c.coverPosition}`} />
+        {(c.card ?? c.cover) && (
+          <Image src={c.card ?? c.cover!} alt="" width={720} aria-hidden="true"
+            class="absolute inset-0 -z-10 size-full object-cover grayscale-[35%] transition duration-700 group-hover:scale-105 group-hover:grayscale-0"
+            style={`object-position: ${c.card ? c.cardPosition : c.coverPosition}`} />
         )}
-        <span class="absolute inset-0 -z-10 bg-[#2f6fe0] mix-blend-color" aria-hidden="true"></span>
-        <span class="absolute inset-0 -z-10 bg-gradient-to-t from-[#061330] via-[#061330]/35 to-transparent" aria-hidden="true"></span>
+        <span class="absolute inset-0 -z-10 bg-[#2f6fe0]/35 mix-blend-color transition duration-700 group-hover:opacity-0" aria-hidden="true"></span>
+        <span class="absolute inset-0 -z-10 bg-gradient-to-t from-[#061330]/90 via-[#061330]/25 to-transparent" aria-hidden="true"></span>
         <span class="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-[#06214f] backdrop-blur">{c.audience}</span>
         <h3 class="absolute inset-x-6 bottom-5 text-2xl font-extrabold leading-tight !text-white sm:text-[1.7rem]">{c.title}</h3>
       </div>
       <div class="flex flex-1 flex-col p-6">
-        <p class="leading-relaxed text-ink/80">{c.summary}</p>
-        {c.highlights.length > 0 && (
-          <ul class="mt-5 flex flex-wrap gap-2">
+        {c.cardPoints.length > 0 ? (
+          <div>
+            <p class="text-xs font-extrabold uppercase tracking-[0.14em] text-glow">Dành cho bạn nếu</p>
+            <ul class="mt-3 grid gap-3">
+              {c.cardPoints.map((h) => (
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-gold text-deep shadow-[0_4px_10px_-4px_rgb(245_185_58/0.9)]" aria-hidden="true">
+                    <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7" /></svg>
+                  </span>
+                  <span class="text-[0.95rem] leading-snug text-ink/85">
+                    {emphasize(h).map((p) => p.strong
+                      ? <strong class="rounded bg-gold/35 px-0.5 font-extrabold text-heading [box-decoration-break:clone]">{p.text}</strong>
+                      : p.text)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : c.highlights.length > 0 && (
+          <ul class="flex flex-wrap gap-2">
             {c.highlights.slice(0, 3).map((h) => <li class="rounded-full bg-baby px-3 py-1 text-xs font-bold text-heading">{h}</li>)}
           </ul>
         )}

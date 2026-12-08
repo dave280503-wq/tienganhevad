@@ -2,9 +2,16 @@
   "order": 2,
   "title": "Nói tiếng Anh hàng ngày",
   "summary": "Hết ngập ngừng khi nói. Dùng ngay cấu trúc câu, slang và cụm từ tự nhiên trong giao tiếp đời thường.",
-  "audience": "Nền tảng cơ bản (A1+–A2)",
+  "cardPoints": [
+      "Bạn biết từ vựng nhưng KHÔNG DÙNG ĐƯỢC khi nói",
+      "Bạn hay NGẬP NGỪNG, không ghép được thành câu",
+      "Bạn muốn hiểu và dùng SLANG, cụm từ tự nhiên"
+  ],
+  "audience": "Nền tảng cơ bản (đầu vào A1–A2)",
   "cover": "../../assets/founder/duy-work.jpg",
   "coverPosition": "70% 40%",
+  "card": "../../assets/courses/hang-ngay.webp",
+  "cardPosition": "center 40%",
   "video": {
     "src": "/videos/noi-hang-ngay.mp4",
     "poster": "/videos/noi-hang-ngay-poster.webp",
@@ -36,6 +43,20 @@
     "Phát âm chuẩn bản xứ",
     "Dùng slang và các cụm từ tự nhiên, không sách vở"
   ],
+  "journey": {
+    "start": "A1+–A2, nói còn ngập ngừng",
+    "end": "Giao tiếp tự nhiên hằng ngày",
+    "steps": [
+      {
+        "time": "Tháng 1–2",
+        "label": "Getting Started"
+      },
+      {
+        "time": "Tháng 3",
+        "label": "Advanced"
+      }
+    ]
+  },
   "roadmap": [
     {
       "title": "Tháng 1–2: Getting Started",

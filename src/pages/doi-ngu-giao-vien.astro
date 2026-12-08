@@ -3,7 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
-import team from '../assets/team/team-group.jpg';
+import team from '../assets/team/team-group-che.jpg';
 import about from '../content/about.json';
 
 const check = 'M5 12l5 5L20 7';
@@ -21,8 +21,9 @@ const fbShots = await Promise.all(
 const tilts = ['-rotate-2', 'rotate-2', 'rotate-1', '-rotate-1'];
 ---
 <Base title="Đội ngũ giáo viên" description="Giáo viên Evad English có kinh nghiệm giảng dạy, bằng cấp tiếng Anh và được đào tạo bài bản để dạy ngoại ngữ.">
-  <PageHero title="Đội ngũ giáo viên" cover={team} coverPosition="center 30%"
-    lead="Các giáo viên Evad English trong ngày nhận chứng chỉ TESOL." />
+  <PageHero title="Đội ngũ giáo viên" highlight="giáo viên" eyebrow="Đội ngũ Evad English"
+    photo={team} photoPosition="center 30%" photoCaption="Ngày nhận chứng chỉ TESOL"
+    lead="Chúng tôi đều được đào tạo để giảng dạy, cũng như chuyên môn rất cao để giúp đỡ học viên." />
   <div class="sheet theme-light">
     <div class="wrap section !pb-8">
       <div class="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">

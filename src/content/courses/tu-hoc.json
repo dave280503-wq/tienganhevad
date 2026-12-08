@@ -2,6 +2,11 @@
   "order": 5,
   "title": "Tự học có hướng dẫn",
   "summary": "Chọn chương trình phù hợp, nhận tài liệu qua phần mềm học, làm bài tập mỗi tuần và được feedback.",
+  "cardPoints": [
+      "Bạn muốn TỰ HỌC theo thời gian của mình",
+      "Bạn cần tài liệu và BÀI TẬP MỖI TUẦN trên phần mềm",
+      "Bạn muốn được giáo viên FEEDBACK, không học một mình"
+  ],
   "audience": "Tự học, có người chỉ đường",
   "cover": "../../assets/software/tong-quan.png",
   "coverPosition": "left top",
@@ -19,6 +24,20 @@
   "priceType": "week",
   "originalPrice": 289000,
   "price": 99000,
+  "journey": {
+    "start": "Chọn chương trình phù hợp",
+    "end": "Tự học đều, có feedback",
+    "steps": [
+      {
+        "time": "Bước 1",
+        "label": "Tài liệu và hướng dẫn"
+      },
+      {
+        "time": "Bước 2",
+        "label": "Ôn luyện và nhận feedback"
+      }
+    ]
+  },
   "roadmap": [
     {
       "title": "Chọn chương trình phù hợp",
