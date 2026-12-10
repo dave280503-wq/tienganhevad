@@ -1,0 +1,286 @@
+---
+// Trang ưu đãi cho bài quảng cáo: chọn lớp -> ra tổng tiền -> quét QR chuyển khoản -> nhắn Zalo kèm ảnh chuyển khoản.
+// Ảnh QR ngân hàng: thả vào src/assets/bank-qr.png (hoặc .jpg/.webp) là hiện ra, không cần sửa code.
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Promo from '../components/Promo.astro';
+import { ctaHref, ctaExternal, vnd } from '../lib';
+
+const qrs = import.meta.glob<{ default: ImageMetadata }>('../assets/bank-qr.{png,jpg,jpeg,webp}', { eager: true });
+const qr = Object.values(qrs)[0]?.default;
+
+const courses = (await getCollection('courses')).sort((a, b) => a.data.order - b.data.order);
+const promo = courses.find((c) => c.data.promo)?.data.promo;
+// Lớp 1-1 đóng theo tháng: số buổi trong một tháng = số buổi/tuần x 4
+const monthly = courses.filter((c) => c.data.priceType === 'session' && c.data.price).map((c) => {
+  const perMonth = (c.data.sessionsPerWeek ?? 2) * 4;
+  const was = c.data.originalPrice ? c.data.originalPrice * perMonth : undefined;
+  return { id: c.id, title: c.data.title, price: c.data.price!, original: c.data.originalPrice, perMonth, total: c.data.price! * perMonth, was, promo: c.data.promo };
+});
+// Tự học có hướng dẫn: chọn số tuần
+const selfStudy = [
+  { weeks: 5, price: 168000 },
+  { weeks: 10, price: 129000 },
+  { weeks: 20, price: 99000 },
+];
+// Giá gói tự học so với mua lẻ từng tuần ở mức gói 5 tuần
+const baseWeek = selfStudy[0].price;
+const bank = { name: 'VIB', owner: 'NGUYỄN NGỌC HOÀNG DUY', number: '985946824' };
+// Thông tin ngắn từng khóa (lấy từ src/content/courses)
+const briefs = courses.map((c) => {
+  const m = monthly.find((x) => x.id === c.id);
+  const price = m ? { now: `${(m.price / 1000)}k/buổi`, was: m.original ? `${m.original / 1000}k` : undefined }
+    : c.data.priceType === 'week' ? { now: `từ ${selfStudy.at(-1)!.price / 1000}k/tuần`, was: undefined }
+    : { now: 'Báo giá theo lộ trình riêng', was: undefined };
+  return { c, price };
+});
+const contactCourses = courses.filter((c) => c.data.priceType === 'contact');
+const tuHoc = courses.find((c) => c.data.priceType === 'week');
+const zalo = { href: ctaHref, target: ctaExternal ? '_blank' : undefined, rel: ctaExternal ? 'noopener' : undefined };
+const stepNo = 'grid size-9 shrink-0 place-items-center rounded-full bg-azure text-sm font-extrabold text-white';
+---
+<Base title="Ưu đãi tháng 12" description="Đăng ký học tại Evad English trong tháng 12 để giữ ưu đãi tặng 500.000đ, hoặc làm test trình độ miễn phí.">
+  <PageHero title="Giữ chỗ ngay để nhận ưu đãi" highlight="ưu đãi" eyebrow="Ưu đãi tháng 12: tặng 500.000đ"
+    lead={promo ?? 'Đăng ký học để giữ ưu đãi, hoặc làm test trình độ miễn phí trước.'}>
+    <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:max-w-2xl">
+      <a href="#dang-ky" class="btn btn-cta !whitespace-normal py-3 text-center leading-snug" data-magnetic>Đăng ký học để giữ ưu đãi 500k</a>
+      <a {...zalo} class="btn btn-ghost !whitespace-normal py-3 text-center leading-snug">Làm test trình độ FREE</a>
+    </div>
+    <a href="#cac-khoa" class="btn mt-3 gap-2 bg-gold/10 text-gold ring-2 ring-gold/50 hover:bg-gold/20">
+      Xem thông tin các khóa học
+      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+    </a>
+  </PageHero>
+
+  <div class="sheet theme-light">
+    <div class="wrap section grid gap-20">
+      <section id="cac-khoa" aria-labelledby="cac-khoa-h" class="scroll-mt-28">
+        <h2 id="cac-khoa-h" class="h-section">Các khóa học</h2>
+        <p class="lead mt-3">Chọn lớp phù hợp với bạn, rồi bấm "Đăng ký khóa này" để giữ chỗ.</p>
+        <ul class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {briefs.map(({ c, price }) => (
+            <li class="flex flex-col overflow-hidden rounded-[2rem] bg-white shadow-card ring-1 ring-sky/40">
+              <div class="relative isolate h-40 overflow-hidden bg-[#091a3d]">
+                {(c.data.card ?? c.data.cover) && (
+                  <Image src={c.data.card ?? c.data.cover!} alt="" width={640} aria-hidden="true" class="absolute inset-0 -z-10 size-full object-cover grayscale-[35%]"
+                    style={`object-position: ${c.data.card ? c.data.cardPosition : c.data.coverPosition}`} />
+                )}
+                <span class="absolute inset-0 -z-10 bg-gradient-to-t from-[#061330]/90 via-[#061330]/30 to-transparent" aria-hidden="true"></span>
+                <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-[#06214f]">{c.data.audience}</span>
+                {c.data.promo && <span class="absolute right-4 top-4 rounded-full bg-gold px-3 py-1 text-xs font-extrabold text-deep shadow">Tặng 500k</span>}
+                <h3 class="absolute inset-x-5 bottom-4 text-xl font-extrabold leading-tight !text-white">{c.data.title}</h3>
+              </div>
+              <div class="flex flex-1 flex-col p-5">
+                <p class="leading-relaxed text-ink/80">{c.data.summary}</p>
+                {c.data.highlights.length > 0 && (
+                  <ul class="mt-4 grid gap-2 text-sm">
+                    {c.data.highlights.slice(0, 3).map((h) => (
+                      <li class="flex items-start gap-2">
+                        <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gold text-deep" aria-hidden="true">
+                          <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7" /></svg>
+                        </span>
+                        <span class="text-ink/85">{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                <div class="mt-auto pt-5">
+                  <p class="flex flex-wrap items-baseline gap-2">
+                    {price.was && <del class="font-bold text-ink/45">{price.was}</del>}
+                    <span class="text-2xl font-extrabold text-glow">{price.now}</span>
+                  </p>
+                  <div class="mt-4 flex flex-wrap items-center gap-3">
+                    <a href="#dang-ky" data-pick={c.id} class="btn btn-cta !min-h-11 flex-1" data-magnetic>Đăng ký khóa này</a>
+                    <a href={`/khoa-hoc/${c.id}`} class="text-sm font-bold text-glow underline-offset-4 hover:underline">Xem chi tiết</a>
+                  </div>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="dang-ky" aria-labelledby="dang-ky-h" class="mx-auto grid max-w-3xl scroll-mt-28 gap-6" data-checkout>
+        <h2 id="dang-ky-h" class="h-section">Đăng ký học</h2>
+
+        <!-- Bước 1: chọn lớp -->
+        <div class="rounded-[2rem] bg-white p-6 shadow-card ring-1 ring-sky/40 sm:p-8">
+          <div class="flex items-center gap-4">
+            <span class={stepNo}>1</span>
+            <label for="lop" class="text-xl font-extrabold text-heading">Chọn lớp bạn muốn học</label>
+          </div>
+          <select id="lop" data-course class="mt-5 w-full rounded-2xl bg-baby/50 px-4 py-4 text-base font-bold text-heading ring-1 ring-sky/50 focus:outline-none focus:ring-2 focus:ring-glow">
+            <option value="" selected disabled>Bấm để chọn lớp</option>
+            {monthly.map((m) => <option value={m.id}>{m.title}</option>)}
+            {contactCourses.map((c) => <option value={c.id}>{c.data.title}</option>)}
+            {tuHoc && <option value={tuHoc.id}>{tuHoc.data.title}</option>}
+          </select>
+
+          {monthly.map((m) => (
+            <div data-panel={m.id} data-total={m.total} data-promo={m.promo ? '' : undefined} hidden class="mt-6">
+              <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0b2a66] to-deep p-6 text-white shadow-lift">
+                <span class="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-gold/20 blur-2xl" aria-hidden="true"></span>
+                <p class="text-sm font-bold uppercase tracking-[0.14em] text-white/70">Học phí 1 tháng · {m.perMonth} buổi</p>
+                {m.was && (
+                  <p class="mt-3 flex flex-wrap items-center gap-2">
+                    <del class="text-xl font-bold text-white/50 decoration-[#e5484d] decoration-2">{vnd(m.was)}</del>
+                    <span class="rounded-full bg-[#e5484d] px-2.5 py-0.5 text-xs font-extrabold">Giảm {Math.round((1 - m.total / m.was) * 100)}%</span>
+                  </p>
+                )}
+                <p class="mt-1 text-5xl font-extrabold tracking-tight text-gold">{vnd(m.total)}</p>
+                <p class="mt-3 text-sm text-white/80">Chỉ {vnd(m.price)}/buổi{m.original && <> (giá gốc {vnd(m.original)})</>} · 2 buổi/tuần</p>
+                {m.was && <p class="mt-3 inline-flex rounded-full bg-white/10 px-3 py-1 text-sm font-bold text-gold ring-1 ring-gold/40">Tiết kiệm {vnd(m.was - m.total)} mỗi tháng</p>}
+                <p class="mt-3 text-sm text-white/70">Đóng học phí theo tháng, không ép cả lộ trình</p>
+              </div>
+              {m.promo && <Promo text={m.promo} class="mt-4" />}
+            </div>
+          ))}
+
+          {contactCourses.map((c) => (
+            <div data-panel={c.id} hidden class="mt-6 rounded-2xl bg-baby/40 p-5">
+              <p class="font-semibold text-heading">Lộ trình được thiết kế riêng cho bạn, nên học phí sẽ được báo sau khi trao đổi.</p>
+              <a {...zalo} class="btn btn-cta mt-4 w-full sm:w-auto" data-magnetic>Nhắn Zalo để được tư vấn</a>
+            </div>
+          ))}
+
+          {tuHoc && (
+            <fieldset data-panel={tuHoc.id} hidden class="mt-6">
+              <legend class="text-sm font-bold text-ink/70">Chọn số tuần</legend>
+              <div class="mt-3 grid gap-3 sm:grid-cols-3">
+                {selfStudy.map((s, i) => (
+                  <label class="cursor-pointer rounded-2xl bg-baby/40 p-4 ring-1 ring-sky/40 transition has-[:checked]:bg-gold/20 has-[:checked]:ring-2 has-[:checked]:ring-gold">
+                    <input type="radio" name="tuan" value={s.weeks} data-total={s.price * s.weeks} class="sr-only" checked={i === 0} />
+                    <span class="block text-lg font-extrabold text-heading">{s.weeks} tuần</span>
+                    <span class="block text-sm text-ink/75">{vnd(s.price)}/tuần</span>
+                    {s.price < baseWeek && <del class="mt-2 block text-sm font-bold text-ink/45">{vnd(baseWeek * s.weeks)}</del>}
+                    <span class:list={['block text-xl font-extrabold text-glow', s.price >= baseWeek && 'mt-2']}>{vnd(s.price * s.weeks)}</span>
+                    {s.price < baseWeek && <span class="mt-1 inline-flex rounded-full bg-gold/30 px-2 py-0.5 text-xs font-extrabold text-heading">Tiết kiệm {vnd((baseWeek - s.price) * s.weeks)}</span>}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+        </div>
+
+        <!-- Bước 2 và 3: chỉ hiện khi đã chọn lớp có giá -->
+        <div data-pay hidden class="grid gap-6">
+          <div class="rounded-[2rem] bg-white p-6 shadow-card ring-1 ring-sky/40 sm:p-8">
+            <div class="flex items-center gap-4">
+              <span class={stepNo}>2</span>
+              <h3 class="text-xl font-extrabold text-heading">Chuyển khoản</h3>
+            </div>
+            <p class="mt-5 flex flex-wrap items-baseline justify-between gap-2 rounded-2xl bg-deep p-5 text-white">
+              <span class="font-bold text-white/80">Số tiền cần chuyển</span>
+              <span class="text-3xl font-extrabold text-gold" data-total-out></span>
+            </p>
+            <div class="mt-6 grid items-start gap-6 md:grid-cols-[auto_1fr]">
+              {qr ? (
+                <div class="mx-auto w-64">
+                  <Image src={qr} alt={`Mã QR chuyển khoản ${bank.name}, ${bank.owner}`} width={600} class="h-auto w-full rounded-3xl ring-1 ring-sky/40" data-zoom />
+                  <dl class="mt-4 grid gap-1 text-sm">
+                    <div class="flex justify-between gap-3"><dt class="text-ink/70">Ngân hàng</dt><dd class="font-bold text-heading">{bank.name}</dd></div>
+                    <div class="flex justify-between gap-3"><dt class="text-ink/70">Chủ tài khoản</dt><dd class="text-right font-bold text-heading">{bank.owner}</dd></div>
+                    <div class="flex items-center justify-between gap-3"><dt class="text-ink/70">Số tài khoản</dt>
+                      <dd class="flex items-center gap-2 font-bold text-heading">{bank.number}
+                        <button type="button" data-copy-text={bank.number} class="rounded-full bg-baby px-2.5 py-1 text-xs font-bold text-glow">Chép</button></dd></div>
+                  </dl>
+                </div>
+              ) : (
+                <p class="placeholder w-64">[Đang cập nhật] Mã QR chuyển khoản sẽ hiện ở đây.</p>
+              )}
+              <div>
+                <p class="font-bold text-heading">Nội dung chuyển khoản: <span class="text-glow">Số Zalo - Họ tên</span></p>
+                <p class="mt-1 text-sm text-ink/70">Điền vào đây để tạo sẵn nội dung, rồi bấm Sao chép.</p>
+                <div class="mt-4 grid gap-3">
+                  <input data-phone type="tel" inputmode="numeric" autocomplete="tel" placeholder="Số Zalo của bạn"
+                    class="rounded-2xl bg-baby/40 px-4 py-3 text-base ring-1 ring-sky/50 focus:outline-none focus:ring-2 focus:ring-glow" />
+                  <input data-name type="text" autocomplete="name" placeholder="Họ và tên"
+                    class="rounded-2xl bg-baby/40 px-4 py-3 text-base ring-1 ring-sky/50 focus:outline-none focus:ring-2 focus:ring-glow" />
+                </div>
+                <div class="mt-4 flex items-center gap-3 rounded-2xl bg-gold/15 p-3 ring-1 ring-gold/60">
+                  <code data-memo class="min-w-0 flex-1 break-words font-bold text-heading">0912345678 - Nguyen Van A</code>
+                  <button type="button" data-copy class="btn btn-primary !min-h-10 shrink-0 !px-4 text-sm">Sao chép</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-[2rem] bg-white p-6 shadow-card ring-1 ring-sky/40 sm:p-8">
+            <div class="flex items-center gap-4">
+              <span class={stepNo}>3</span>
+              <h3 class="text-xl font-extrabold text-heading">Nhắn Zalo kèm ảnh chuyển khoản</h3>
+            </div>
+            <p class="mt-4 text-ink/80">Chuyển khoản xong, bạn chụp màn hình giao dịch và gửi qua Zalo. Bên mình xác nhận và xếp lịch học cho bạn.</p>
+            <a {...zalo} class="btn btn-cta mt-5 w-full sm:w-auto" data-magnetic>Gửi ảnh chuyển khoản qua Zalo</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Bỏ dấu tiếng Việt cho nội dung chuyển khoản (nhiều ngân hàng không nhận chữ có dấu)
+  const plain = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+  const vnd = (n: number) => n.toLocaleString('vi-VN') + 'đ';
+
+  function init() {
+    const root = document.querySelector<HTMLElement>('[data-checkout]');
+    if (!root) return;
+    const select = root.querySelector<HTMLSelectElement>('[data-course]')!;
+    const panels = root.querySelectorAll<HTMLElement>('[data-panel]');
+    const pay = root.querySelector<HTMLElement>('[data-pay]')!;
+    const out = root.querySelector<HTMLElement>('[data-total-out]')!;
+    const phone = root.querySelector<HTMLInputElement>('[data-phone]')!;
+    const name = root.querySelector<HTMLInputElement>('[data-name]')!;
+    const memo = root.querySelector<HTMLElement>('[data-memo]')!;
+    const copy = root.querySelector<HTMLButtonElement>('[data-copy]')!;
+
+    const update = () => {
+      let total = 0;
+      panels.forEach((p) => {
+        const on = p.dataset.panel === select.value;
+        p.hidden = !on;
+        if (!on) return;
+        if (p.dataset.total) total = Number(p.dataset.total);
+        const week = p.querySelector<HTMLInputElement>('input[name="tuan"]:checked');
+        if (week) total = Number(week.dataset.total);
+      });
+      pay.hidden = !total;
+      out.textContent = total ? vnd(total) : '';
+    };
+    const updateMemo = () => {
+      const p = phone.value.replace(/\D/g, '');
+      const n = plain(name.value.trim().replace(/\s+/g, ' '));
+      memo.textContent = p || n ? `${p || 'Số Zalo'} - ${n || 'Họ tên'}` : '0912345678 - Nguyen Van A';
+    };
+
+    select.addEventListener('change', update);
+    root.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).name === 'tuan') update(); });
+    phone.addEventListener('input', updateMemo);
+    name.addEventListener('input', updateMemo);
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(memo.textContent ?? ''); copy.textContent = 'Đã chép'; }
+      catch { copy.textContent = 'Chép tay giúp mình'; }
+      setTimeout(() => (copy.textContent = 'Sao chép'), 2000);
+    });
+    // Nút "Đăng ký khóa này": chọn sẵn lớp rồi cuộn xuống phần đăng ký
+    document.querySelectorAll<HTMLAnchorElement>('[data-pick]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      select.value = a.dataset.pick!;
+      update();
+      root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+    root.querySelectorAll<HTMLButtonElement>('[data-copy-text]').forEach((b) => b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copyText!); b.textContent = 'Đã chép'; } catch {}
+      setTimeout(() => (b.textContent = 'Chép'), 2000);
+    }));
+    // Link quảng cáo có thể gắn sẵn lớp: /uudai?lop=nen-tang
+    const pre = new URLSearchParams(location.search).get('lop');
+    if (pre && select.querySelector(`option[value="${CSS.escape(pre)}"]`)) select.value = pre;
+    update();
+  }
+  document.addEventListener('astro:page-load', init);
+</script>
