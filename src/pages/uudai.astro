@@ -1,88 +1,168 @@
 ---
-// Trang ưu đãi cho bài quảng cáo: thông tin ngắn từng khóa + khung đăng ký (components/Checkout.astro).
+// Trang ưu đãi (trang bán hàng cho quảng cáo): phần đầu gọn + phiếu quà 500k, đánh giá dạng thẻ nhỏ,
+// thẻ khóa học nhỏ, rồi khung đăng ký (components/Checkout.astro).
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
 import Checkout from '../components/Checkout.astro';
-import ReviewSpotlight from '../components/ReviewSpotlight.astro';
 import { ctaHref, ctaExternal, selfStudy, monthlyFee } from '../lib';
+import { loadReviews } from '../reviews';
 
 const courses = (await getCollection('courses')).sort((a, b) => a.data.order - b.data.order);
-const promo = courses.find((c) => c.data.promo)?.data.promo;
 const monthly = courses.map((c) => monthlyFee(c.id, c.data)).filter((m) => m !== undefined);
+const promoCourses = courses.filter((c) => c.data.promo).map((c) => c.data.title);
 // Thông tin ngắn từng khóa (lấy từ src/content/courses)
 const briefs = courses.map((c) => {
   const m = monthly.find((x) => x.id === c.id);
-  const price = m ? { now: `${(m.price / 1000)}k/buổi`, was: m.original ? `${m.original / 1000}k` : undefined }
+  const price = m ? { now: `${m.price / 1000}k/buổi`, was: m.original ? `${m.original / 1000}k` : undefined }
     : c.data.priceType === 'week' ? { now: `từ ${selfStudy.at(-1)!.price / 1000}k/tuần`, was: undefined }
     : { now: 'Báo giá theo lộ trình riêng', was: undefined };
   return { c, price };
 });
+// Đánh giá của học viên (bỏ nhận xét của giáo viên)
+const reviews = (await loadReviews()).filter((r) => !/giáo viên/i.test(r.author));
 const zalo = { href: ctaHref, target: ctaExternal ? '_blank' : undefined, rel: ctaExternal ? 'noopener' : undefined };
+const gift = 'M3 8h18v4H3zM12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5';
+const check = 'M5 12l5 5L20 7';
+// Video dọc của Duy ở phần đầu (public/videos, nén từ IMG_5210.MOV)
+const reel = { src: '/videos/uudai-duy.mp4', poster: '/videos/uudai-duy-poster.webp' };
 ---
 <Base title="Ưu đãi tháng 12" description="Đăng ký học tại Evad English trong tháng 12 để giữ ưu đãi tặng 500.000đ, hoặc làm test trình độ miễn phí.">
-  <PageHero title="Giữ chỗ ngay để nhận ưu đãi" highlight="ưu đãi" eyebrow="Ưu đãi tháng 12: tặng 500.000đ"
-    lead={promo ?? 'Đăng ký học để giữ ưu đãi, hoặc làm test trình độ miễn phí trước.'}>
-    <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:max-w-2xl">
-      <a href="#dang-ky" class="btn btn-cta !whitespace-normal py-3 text-center leading-snug" data-magnetic>Đăng ký học để giữ ưu đãi 500k</a>
-      <a {...zalo} class="btn btn-ghost !whitespace-normal py-3 text-center leading-snug">Làm test trình độ FREE</a>
+  <!-- Phần đầu: gọn, khoảng nửa màn hình điện thoại -->
+  <header class="page-hero">
+    <div class="pointer-events-none absolute -right-20 top-10 -z-10 size-80 rounded-full bg-gold/15 blur-3xl" aria-hidden="true"></div>
+    <div class="wrap grid gap-10 pb-12 pt-[6.5rem] sm:pt-32 lg:grid-cols-[1fr_auto] lg:items-center lg:pb-20">
+      <div>
+        <!-- Điện thoại: tiêu đề bên trái, video nhỏ bên phải -->
+        <div class="grid grid-cols-[1fr_auto] items-start gap-4 lg:block">
+        <div>
+        <p class="inline-flex items-center gap-2 rounded-full bg-[#e5484d] whitespace-nowrap px-2.5 py-1 text-[0.68rem] font-extrabold uppercase text-white shadow sm:px-3 sm:text-xs sm:tracking-wide-[0_6px_18px_-6px_rgb(229_72_77/0.8)]">
+          <span class="size-1.5 animate-pulse rounded-full bg-white" aria-hidden="true"></span>
+          Ưu đãi tháng 12<span data-days hidden></span>
+        </p>
+        <h1 class="mt-3 text-[2rem] font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl lg:text-[3.4rem]">
+          Giữ chỗ ngay để nhận <span class="text-gold">ưu đãi</span>
+        </h1>
+        <p class="mt-3 flex items-center gap-2 text-sm leading-snug text-ink/90 lg:hidden">
+          <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gold text-deep" aria-hidden="true">
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={gift} /></svg>
+          </span>
+          <span>Tặng <strong class="text-lg font-extrabold text-gold">500.000đ</strong> tiền mặt</span>
+        </p>
+        </div>
+        <div class="w-[6.5rem] sm:w-36 lg:hidden" data-reel>
+          <div class="relative aspect-[9/16] overflow-hidden rounded-2xl bg-deep shadow-lift ring-2 ring-gold/80">
+            <video class="size-full object-cover" playsinline preload="none" poster={reel.poster}><source src={reel.src} type="video/mp4" /></video>
+            <button type="button" data-reel-play aria-label="Phát video Duy chia sẻ" class="absolute inset-0 grid place-items-center bg-gradient-to-t from-deep/70 to-transparent">
+              <span class="grid size-10 place-items-center rounded-full bg-gold text-deep shadow-lift"><svg class="ml-0.5 size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" /></svg></span>
+              <span class="absolute inset-x-1 bottom-1.5 text-center text-[0.68rem] font-extrabold leading-tight text-white">Nghe Duy chia sẻ</span>
+            </button>
+          </div>
+        </div>
+        </div>
+
+
+        <div class="mt-4 grid max-w-lg grid-cols-2 gap-2.5 sm:mt-7 sm:gap-3">
+          <a href="#dang-ky" class="btn btn-cta !min-h-12 !whitespace-normal !px-3 py-2 text-center text-sm leading-tight sm:text-base" data-magnetic>Đăng ký học để giữ ưu đãi 500k</a>
+          <a {...zalo} class="btn btn-ghost !min-h-12 !whitespace-normal !px-3 py-2 text-center text-sm leading-tight sm:text-base">Làm test trình độ FREE</a>
+        </div>
+        <a href="#cac-khoa" class="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-gold hover:underline sm:mt-4">
+          Xem thông tin các khóa học
+          <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+        </a>
+      </div>
+
+      <!-- Phiếu quà, bản lớn cho máy tính -->
+      <aside class="relative hidden items-center lg:flex">
+        <div class="relative z-0 w-60 shrink-0 xl:w-64" data-reel>
+          <div class="pointer-events-none absolute -inset-5 -z-10 rounded-[3rem] bg-azure/40 blur-3xl" aria-hidden="true"></div>
+          <div class="relative aspect-[9/16] overflow-hidden rounded-[1.75rem] bg-deep shadow-lift ring-4 ring-white/15">
+            <video class="size-full object-cover" playsinline preload="none" poster={reel.poster}><source src={reel.src} type="video/mp4" /></video>
+            <button type="button" data-reel-play aria-label="Phát video Duy chia sẻ" class="group absolute inset-0 bg-gradient-to-t from-deep/75 via-transparent to-transparent">
+              <span class="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full bg-gold py-1.5 pl-1.5 pr-4 text-sm font-extrabold text-deep shadow-lift transition group-hover:scale-105">
+                <span class="grid size-8 place-items-center rounded-full bg-deep text-gold"><svg class="ml-0.5 size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" /></svg></span>
+                Nghe Duy chia sẻ
+              </span>
+            </button>
+          </div>
+        </div>
+        <div class="relative z-10 -ml-8 mt-24 w-64 shrink-0 -rotate-3 rounded-[1.6rem] bg-gradient-to-br from-gold to-[#f5b93a] p-1.5 shadow-[0_30px_60px_-25px_rgb(245_185_58/0.7)] xl:w-72">
+          <div class="rounded-[1.3rem] border-2 border-dashed border-deep/25 bg-gradient-to-br from-[#fff7e0] to-[#ffe9b0] p-5 text-deep">
+            <p class="flex items-center gap-2 text-sm font-extrabold uppercase tracking-[0.18em]">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={gift} /></svg>
+              Phiếu quà tặng
+            </p>
+            <p class="mt-1 text-[2.6rem] font-black leading-tight tracking-tight">500.000đ</p>
+            <p class="font-bold">tiền mặt cho học viên mới</p>
+            <ul class="mt-4 grid gap-2 border-t-2 border-dashed border-deep/20 pt-4 text-sm font-semibold">
+              {['Học đủ số buổi', 'Hoàn thành bài tập đúng hạn'].map((t) => (
+                <li class="flex items-center gap-2"><svg class="size-4 text-[#1a7f4b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>{t}</li>
+              ))}
+            </ul>
+            {promoCourses.length > 0 && <p class="mt-3 text-xs font-semibold text-deep/70">Áp dụng: {promoCourses.join(', ')}</p>}
+          </div>
+        </div>
+      </aside>
     </div>
-    <a href="#cac-khoa" class="btn mt-3 gap-2 bg-gold/10 text-gold ring-2 ring-gold/50 hover:bg-gold/20">
-      Xem thông tin các khóa học
-      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
-    </a>
-  </PageHero>
+  </header>
 
   <div class="sheet theme-light">
-    <div class="wrap section grid gap-20">
-      <section aria-labelledby="hoc-vien-noi" class="rounded-[2.5rem] bg-white p-6 shadow-card ring-1 ring-sky/40 sm:p-10">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <h2 id="hoc-vien-noi" class="text-2xl font-extrabold text-heading sm:text-3xl">Học viên nói gì về Evad English</h2>
-          <a href="#dang-ky" class="btn btn-cta !min-h-11 text-sm" data-magnetic>Trở thành học viên ngay</a>
+    <div class="wrap grid gap-14 py-12 sm:gap-16 sm:py-16 [&>*]:min-w-0">
+      <!-- Học viên nói gì: thẻ nhỏ, vuốt ngang trên điện thoại -->
+      <section aria-labelledby="hoc-vien-noi">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="hoc-vien-noi" class="text-xl font-extrabold text-heading sm:text-2xl">Học viên nói gì về Evad English</h2>
+          <a href="#dang-ky" class="btn btn-cta !min-h-10 !px-5 text-sm" data-magnetic>Trở thành học viên ngay</a>
         </div>
-        <div class="mt-6"><ReviewSpotlight compact /></div>
+        <ul class="-mx-5 mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-3 lg:mx-0 lg:grid lg:grid-cols-3 lg:overflow-visible lg:px-0">
+          {reviews.map((r, i) => (
+            <li class:list={['flex w-[78%] shrink-0 snap-start flex-col rounded-2xl bg-white p-4 shadow-card ring-1 ring-sky/40 sm:w-[46%] lg:w-auto', i >= 3 && 'lg:hidden']}>
+              <svg class="size-6 text-gold" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M8 34c0-9 4-17 13-21l2 4c-5 3-7 7-7 11h7v12H8v-6zm19 0c0-9 4-17 13-21l2 4c-5 3-7 7-7 11h7v12H27v-6z" /></svg>
+              <p class="mt-2 line-clamp-4 text-[0.95rem] font-semibold leading-snug text-heading">“{r.quote}”</p>
+              <div class="mt-auto flex items-center justify-between gap-2 pt-3">
+                <span class="flex items-center gap-2 text-sm font-bold text-glow">
+                  <span class="grid size-7 place-items-center rounded-full bg-azure text-xs font-extrabold text-white" aria-hidden="true">{r.initial}</span>{r.author}
+                </span>
+                <button type="button" data-zoom={r.full} data-alt={`Tin nhắn của ${r.author}`} class="text-xs font-bold text-ink/60 underline underline-offset-2 hover:text-glow">Xem tin nhắn thật</button>
+              </div>
+            </li>
+          ))}
+        </ul>
       </section>
 
+      <!-- Các khóa học: thẻ nhỏ -->
       <section id="cac-khoa" aria-labelledby="cac-khoa-h" class="scroll-mt-28">
-        <h2 id="cac-khoa-h" class="h-section">Các khóa học</h2>
-        <p class="lead mt-3">Chọn lớp phù hợp với bạn, rồi bấm "Đăng ký khóa này" để giữ chỗ.</p>
-        <ul class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <h2 id="cac-khoa-h" class="text-2xl font-extrabold text-heading sm:text-3xl">Các khóa học</h2>
+        <p class="mt-1 text-ink/75">Chọn lớp phù hợp với bạn, rồi bấm "Đăng ký khóa này" để giữ chỗ.</p>
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {briefs.map(({ c, price }) => (
-            <li class="flex flex-col overflow-hidden rounded-[2rem] bg-white shadow-card ring-1 ring-sky/40">
-              <div class="relative isolate h-40 overflow-hidden bg-[#091a3d]">
+            <li class:list={['flex flex-col overflow-hidden rounded-3xl bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift', c.data.promo ? 'ring-2 ring-gold' : 'ring-1 ring-sky/40']}>
+              <div class="relative isolate h-28 overflow-hidden bg-[#091a3d]">
                 {(c.data.card ?? c.data.cover) && (
-                  <Image src={c.data.card ?? c.data.cover!} alt="" width={640} aria-hidden="true" class="absolute inset-0 -z-10 size-full object-cover grayscale-[35%]"
+                  <Image src={c.data.card ?? c.data.cover!} alt="" width={560} aria-hidden="true" class="absolute inset-0 -z-10 size-full object-cover grayscale-[30%]"
                     style={`object-position: ${c.data.card ? c.data.cardPosition : c.data.coverPosition}`} />
                 )}
-                <span class="absolute inset-0 -z-10 bg-gradient-to-t from-[#061330]/90 via-[#061330]/30 to-transparent" aria-hidden="true"></span>
-                <span class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-[#06214f]">{c.data.audience}</span>
-                {c.data.promo && <span class="absolute right-4 top-4 rounded-full bg-gold px-3 py-1 text-xs font-extrabold text-deep shadow">Tặng 500k</span>}
-                <h3 class="absolute inset-x-5 bottom-4 text-xl font-extrabold leading-tight !text-white">{c.data.title}</h3>
-              </div>
-              <div class="flex flex-1 flex-col p-5">
-                <p class="leading-relaxed text-ink/80">{c.data.summary}</p>
-                {c.data.highlights.length > 0 && (
-                  <ul class="mt-4 grid gap-2 text-sm">
-                    {c.data.highlights.slice(0, 3).map((h) => (
-                      <li class="flex items-start gap-2">
-                        <span class="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gold text-deep" aria-hidden="true">
-                          <svg class="size-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7" /></svg>
-                        </span>
-                        <span class="text-ink/85">{h}</span>
-                      </li>
-                    ))}
-                  </ul>
+                <span class="absolute inset-0 -z-10 bg-gradient-to-t from-[#061330]/95 via-[#061330]/40 to-transparent" aria-hidden="true"></span>
+                {c.data.promo && (
+                  <span class="absolute right-3 top-3 inline-flex -rotate-3 items-center gap-1.5 rounded-xl bg-gold px-3 py-1.5 text-sm font-black text-deep shadow-[0_8px_20px_-6px_rgb(245_185_58/0.9)]">
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={gift} /></svg>
+                    Tặng 500k
+                  </span>
                 )}
-                <div class="mt-auto pt-5">
-                  <p class="flex flex-wrap items-baseline gap-2">
-                    {price.was && <del class="font-bold text-ink/45">{price.was}</del>}
-                    <span class="text-2xl font-extrabold text-glow">{price.now}</span>
-                  </p>
-                  <div class="mt-4 flex flex-wrap items-center gap-3">
-                    <a href="#dang-ky" data-pick={c.id} class="btn btn-cta !min-h-11 flex-1" data-magnetic>Đăng ký khóa này</a>
-                    <a href={`/khoa-hoc/${c.id}`} class="text-sm font-bold text-glow underline-offset-4 hover:underline">Xem chi tiết</a>
-                  </div>
+                <h3 class="absolute inset-x-4 bottom-3 text-lg font-extrabold leading-tight !text-white">{c.data.title}</h3>
+              </div>
+              <div class="flex flex-1 flex-col p-4">
+                <span class="w-fit rounded-full bg-baby px-2.5 py-0.5 text-xs font-bold text-glow">{c.data.audience}</span>
+                <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-ink/80">{c.data.summary}</p>
+                <div class="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-4">
+                  {price.was && <del class="text-2xl font-extrabold text-ink/40 decoration-[#e5484d] decoration-[3px]">{price.was}</del>}
+                  <span class:list={['font-extrabold', price.was ? 'rounded-lg bg-[#e5484d] px-2 py-0.5 text-base text-white' : 'text-lg text-glow']}>
+                    {price.was ? `chỉ ${price.now}` : price.now}
+                  </span>
+                </div>
+                <div class="mt-3 flex items-center gap-3">
+                  <a href="#dang-ky" data-pick={c.id} class="btn btn-cta !min-h-10 flex-1 text-sm" data-magnetic>Đăng ký khóa này</a>
+                  <a href={`/khoa-hoc/${c.id}`} class="text-xs font-bold text-glow underline-offset-4 hover:underline">Chi tiết</a>
                 </div>
               </div>
             </li>
@@ -94,3 +174,35 @@ const zalo = { href: ctaHref, target: ctaExternal ? '_blank' : undefined, rel: c
     </div>
   </div>
 </Base>
+
+<script>
+  // Đếm số ngày còn lại của ưu đãi (chỉ hiện trong tháng 12)
+  function showDays() {
+    const el = document.querySelector<HTMLElement>('[data-days]');
+    if (!el) return;
+    const now = new Date();
+    if (now.getMonth() !== 11) return;
+    const end = new Date(now.getFullYear(), 11, 31, 23, 59, 59);
+    const days = Math.ceil((end.getTime() - now.getTime()) / 86400000);
+    el.textContent = days <= 1 ? ' · Ngày cuối' : ` · Còn ${days} ngày`;
+    el.hidden = false;
+  }
+  document.addEventListener('astro:page-load', showDays);
+
+  // Video dọc: bấm thì phát kèm tiếng; trên điện thoại mở toàn màn hình cho dễ xem
+  document.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-reel-play]');
+    if (!btn) return;
+    const video = btn.closest('[data-reel]')?.querySelector('video');
+    if (!video) return;
+    document.querySelectorAll('video').forEach((v) => v !== video && v.pause());
+    btn.hidden = true;
+    video.controls = true;
+    video.play().catch(() => {});
+    if (matchMedia('(max-width: 1023px)').matches) {
+      const v = video as HTMLVideoElement & { webkitEnterFullscreen?: () => void };
+      if (v.requestFullscreen) v.requestFullscreen().catch(() => v.webkitEnterFullscreen?.());
+      else v.webkitEnterFullscreen?.();
+    }
+  });
+</script>
