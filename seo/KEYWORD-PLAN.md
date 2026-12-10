@@ -5,7 +5,7 @@ File này do scheduled task "SEO – viết bài blog" đọc và cập nhật m
 - Được thêm từ khóa mới vào cuối nhóm phù hợp (tối đa 3 dòng mỗi lần chạy), không xoá dòng của người khác.
 - Không viết trùng ý với bài đã có (xem src/content/blog).
 
-Lượt tiếp theo: B
+Lượt tiếp theo: E
 
 ## Vòng xoay nhóm (lặp lại theo thứ tự)
 A → B → A → C → A → D → B → E → A → F → C → G → (quay lại A)
@@ -33,11 +33,14 @@ A → B → A → C → A → D → B → E → A → F → C → G → (quay l�
 - [x] lỗi phát âm âm cuối của người việt → loi-phat-am-am-cuoi (2026-12-02)
 - [x] phân biệt /i:/ và /ɪ/ (ship – sheep) → phan-biet-i-dai-i-ngan (2026-12-05)
 - [x] cách phát âm th trong tiếng anh → phat-am-th-tieng-anh (2026-12-08)
-- [ ] trọng âm tiếng anh quy tắc dễ nhớ
+- [x] trọng âm tiếng anh quy tắc dễ nhớ → trong-am-tieng-anh (2026-12-10)
 - [ ] nối âm trong tiếng anh
 - [ ] lỗi dịch word-by-word người việt hay mắc
 - [ ] "I very like" sai ở đâu
 - [ ] shadowing là gì, cách luyện nói
+- [ ] âm schwa /ə/ là gì, vì sao quan trọng
+- [ ] phân biệt âm /s/ và /ʃ/ (see – she)
+- [ ] phát âm âm /r/ và /l/ cho người việt
 
 ## C. Người đi làm / tiếng Anh công sở (CTA: /khoa-hoc/cong-viec, /testdauvao)
 - [x] mẫu câu tiếng anh trong cuộc họp → mau-cau-tieng-anh-trong-cuoc-hop (2026-12-03)
