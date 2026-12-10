@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import PriceDrop from '../../components/PriceDrop.astro';
+import Promo from '../../components/Promo.astro';
 import VideoCard from '../../components/VideoCard.astro';
 import DuyAI from '../../components/DuyAI.astro';
 import Software from '../../components/Software.astro';
@@ -236,6 +237,7 @@ const check = 'M5 12l5 5L20 7';
           <h2 id="hoc-phi-h" class="text-base font-bold text-ink/70">Học phí</h2>
           <div class="mt-2"><PriceDrop course={c} /></div>
           {price.note && <p class="mt-2 text-ink/75">{price.note}</p>}
+          {c.promo && <Promo text={c.promo} size="lg" class="mt-5 max-w-xl" />}
           {c.feeNotes.length > 0 && (
             <ul class="mt-7 grid gap-3">
               {c.feeNotes.map((item) => (
