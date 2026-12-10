@@ -2,12 +2,11 @@
 import { getCollection } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import PriceDrop from '../../components/PriceDrop.astro';
-import Promo from '../../components/Promo.astro';
+import Checkout from '../../components/Checkout.astro';
 import VideoCard from '../../components/VideoCard.astro';
 import DuyAI from '../../components/DuyAI.astro';
 import Software from '../../components/Software.astro';
-import { priceLabel, ctaHref, ctaExternal } from '../../lib';
+import { ctaHref, ctaExternal } from '../../lib';
 
 export async function getStaticPaths() {
   const courses = (await getCollection('courses')).sort((a, b) => a.data.order - b.data.order);
@@ -19,7 +18,6 @@ export async function getStaticPaths() {
 
 const { course, others } = Astro.props;
 const c = course.data;
-const price = priceLabel(c);
 const hasEntry = Boolean(c.entryLevel || c.entry.length);
 const hasOutcome = c.outcome.length > 0;
 const multiPhase = c.roadmap.length > 1;
@@ -54,8 +52,9 @@ const check = 'M5 12l5 5L20 7';
         <h1 class:list={['mt-5 text-[2.6rem] font-extrabold leading-[1.05] tracking-tight text-heading sm:text-6xl', c.video ? 'lg:text-[4.25rem]' : 'lg:text-7xl']}>{c.title}</h1>
         <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink/85 sm:text-xl">{c.summary}</p>
         <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-          <a {...cta} class="btn btn-cta" data-magnetic>Nhắn Zalo tư vấn</a>
+          <a href="#dang-ky" class="btn btn-cta" data-magnetic>Đăng ký lớp này ngay</a>
           <a href="#lo-trinh" class="btn btn-ghost">Xem lộ trình học</a>
+          <a {...cta} class="btn btn-ghost">Nhắn Zalo tư vấn</a>
         </div>
       </div>
       {c.video && <VideoCard video={c.video} label={`Phát video giới thiệu khóa ${c.title}`} class="lg:mt-8" />}
@@ -171,6 +170,14 @@ const check = 'M5 12l5 5L20 7';
               );
             })()}
           </div>
+          {c.journey && (
+            <div class="mt-10 flex justify-center">
+              <a href="#dang-ky" class="btn btn-cta gap-2" data-magnetic>
+                Đăng ký lớp này ngay
+                <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+            </div>
+          )}
           <ol class="mt-10 border-t border-sky/40">
             {c.roadmap.map((phase, i) => (
               <li class="grid gap-6 border-b border-sky/40 py-9 lg:grid-cols-[19rem_1fr] lg:gap-12">
@@ -228,31 +235,22 @@ const check = 'M5 12l5 5L20 7';
         </section>
       )}
 
-      <DuyAI />
+      <DuyAI cta="#dang-ky" />
 
       <Software live={c.live} />
 
-      <section id="hoc-phi" aria-labelledby="hoc-phi-h" class="grid gap-10 rounded-[2.5rem] bg-white p-7 ring-1 ring-sky/40 sm:p-12 lg:grid-cols-[1fr_auto] lg:items-end">
-        <div>
-          <h2 id="hoc-phi-h" class="text-base font-bold text-ink/70">Học phí</h2>
-          <div class="mt-2"><PriceDrop course={c} /></div>
-          {price.note && <p class="mt-2 text-ink/75">{price.note}</p>}
-          {c.promo && <Promo text={c.promo} size="lg" class="mt-5 max-w-xl" />}
-          {c.feeNotes.length > 0 && (
-            <ul class="mt-7 grid gap-3">
-              {c.feeNotes.map((item) => (
-                <li class="flex items-start gap-3">
-                  <svg class="mt-1 size-4 shrink-0 text-glow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-        <div class="flex flex-col gap-3 lg:w-72">
-          <a {...cta} class="btn btn-cta" data-magnetic>Nhắn Zalo đăng ký</a>
-          <a href="/tim-khoa-hoc" class="btn btn-ghost">So sánh theo ngân sách</a>
-        </div>
+      <section id="hoc-phi" aria-label="Học phí và đăng ký" class="scroll-mt-28">
+        <Checkout only={course.id} title="Học phí và đăng ký" />
+        {c.feeNotes.length > 0 && (
+          <ul class="mx-auto mt-6 grid max-w-3xl gap-3 px-2">
+            {c.feeNotes.map((item) => (
+              <li class="flex items-start gap-3">
+                <svg class="mt-1 size-4 shrink-0 text-glow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
 
       <section aria-labelledby="khoa-khac">

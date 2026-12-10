@@ -47,7 +47,25 @@ export const inTier = (c: Course, t: Tier) => {
 export const nav = [
   { href: '/', label: 'Giới thiệu' },
   { href: '/khoa-hoc', label: 'Các lớp học' },
+  { href: '/uudai', label: 'Ưu đãi 500k' },
   { href: '/doi-ngu-giao-vien', label: 'Đội ngũ giáo viên' },
   { href: '/coaching-giao-vien', label: 'Coaching giáo viên' },
   { href: '/blog', label: 'Blog' },
 ];
+
+/** Trang đăng ký (/uudai và phần Học phí ở trang từng khóa) */
+// Tự học có hướng dẫn: giá theo số tuần
+export const selfStudy = [
+  { weeks: 5, price: 168000 },
+  { weeks: 10, price: 129000 },
+  { weeks: 20, price: 99000 },
+];
+// Tài khoản nhận chuyển khoản (ảnh QR ở src/assets/bank-qr.jpg)
+export const bank = { name: 'VIB', owner: 'NGUYỄN NGỌC HOÀNG DUY', number: '985946824' };
+/** Lớp 1-1 đóng theo tháng: số buổi một tháng = số buổi/tuần x 4 */
+export function monthlyFee(id: string, c: Course) {
+  if (c.priceType !== 'session' || !c.price) return undefined;
+  const perMonth = (c.sessionsPerWeek ?? 2) * 4;
+  const was = c.originalPrice ? c.originalPrice * perMonth : undefined;
+  return { id, title: c.title, price: c.price, original: c.originalPrice, perMonth, total: c.price * perMonth, was, promo: c.promo };
+}

@@ -11,6 +11,9 @@ const shots = [
   { src: chat, alt: 'Bấm mic và nói với Duy AI, chọn chủ đề: cảm xúc hôm nay, xin lời khuyên học tập, công việc, nói chuyện phiếm, luyện từ vựng, phát âm' },
   { src: feedback, alt: 'Feedback của Duy AI: sửa từng câu, giải thích lỗi và lưu từ mới vào My vocabulary' },
 ];
+// cta: link nút "Đăng ký ngay" (trang từng khóa truyền #dang-ky); bỏ trống thì không hiện nút
+interface Props { cta?: string; }
+const { cta } = Astro.props;
 const zoomed = await Promise.all(shots.map((s) => getImage({ src: s.src, width: 2000 })));
 
 const points = [
@@ -46,6 +49,9 @@ const points = [
         <svg class="size-4 text-gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z" /></svg>
         Có sẵn cho học viên các khóa học tại Evad English
       </p>
+      {cta && (
+        <a href={cta} class="btn btn-cta mt-5 flex w-full !whitespace-normal py-3 text-center leading-snug sm:w-fit" data-magnetic>Đăng ký ngay để được sử dụng miễn phí</a>
+      )}
     </div>
 
     <div class="grid grid-cols-2 gap-3">
