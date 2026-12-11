@@ -5,7 +5,7 @@ File này do scheduled task "SEO – viết bài blog" đọc và cập nhật m
 - Được thêm từ khóa mới vào cuối nhóm phù hợp (tối đa 3 dòng mỗi lần chạy), không xoá dòng của người khác.
 - Không viết trùng ý với bài đã có (xem src/content/blog).
 
-Lượt tiếp theo: E
+Lượt tiếp theo: A
 
 ## Vòng xoay nhóm (lặp lại theo thứ tự)
 A → B → A → C → A → D → B → E → A → F → C → G → (quay lại A)
@@ -63,11 +63,14 @@ A → B → A → C → A → D → B → E → A → F → C → G → (quay l�
 
 ## E. Giáo viên / gia sư khởi nghiệp (CTA: /coaching-giao-vien)
 - [x] cách tìm học viên dạy tiếng anh online → tim-hoc-vien-day-tieng-anh-online (2026-12-05)
-- [ ] làm gia sư tiếng anh online cần gì
+- [x] làm gia sư tiếng anh online cần gì → lam-gia-su-tieng-anh-online (2026-12-11)
 - [ ] định giá học phí gia sư tiếng anh
 - [ ] xây kênh tiktok cho giáo viên tiếng anh
 - [ ] cách chốt học viên khi tư vấn
 - [ ] giáo viên tiếng anh freelance kiếm bao nhiêu
+- [ ] cách dạy buổi học thử tiếng anh online
+- [ ] soạn giáo án tiếng anh giao tiếp 1 kèm 1
+- [ ] giáo viên tiếng anh làm nội dung facebook
 
 ## F. Đi nước ngoài: du lịch, định cư, du học (CTA: /khoa-hoc/ca-nhan-hoa, /testdauvao)
 - [x] tiếng anh khi đi máy bay, ở sân bay → tieng-anh-o-san-bay (2026-12-06)
