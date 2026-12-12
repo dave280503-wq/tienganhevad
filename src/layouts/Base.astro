@@ -25,10 +25,20 @@ const organization = {
   '@type': 'EducationalOrganization',
   name: site.name,
   description: site.description,
+  url: 'https://tienganhevad.com/',
+  logo: 'https://tienganhevad.com/favicon-512.png',
   founder: { '@type': 'Person', name: founder.name },
   knowsLanguage: 'vi',
 };
-const jsonLd = [organization, ...schema];
+// Tên web và logo cho Google (hiện cạnh kết quả tìm kiếm)
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: site.name,
+  alternateName: ['Evad', 'Tiếng Anh Evad'],
+  url: 'https://tienganhevad.com/',
+};
+const jsonLd = Astro.url.pathname === '/' ? [organization, website, ...schema] : [organization, ...schema];
 ---
 <!doctype html>
 <html lang="vi">
@@ -48,6 +58,7 @@ const jsonLd = [organization, ...schema];
     <meta property="og:image" content={ogUrl} />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
