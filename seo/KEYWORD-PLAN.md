@@ -5,7 +5,7 @@ File này do scheduled task "SEO – viết bài blog" đọc và cập nhật m
 - Được thêm từ khóa mới vào cuối nhóm phù hợp (tối đa 3 dòng mỗi lần chạy), không xoá dòng của người khác.
 - Không viết trùng ý với bài đã có (xem src/content/blog).
 
-Lượt tiếp theo: C
+Lượt tiếp theo: G
 
 ## Vòng xoay nhóm (lặp lại theo thứ tự)
 A → B → A → C → A → D → B → E → A → F → C → G → (quay lại A)
@@ -46,11 +46,14 @@ A → B → A → C → A → D → B → E → A → F → C → G → (quay l�
 - [x] mẫu câu tiếng anh trong cuộc họp → mau-cau-tieng-anh-trong-cuoc-hop (2026-12-03)
 - [x] viết email tiếng anh xin nghỉ phép → email-xin-nghi-phep-tieng-anh (2026-12-07)
 - [x] giới thiệu bản thân bằng tiếng anh khi phỏng vấn → gioi-thieu-ban-than-tieng-anh-phong-van (2026-12-09)
-- [ ] trả lời "tell me about yourself"
-- [ ] tiếng anh giao tiếp với khách hàng nước ngoài
+- [x] trả lời "tell me about yourself" → bỏ qua, trùng ý gioi-thieu-ban-than-tieng-anh-phong-van (2026-12-12)
+- [x] tiếng anh giao tiếp với khách hàng nước ngoài → tieng-anh-giao-tiep-voi-khach-hang (2026-12-12)
 - [ ] cách nhắc deadline bằng tiếng anh lịch sự
 - [ ] tiếng anh cho nhân viên sales
 - [ ] small talk với sếp nước ngoài
+- [ ] gọi điện thoại công việc bằng tiếng anh
+- [ ] xin tăng lương bằng tiếng anh
+- [ ] mở đầu bài thuyết trình bằng tiếng anh
 
 ## D. Phụ huynh có con 6–18 tuổi (CTA: /quatang, /testdauvao, /lien-he)
 - [x] con mất gốc tiếng anh phải làm sao → con-mat-goc-tieng-anh (2026-12-04)
