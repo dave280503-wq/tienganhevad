@@ -5,7 +5,7 @@ File này do scheduled task "SEO – viết bài blog" đọc và cập nhật m
 - Được thêm từ khóa mới vào cuối nhóm phù hợp (tối đa 3 dòng mỗi lần chạy), không xoá dòng của người khác.
 - Không viết trùng ý với bài đã có (xem src/content/blog).
 
-Lượt tiếp theo: F
+Lượt tiếp theo: C
 
 ## Vòng xoay nhóm (lặp lại theo thứ tự)
 A → B → A → C → A → D → B → E → A → F → C → G → (quay lại A)
@@ -74,11 +74,14 @@ A → B → A → C → A → D → B → E → A → F → C → G → (quay l�
 
 ## F. Đi nước ngoài: du lịch, định cư, du học (CTA: /khoa-hoc/ca-nhan-hoa, /testdauvao)
 - [x] tiếng anh khi đi máy bay, ở sân bay → tieng-anh-o-san-bay (2026-12-06)
-- [ ] tiếng anh check-in khách sạn
+- [x] tiếng anh check-in khách sạn → tieng-anh-check-in-khach-san (2026-12-12)
 - [ ] tiếng anh cần biết khi mới sang mỹ
 - [ ] phỏng vấn visa mỹ bằng tiếng anh
 - [ ] tiếng anh cho người sắp định cư úc, canada
 - [ ] đi siêu thị ở mỹ nói tiếng anh thế nào
+- [ ] tiếng anh khi đi taxi, uber ở nước ngoài
+- [ ] tiếng anh khi đi khám bệnh ở mỹ
+- [ ] tiếng anh mở tài khoản ngân hàng, mua sim khi mới sang nước ngoài
 
 ## G. Ngành nghề đặc thù (CTA: /khoa-hoc/ca-nhan-hoa, /lien-he)
 - [x] tiếng anh cho nghề nail ở mỹ → tieng-anh-nghe-nail (2026-12-07)
