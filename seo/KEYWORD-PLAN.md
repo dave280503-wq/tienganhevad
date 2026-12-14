@@ -5,7 +5,7 @@ File này do scheduled task "SEO – viết bài blog" đọc và cập nhật m
 - Được thêm từ khóa mới vào cuối nhóm phù hợp (tối đa 3 dòng mỗi lần chạy), không xoá dòng của người khác.
 - Không viết trùng ý với bài đã có (xem src/content/blog).
 
-Lượt tiếp theo: A
+Lượt tiếp theo: C
 
 ## Vòng xoay nhóm (lặp lại theo thứ tự)
 A → B → A → C → A → D → B → E → A → F → C → G → (quay lại A)
@@ -23,7 +23,7 @@ A → B → A → C → A → D → B → E → A → F → C → G → (quay l�
 - [x] khen ai đó bằng tiếng anh → khen-ngoi-tieng-anh (2026-12-10)
 - [x] từ chối khéo bằng tiếng anh → tu-choi-kheo-tieng-anh (2026-12-11)
 - [x] "ăn cơm chưa" tiếng anh nói sao → an-com-chua-tieng-anh (2026-12-13)
-- [ ] chúc ngủ ngon tiếng anh ngoài good night
+- [x] chúc ngủ ngon tiếng anh ngoài good night → chuc-ngu-ngon-tieng-anh (2026-12-14)
 - [ ] hỏi đường bằng tiếng anh
 - [ ] gọi món ở nhà hàng bằng tiếng anh
 - [ ] small talk tiếng anh là gì, cách bắt chuyện
