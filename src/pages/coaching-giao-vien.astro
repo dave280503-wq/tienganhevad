@@ -25,19 +25,22 @@ const zoomed = await Promise.all(shots.map((s) => getImage({ src: s.src, width: 
 <Base title={coaching.title} description={`${coaching.headline} ${coaching.headlineAccent}. ${coaching.lead}.`}>
   <header class="page-hero">
     <div class="pointer-events-none absolute left-1/2 top-40 -z-10 h-96 w-[56rem] max-w-full -translate-x-1/2 rounded-full bg-azure/30 blur-3xl" aria-hidden="true"></div>
-    <div class="wrap xl:!max-w-[86rem] pb-24 pt-28 text-center sm:pb-28 sm:pt-36">
-      <h1 class="mx-auto max-w-5xl text-balance text-[2rem] font-extrabold leading-[1.12] sm:text-5xl lg:text-[3.5rem] xl:text-[4rem]">
+    <div class="wrap xl:!max-w-[86rem] pb-24 pt-24 text-center sm:pb-28 sm:pt-24">
+      <h1 class="mx-auto max-w-5xl text-balance text-[1.8rem] font-extrabold leading-[1.12] sm:text-5xl xl:max-w-none xl:text-[2.75rem] 2xl:text-5xl">
         {coaching.headline} <span class="text-gold">{coaching.headlineAccent}</span>
       </h1>
-      <p class="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+      <div class="lg:mt-4 lg:flex lg:items-center lg:justify-center lg:gap-7">
+      <p class="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 max-sm:mt-4 lg:mt-0 lg:shrink-0 lg:flex-nowrap">
         <del class="text-xl font-bold text-ink/80 decoration-[#ff6b70] decoration-[3px] sm:text-3xl">{vnd(coaching.originalPrice)}</del>
         <svg class="size-6 text-gold sm:size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7" /></svg>
         <span class="rounded-2xl bg-gold px-4 py-1 text-2xl font-extrabold tracking-tight text-deep sm:text-4xl">{vnd(coaching.price)}</span>
       </p>
-      <p class="mx-auto mt-5 max-w-2xl text-balance text-lg font-semibold text-ink sm:text-xl">{coaching.lead}</p>
+      <p class="mx-auto mt-3 max-w-2xl text-balance sm:mt-5 text-lg font-semibold text-ink sm:text-xl lg:mx-0 lg:mt-0">{coaching.lead}</p>
+      </div>
 
+      <!-- Trên máy tính, video co theo chiều cao màn hình để vừa mở trang là thấy trọn video -->
       <!-- Video: điền src trong coaching.json là khung chờ tự đổi thành video -->
-      <div class="mx-auto mt-8 max-w-2xl lg:max-w-[58rem]">
+      <div class="mx-auto mt-5 max-w-2xl sm:mt-8 lg:mt-6 lg:max-w-[clamp(36rem,calc((100svh_-_23rem)*16/9),58rem)] xl:max-w-[clamp(36rem,calc((100svh_-_18rem)*16/9),58rem)]">
         {coaching.video.src ? (
           <VideoCard video={coaching.video} label="Phát video giới thiệu Coaching 1-1" button="Bật tiếng" />
         ) : (
