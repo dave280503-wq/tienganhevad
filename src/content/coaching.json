@@ -5,6 +5,7 @@
   "lead": "Xây dựng hệ thống giảng dạy online, thu nhập ổn định lâu dài",
   "originalPrice": 3900000,
   "price": 968000,
+  "promise": "Duy theo bạn cho đến khi hồi vốn",
   "cta": "Chốt, Mình muốn tham gia!",
   "_leadNote": "Link web app Google Apps Script (dạng https://script.google.com/macros/s/.../exec) để lưu tên + email vào Google Sheet. Để trống thì không lưu.",
   "leadEndpoint": "https://script.google.com/macros/s/AKfycbyFfrxnEjVNXW2eDZ7-wgRn8CX4mN-k8t1hF2mz2Pg3aymQI3ipgdqCWRx6esG10fvXWQ/exec",
@@ -29,12 +30,12 @@
     {
       "id": "supported",
       "name": "Supported Trainee",
+      "badge": "Best seller",
       "originalPrice": 3900000,
       "price": 968000,
-      "duration": "Đồng hành 3 tháng",
       "items": [
         "Học từ tài liệu chi tiết mà Duy và đội ngũ đã xây dựng, đúng với ngách, thị trường của bạn",
-        "1 buổi live Coaching chuyên sâu, giải quyết vấn đề gốc rễ",
+        "1 buổi Live Coaching 1-1 chuyên sâu, giải quyết vấn đề gốc rễ",
         "Hỗ trợ 24/7 tất cả câu hỏi cần trợ giúp"
       ]
     },
@@ -43,10 +44,9 @@
       "name": "Committed Trainee",
       "originalPrice": 12800000,
       "price": 6800000,
-      "duration": "Đồng hành 6 tháng",
       "items": [
         "Bao gồm gói Supported Trainee",
-        "Live Coaching Call MỖI TUẦN"
+        "Live Coaching 1-1 MỖI TUẦN"
       ]
     }
   ],

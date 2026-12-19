@@ -3,6 +3,7 @@
 // Gói và giá lấy từ coaching.json (packages). Tên, email do JoinDialog cất trong sessionStorage 'coaching-join'.
 import { Image, getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import PromiseTag from '../../components/PromiseTag.astro';
 import coaching from '../../content/coaching.json';
 import qr from '../../assets/bank-qr.jpg';
 import { ctaHref, ctaExternal, vnd, bank } from '../../lib';
@@ -16,7 +17,7 @@ const check = 'M5 12l5 5L20 7';
 ---
 <Base title="Thanh toán Coaching 1-1" description="Chọn gói và thanh toán chương trình Coaching giáo viên 1-1.">
   <header class="page-hero">
-    <div class="wrap pb-20 pt-28 text-center sm:pt-36">
+    <div class="wrap pb-14 pt-20 text-center sm:pb-16 sm:pt-24">
       <p data-join-hello hidden class="mb-3 text-lg font-bold text-gold"></p>
       <h1 class="mx-auto max-w-4xl text-balance text-[1.75rem] font-extrabold leading-tight sm:text-5xl">Một sự đầu tư hoàn toàn có căn cứ, để không phí phạm năng lực của bạn.</h1>
       <p class="mx-auto mt-4 max-w-2xl text-balance text-lg font-semibold text-ink sm:text-xl">Mình sẽ đồng hành cùng bạn hướng tới <strong class="font-extrabold text-gold">1000$ đầu tiên</strong> từ việc giảng dạy.</p>
@@ -24,14 +25,21 @@ const check = 'M5 12l5 5L20 7';
   </header>
 
   <div class="sheet theme-light">
-    <div class="mx-auto grid max-w-4xl gap-6 px-5 py-12 sm:px-8 sm:py-16 [&>*]:min-w-0" data-coach-pay>
+    <div class="mx-auto grid max-w-4xl gap-6 px-5 py-9 sm:px-8 sm:py-12 [&>*]:min-w-0" data-coach-pay>
       <!-- Bước 1: chọn gói -->
       <fieldset>
         <legend class="flex items-center gap-4 text-xl font-extrabold text-heading"><span class={stepNo}>1</span>Chọn gói</legend>
-        <div class="mt-5 grid gap-4 md:grid-cols-2">
+        <PromiseTag size="lg" class="mt-5 w-full justify-center text-center" />
+        <div class="mt-9 grid gap-4 md:grid-cols-2">
           {packages.map((p, i) => (
             <label class="group relative flex cursor-pointer flex-col rounded-[2rem] bg-white p-6 ring-2 ring-sky/50 transition has-[:checked]:shadow-lift has-[:checked]:ring-4 has-[:checked]:ring-azure has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-glow sm:p-8">
               <input type="radio" name="goi" value={p.id} data-total={p.price} data-label={p.name} checked={i === 0} class="sr-only" />
+              {p.badge && (
+                <span class="absolute -top-5 left-6 inline-flex items-center gap-2 rounded-full bg-gold px-4 py-2 text-base font-extrabold leading-none text-deep shadow-[0_10px_20px_-8px_rgb(180_120_0/0.8)] ring-4 ring-white sm:left-8 sm:text-lg">
+                  <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.2 3 6.3 6.9.9-5 4.8 1.2 6.9L12 17.8l-6.100 3.300 1.200-6.900-5-4.800 6.900-.9z" /></svg>
+                  {p.badge}
+                </span>
+              )}
               <span class="flex items-center justify-between gap-3">
                 <span class="text-xl font-extrabold text-heading">{p.name}</span>
                 <span class="grid size-9 shrink-0 place-items-center rounded-full text-transparent ring-2 ring-sky group-has-[:checked]:bg-azure group-has-[:checked]:text-white group-has-[:checked]:ring-azure" aria-hidden="true">
@@ -43,7 +51,6 @@ const check = 'M5 12l5 5L20 7';
                 <span class="rounded-full bg-[#d13238] px-2.5 py-0.5 text-xs font-extrabold text-white">Giảm {Math.round((1 - p.price / p.originalPrice) * 100)}%</span>
               </span>
               <span class="text-4xl font-extrabold tracking-tight text-glow">{vnd(p.price)}</span>
-              <span class="mt-4 rounded-2xl bg-gold/30 px-4 py-2.5 font-extrabold text-heading">{p.duration}</span>
               <span class="mt-5 grid gap-3">
                 {p.items.map((t) => (
                   <span class="flex items-start gap-3 font-semibold leading-snug text-heading">
@@ -62,9 +69,22 @@ const check = 'M5 12l5 5L20 7';
         </p>
       </fieldset>
 
+      <!-- Đồng hồ giữ quà: 20 phút từ lần đầu mở trang, tải lại trang không chạy lại từ đầu -->
+      <div class="flex items-center justify-between gap-4 rounded-2xl bg-[#061330] py-2.5 pl-4 pr-2.5 text-white sm:pl-6" data-hold>
+        <p class="flex items-center gap-3 font-bold leading-snug sm:text-lg">
+          <svg class="size-6 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.500 1.500M9.500 2h5" /></svg>
+          <span data-hold-text>Đăng ký trước khi hết hạn nhận quà</span>
+        </p>
+        <p class="shrink-0 rounded-xl bg-gold px-3.5 py-2 text-2xl font-extrabold leading-none tabular-nums text-deep" role="timer" aria-label="Thời gian còn lại" data-hold-clock><span data-hold-min>20</span>:<span data-hold-sec>00</span></p>
+      </div>
+
       <!-- Bước 2: chuyển khoản -->
       <section class={box} aria-labelledby="ck">
         <div class="flex items-center gap-4"><span class={stepNo}>2</span><h2 id="ck" class="text-xl">Chuyển khoản</h2></div>
+        <p class="mt-5 flex items-center gap-3 rounded-2xl bg-gold px-4 py-3.5 text-lg font-extrabold leading-snug text-deep sm:px-5 sm:text-xl">
+          <svg class="size-7 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V7.500a3.500 3.500 0 0 1 7 0V11M12 14.500v2" /></svg>
+          Giữ chỗ ngay để đảm bảo giữ được giá
+        </p>
         <p class="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl bg-[#061330] p-5 text-white" aria-live="polite">
           <span class="font-bold">Gói <span data-pack-out>{packages[0].name}</span></span>
           <span class="text-3xl font-extrabold text-gold" data-total-out>{vnd(packages[0].price)}</span>
@@ -109,7 +129,31 @@ const check = 'M5 12l5 5L20 7';
   // Bỏ dấu tiếng Việt cho nội dung chuyển khoản (nhiều ngân hàng không nhận chữ có dấu)
   const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
 
+  const HOLD_MS = 20 * 60 * 1000;
+  let holdTimer = 0;
+  function startHold(root: HTMLElement) {
+    const now = Date.now();
+    let end = now + HOLD_MS;
+    try {
+      const saved = Number(localStorage.getItem('coaching-hold'));
+      if (saved > 0 && saved <= end) end = saved;
+      else localStorage.setItem('coaching-hold', String(end));
+    } catch {}
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+      root.querySelector('[data-hold-min]')!.textContent = String(Math.floor(left / 60)).padStart(2, '0');
+      root.querySelector('[data-hold-sec]')!.textContent = String(left % 60).padStart(2, '0');
+      if (left > 0) return;
+      clearInterval(holdTimer);
+      root.querySelector<HTMLElement>('[data-hold-clock]')!.hidden = true;
+      root.querySelector('[data-hold-text]')!.textContent = 'Đã hết thời gian giữ quà. Nhắn Zalo cho Duy để hỏi quà còn không nhé.';
+    };
+    holdTimer = window.setInterval(tick, 1000);
+    tick();
+  }
+
   function init() {
+    clearInterval(holdTimer); // rời trang rồi quay lại thì không chạy hai đồng hồ
     const root = document.querySelector<HTMLElement>('[data-coach-pay]');
     if (!root) return;
     const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
@@ -151,6 +195,7 @@ const check = 'M5 12l5 5L20 7';
     } catch {}
     updatePack();
     updateMemo();
+    startHold(root);
   }
   document.addEventListener('astro:page-load', init);
 </script>

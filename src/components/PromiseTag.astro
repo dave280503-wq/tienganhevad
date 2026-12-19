@@ -1,0 +1,21 @@
+---
+// Thẻ cam kết xanh baby blue đặt cạnh giá Coaching. Chữ nằm ở "promise" trong coaching.json.
+import coaching from '../content/coaching.json';
+interface Props { size?: 'md' | 'lg'; class?: string; }
+const { size = 'md', class: cls = '' } = Astro.props;
+---
+<span data-promise class:list={['promise relative inline-flex max-w-full items-center gap-2 overflow-hidden rounded-xl bg-[#a9d5ff] font-extrabold leading-tight text-[#061330] ring-2 ring-white',
+  size === 'lg' ? 'px-4 py-3 text-base sm:gap-3 sm:rounded-2xl sm:px-7 sm:py-4 sm:text-2xl' : 'px-3 py-2 text-sm sm:px-4 sm:text-base', cls]}>
+  <svg class:list={['shrink-0 text-[#1d5fd6]', size === 'lg' ? 'size-6 sm:size-8' : 'size-5']} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 1.8 3.8 5v6.2c0 5 3.4 9.3 8.2 11 4.8-1.7 8.2-6 8.2-11V5L12 1.8zm4.9 8-5.7 5.9a1.2 1.2 0 0 1-1.7 0l-2.6-2.6 1.7-1.7 1.7 1.7 4.9-5 1.7 1.7z" /></svg>
+  <span>{coaching.promise}</span>
+</span>
+<style>
+  .promise { box-shadow: 0 12px 26px -10px rgb(60 130 225 / 0.75); }
+  .promise::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.7) 50%, transparent 60%);
+    transform: translateX(-100%); animation: promise-sheen 4s ease-in-out infinite;
+  }
+  @keyframes promise-sheen { 0%, 55% { transform: translateX(-100%); } 85%, 100% { transform: translateX(100%); } }
+  @media (prefers-reduced-motion: reduce) { .promise::after { animation: none; } }
+</style>
