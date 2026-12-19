@@ -10,6 +10,9 @@ import coaching from '../content/coaching.json';
 import founder from '../content/founder.json';
 import { vnd } from '../lib';
 import { appShots } from '../software';
+import { getCollection } from 'astro:content';
+const tutorPosts = (await getCollection('blog', ({ data }) => !data.draft && data.tags.includes('Giáo viên & gia sư')))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf()).slice(0, 6);
 import duyGrad from '../assets/founder/duy-grad.jpg';
 
 const { versus, reasons, refund } = coaching;
@@ -214,5 +217,18 @@ const zoomed = await Promise.all(shots.map((s) => getImage({ src: s.src, width: 
       </section>
     </div>
   </div>
+  {tutorPosts.length > 0 && (
+    <section class="wrap pb-16 sm:pb-24">
+      <h2 class="text-2xl sm:text-3xl">Bài viết hữu ích cho giáo viên và gia sư</h2>
+      <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {tutorPosts.map((p) => (
+          <a href={`/blog/${p.id}`} class="card p-5 transition hover:-translate-y-1 hover:shadow-lift">
+            <p class="font-bold leading-snug text-heading">{p.data.title}</p>
+          </a>
+        ))}
+      </div>
+      <p class="mt-6"><a href="/blog/chu-de/giao-vien-gia-su" class="font-semibold text-glow hover:underline">Xem tất cả bài cho giáo viên và gia sư →</a></p>
+    </section>
+  )}
   <JoinDialog next="/coaching-giao-vien/dang-ky" endpoint={coaching.leadEndpoint} />
 </Base>

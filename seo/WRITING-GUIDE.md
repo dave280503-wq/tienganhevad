@@ -13,6 +13,11 @@
 4. Mục "Tóm lại" gạch đầu dòng.
 5. Kết bài: CTA theo nhóm (xem KEYWORD-PLAN.md), link dạng `/quatang/?src=blog-<slug>`, `/testdauvao/`, khóa học `/khoa-hoc/<id>`, `/coaching-giao-vien`, `/lien-he`.
 6. Liên kết nội bộ: thêm 1–2 link tới bài blog cũ có liên quan (`/blog/<slug>`).
+7. Liên kết ngược: mở 1 bài cũ cùng chủ đề, thêm 1 câu tự nhiên có link tới bài mới (ví dụ trong mục "Tóm lại" hoặc cuối bài: "Xem thêm: ..."). Chỉ sửa đúng 1 câu đó, không đổi nội dung khác của bài cũ.
+
+## Tag (quyết định trang chủ đề /blog/chu-de/...)
+- Tag ĐẦU TIÊN phải là 1 trong 7 tag sau (khớp chính xác): "Câu này tiếng Anh nói sao?", "Ngữ điệu & phát âm", "Tiếng Anh công sở", "Đi nước ngoài", "Tiếng Anh theo ngành", "Phụ huynh", "Giáo viên & gia sư".
+- Bài coaching luôn dùng tag đầu "Giáo viên & gia sư".
 
 ## Không được
 - Không ghi giá, số điện thoại trong bài.

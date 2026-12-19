@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import founder from '../../content/founder.json';
+import { topicByTag } from '../../topics';
 import duy from '../../assets/founder/duy-my.jpg';
 
 export async function getStaticPaths() {
@@ -17,7 +18,7 @@ const all = (await getCollection('blog', ({ data }) => !data.draft)).filter((p) 
 const related = all
   .map((p) => ({ p, score: p.data.tags.filter((t) => post.data.tags.includes(t)).length }))
   .sort((a, b) => b.score - a.score || b.p.data.date.valueOf() - a.p.data.date.valueOf())
-  .slice(0, 3)
+  .slice(0, 6)
   .map((x) => x.p);
 const fmt = (d: Date) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const url = new URL(`/blog/${post.id}`, Astro.site).href;
@@ -39,15 +40,17 @@ const crumbs = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: new URL('/', Astro.site).href },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: new URL('/blog', Astro.site).href },
-    { '@type': 'ListItem', position: 3, name: post.data.title, item: url },
+    ...(topicByTag(post.data.tags[0] ?? '') ? [{ '@type': 'ListItem', position: 3, name: post.data.tags[0], item: new URL(`/blog/chu-de/${topicByTag(post.data.tags[0])!.slug}`, Astro.site).href }] : []),
+    { '@type': 'ListItem', position: topicByTag(post.data.tags[0] ?? '') ? 4 : 3, name: post.data.title, item: url },
   ],
 };
 const toc = headings.filter((h) => h.depth === 2);
+const topic = topicByTag(post.data.tags[0] ?? '');
 ---
 <Base title={post.data.title} description={post.data.description} schema={[article, crumbs]}>
   <article class="wrap pb-12 pt-28 sm:pt-36">
     <div class="mx-auto max-w-3xl">
-      <nav class="text-sm text-ink/60" aria-label="Breadcrumb"><a href="/" class="hover:text-glow">Trang chủ</a> / <a href="/blog" class="hover:text-glow">Blog</a></nav>
+      <nav class="text-sm text-ink/60" aria-label="Breadcrumb"><a href="/" class="hover:text-glow">Trang chủ</a> / <a href="/blog" class="hover:text-glow">Blog</a>{topic && <> / <a href={`/blog/chu-de/${topic.slug}`} class="hover:text-glow">{topic.tag}</a></>}</nav>
       <h1 class="mt-4 text-[2.1rem] leading-[1.1] sm:text-5xl">{post.data.title}</h1>
       <span class="mt-6 block h-1.5 w-16 rounded-full bg-gold" aria-hidden="true"></span>
       <div class="mt-6 flex items-center gap-3 text-sm text-ink/75">
@@ -79,13 +82,14 @@ const toc = headings.filter((h) => h.depth === 2);
       {related.length > 0 && (
         <section class="mt-14">
           <h2 class="text-2xl">Bài viết liên quan</h2>
-          <div class="mt-5 grid gap-4 sm:grid-cols-3">
+          <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((p) => (
               <a href={`/blog/${p.id}`} class="card p-5 transition hover:-translate-y-1 hover:shadow-lift">
                 <p class="font-bold leading-snug text-heading">{p.data.title}</p>
               </a>
             ))}
           </div>
+          {topic && <p class="mt-6"><a href={`/blog/chu-de/${topic.slug}`} class="font-semibold text-glow hover:underline">Xem tất cả bài chủ đề "{topic.tag}" →</a></p>}
         </section>
       )}
     </div>

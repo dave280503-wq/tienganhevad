@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import { topics } from '../../topics';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
@@ -20,6 +21,10 @@ const fmt = (d: Date) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: 
       </div>
       <span class="btn btn-cta shrink-0">Nhận cẩm nang</span>
     </a>
+
+    <nav class="mb-8 flex flex-wrap gap-2" aria-label="Chủ đề">
+      {topics.map((t) => <a href={`/blog/chu-de/${t.slug}`} class="chip hover:text-glow">{t.tag}</a>)}
+    </nav>
 
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {posts.map((p) => (

@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { topics } from '../../../topics';
+
+export async function getStaticPaths() {
+  return topics.map((t) => ({ params: { topic: t.slug }, props: { t } }));
+}
+const { t } = Astro.props;
+const posts = (await getCollection('blog', ({ data }) => !data.draft && data.tags.includes(t.tag)))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const url = new URL(`/blog/chu-de/${t.slug}`, Astro.site).href;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: t.title,
+    description: t.intro,
+    url,
+    hasPart: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.data.title, url: new URL(`/blog/${p.id}`, Astro.site).href })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: new URL('/', Astro.site).href },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: new URL('/blog', Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: t.tag, item: url },
+    ],
+  },
+];
+---
+<Base title={t.title} description={t.intro.slice(0, 155)} schema={schema}>
+  <PageHero title={t.title} lead={t.intro} />
+  <section class="wrap pb-16 sm:pb-24">
+    <nav class="mb-6 flex flex-wrap gap-2" aria-label="Chủ đề">
+      <a href="/blog" class="chip hover:text-glow">Tất cả bài</a>
+      {topics.map((x) => (
+        <a href={`/blog/chu-de/${x.slug}`} class:list={['chip', x.slug === t.slug ? '!bg-azure !text-white' : 'hover:text-glow']}>{x.tag}</a>
+      ))}
+    </nav>
+    <p class="mb-6 text-ink/70">{posts.length} bài viết</p>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((p) => (
+        <a href={`/blog/${p.id}`} class="card group flex flex-col p-6 transition hover:-translate-y-1 hover:shadow-lift">
+          <h2 class="text-xl leading-snug group-hover:text-glow">{p.data.title}</h2>
+          <p class="mt-3 flex-1 text-[0.95rem] leading-relaxed text-ink/75">{p.data.description}</p>
+          <span class="mt-5 text-sm font-semibold text-glow">Đọc bài →</span>
+        </a>
+      ))}
+    </div>
+    <div class="mt-12 text-center"><a href={t.cta.href} class="btn btn-cta">{t.cta.label}</a></div>
+  </section>
+  <CtaBand />
+</Base>
