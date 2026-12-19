@@ -11,7 +11,7 @@
   "_videoNote": "Có video thì điền src (file trong public/videos) và poster. Để src trống thì trang hiện khung chờ video.",
   "video": { "src": "/videos/coaching-duy.mp4", "preview": "/videos/coaching-duy-preview.mp4", "poster": "/videos/coaching-duy-poster.webp", "caption": "" },
   "versus": {
-    "title": "Bạn nghĩ khởi nghiệp online không cạnh tranh được với trung tâm lớn?",
+    "title": "Bạn nghĩ khởi nghiệp online không cạnh tranh được với trung tâm lớn?",
     "accent": "Sai lầm!",
     "center": [
       "Giáo trình chung",
