@@ -26,7 +26,7 @@ const zoomed = await Promise.all(shots.map((s) => getImage({ src: s.src, width: 
   <header class="page-hero">
     <div class="pointer-events-none absolute left-1/2 top-40 -z-10 h-96 w-[56rem] max-w-full -translate-x-1/2 rounded-full bg-azure/30 blur-3xl" aria-hidden="true"></div>
     <div class="wrap xl:!max-w-[86rem] pb-24 pt-24 text-center sm:pb-28 sm:pt-24">
-      <h1 class="mx-auto max-w-5xl text-balance text-[1.8rem] font-extrabold leading-[1.12] sm:text-5xl xl:max-w-none xl:text-[2.75rem] 2xl:text-5xl">
+      <h1 class="mx-auto max-w-5xl text-balance text-[1.8rem] font-extrabold leading-[1.12] sm:text-5xl xl:max-w-none xl:text-[min(2.75rem,3.1vw)] 2xl:text-5xl">
         {coaching.headline} <span class="text-gold">{coaching.headlineAccent}</span>
       </h1>
       <div class="lg:mt-4 lg:flex lg:items-center lg:justify-center lg:gap-7">
