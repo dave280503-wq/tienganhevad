@@ -69,13 +69,13 @@ const check = 'M5 12l5 5L20 7';
         </p>
       </fieldset>
 
-      <!-- Đồng hồ giữ quà: 20 phút từ lần đầu mở trang, tải lại trang không chạy lại từ đầu -->
-      <div class="flex items-center justify-between gap-4 rounded-2xl bg-[#061330] py-2.5 pl-4 pr-2.5 text-white sm:pl-6" data-hold>
+      <!-- Đồng hồ giữ quà: 24 giờ từ lần đầu mở trang, tải lại trang không chạy lại từ đầu -->
+      <div class="flex items-center justify-between gap-4 rounded-2xl bg-[#061330] py-2.5 pl-4 pr-2.5 text-white max-[359px]:flex-col max-[359px]:gap-2.5 max-[359px]:px-3 sm:pl-6" data-hold>
         <p class="flex items-center gap-3 font-bold leading-snug sm:text-lg">
           <svg class="size-6 shrink-0 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.500 1.500M9.500 2h5" /></svg>
           <span data-hold-text>Đăng ký trước khi hết hạn nhận quà</span>
         </p>
-        <p class="shrink-0 rounded-xl bg-gold px-3.5 py-2 text-2xl font-extrabold leading-none tabular-nums text-deep" role="timer" aria-label="Thời gian còn lại" data-hold-clock><span data-hold-min>20</span>:<span data-hold-sec>00</span></p>
+        <p class="shrink-0 rounded-xl bg-gold px-3.5 py-2 text-2xl font-extrabold leading-none tabular-nums text-deep" role="timer" aria-label="Thời gian còn lại" data-hold-clock><span data-hold-hour>24</span>:<span data-hold-min>00</span>:<span data-hold-sec>00</span></p>
       </div>
 
       <!-- Bước 2: chuyển khoản -->
@@ -129,19 +129,20 @@ const check = 'M5 12l5 5L20 7';
   // Bỏ dấu tiếng Việt cho nội dung chuyển khoản (nhiều ngân hàng không nhận chữ có dấu)
   const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
 
-  const HOLD_MS = 20 * 60 * 1000;
+  const HOLD_MS = 24 * 60 * 60 * 1000;
   let holdTimer = 0;
   function startHold(root: HTMLElement) {
     const now = Date.now();
     let end = now + HOLD_MS;
     try {
-      const saved = Number(localStorage.getItem('coaching-hold'));
+      const saved = Number(localStorage.getItem('coaching-hold-24h'));
       if (saved > 0 && saved <= end) end = saved;
-      else localStorage.setItem('coaching-hold', String(end));
+      else localStorage.setItem('coaching-hold-24h', String(end));
     } catch {}
     const tick = () => {
       const left = Math.max(0, Math.ceil((end - Date.now()) / 1000));
-      root.querySelector('[data-hold-min]')!.textContent = String(Math.floor(left / 60)).padStart(2, '0');
+      root.querySelector('[data-hold-hour]')!.textContent = String(Math.floor(left / 3600)).padStart(2, '0');
+      root.querySelector('[data-hold-min]')!.textContent = String(Math.floor(left / 60) % 60).padStart(2, '0');
       root.querySelector('[data-hold-sec]')!.textContent = String(left % 60).padStart(2, '0');
       if (left > 0) return;
       clearInterval(holdTimer);
