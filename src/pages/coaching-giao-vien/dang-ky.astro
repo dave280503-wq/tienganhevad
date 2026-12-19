@@ -29,7 +29,7 @@ const check = 'M5 12l5 5L20 7';
       <!-- Bước 1: chọn gói -->
       <fieldset>
         <legend class="flex items-center gap-4 text-xl font-extrabold text-heading"><span class={stepNo}>1</span>Chọn gói</legend>
-        <PromiseTag size="lg" class="mt-5 w-full justify-center text-center" />
+        <PromiseTag size="lg" class="mt-5 w-full justify-center text-center sm:!text-xl" />
         <div class="mt-9 grid gap-4 md:grid-cols-2">
           {packages.map((p, i) => (
             <label class="group relative flex cursor-pointer flex-col rounded-[2rem] bg-white p-6 ring-2 ring-sky/50 transition has-[:checked]:shadow-lift has-[:checked]:ring-4 has-[:checked]:ring-azure has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-glow sm:p-8">
