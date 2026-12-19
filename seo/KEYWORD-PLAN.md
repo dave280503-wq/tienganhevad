@@ -1,15 +1,17 @@
 # Kế hoạch từ khóa SEO – Blog tienganhevad.com
 
 File này do scheduled task "SEO – viết bài blog" đọc và cập nhật mỗi lần chạy.
-- Mỗi lần chạy: lấy 1 dòng `- [ ]` đầu tiên theo VÒNG XOAY nhóm (xem "Lượt tiếp theo"), viết bài, đổi thành `- [x]` kèm slug và ngày.
+- Mỗi ngày 2 bài (từ 2026-12-20): lượt SÁNG = 1 bài kiến thức tiếng Anh (nhóm A, B, C, D, F, G theo vòng xoay); lượt CHIỀU = 1 bài coaching gia sư (nhóm E).
+- Lượt sáng: lấy 1 dòng `- [ ]` đầu tiên của nhóm ghi ở "Lượt tiếp theo", viết bài, đổi thành `- [x]` kèm slug và ngày, rồi chuyển "Lượt tiếp theo" sang nhóm kế tiếp.
+- Lượt chiều: lấy 1 dòng `- [ ]` đầu tiên của nhóm E. Không đổi "Lượt tiếp theo".
 - Được thêm từ khóa mới vào cuối nhóm phù hợp (tối đa 3 dòng mỗi lần chạy), không xoá dòng của người khác.
 - Không viết trùng ý với bài đã có (xem src/content/blog).
 
 Lượt tiếp theo: B
 
-## Vòng xoay nhóm (lặp lại theo thứ tự)
-A → B → A → C → A → D → B → E → A → F → C → G → (quay lại A)
-(Nhóm A nhiều lượt nhất vì lượng tìm kiếm lớn nhất.)
+## Vòng xoay nhóm cho lượt SÁNG (lặp lại theo thứ tự)
+A → B → A → C → A → D → B → A → F → C → G → D → (quay lại A)
+(Nhóm A nhiều lượt nhất vì lượng tìm kiếm lớn nhất. Nhóm E chỉ dùng cho lượt CHIỀU.)
 
 ## A. Người học tiếng Anh – "Câu này tiếng Anh nói sao?" (CTA: /quatang, /testdauvao)
 - [x] không sao đâu tiếng anh → khong-sao-dau-tieng-anh (2026-12-01)
@@ -83,6 +85,21 @@ A → B → A → C → A → D → B → E → A → F → C → G → (quay l�
 - [ ] cách dạy buổi học thử tiếng anh online
 - [ ] soạn giáo án tiếng anh giao tiếp 1 kèm 1
 - [ ] giáo viên tiếng anh làm nội dung facebook
+- [ ] phụ huynh hỏi giá xong không trả lời
+- [ ] cách viết bài đăng tìm học viên gia sư
+- [ ] gia sư nên dạy online hay offline
+- [ ] cách giữ chân học viên học lâu dài
+- [ ] học viên nghỉ học giữa chừng phải làm sao
+- [ ] gia sư có nên thu học phí trước không
+- [ ] cách xin feedback và review từ học viên
+- [ ] gia sư mới chưa có kinh nghiệm bắt đầu từ đâu
+- [ ] chọn ngách dạy tiếng anh để dễ có học viên
+- [ ] từ gia sư lên mở lớp riêng, trung tâm nhỏ
+- [ ] quản lý lịch dạy và học phí cho gia sư
+- [ ] cách tư vấn phụ huynh qua zalo
+- [ ] giáo viên tiếng anh làm video tiktok không lộ mặt
+- [ ] cách báo giá học phí để không bị seen
+- [ ] gia sư tiếng anh có cần chứng chỉ không
 
 ## F. Đi nước ngoài: du lịch, định cư, du học (CTA: /khoa-hoc/ca-nhan-hoa, /testdauvao)
 - [x] tiếng anh khi đi máy bay, ở sân bay → tieng-anh-o-san-bay (2026-12-06)
