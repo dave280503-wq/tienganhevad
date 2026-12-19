@@ -1,43 +1,59 @@
 {
   "title": "Coaching giáo viên 1-1",
-  "lead": "Dành cho giáo viên và gia sư muốn kinh doanh từ chính dịch vụ dạy học của mình.",
+  "headline": "Được Coach 1-1 để xây hệ thống tuyển sinh,",
+  "headlineAccent": "tăng thu nhập",
+  "lead": "Xây dựng hệ thống giảng dạy online, thu nhập ổn định lâu dài",
+  "price": 968000,
+  "_leadNote": "Link web app Google Apps Script (dạng https://script.google.com/macros/s/.../exec) để lưu tên + email vào Google Sheet. Để trống thì không lưu.",
+  "leadEndpoint": "https://script.google.com/macros/s/AKfycbyFfrxnEjVNXW2eDZ7-wgRn8CX4mN-k8t1hF2mz2Pg3aymQI3ipgdqCWRx6esG10fvXWQ/exec",
   "_videoNote": "Có video thì điền src (file trong public/videos) và poster. Để src trống thì trang hiện khung chờ video.",
   "video": { "src": "", "poster": "", "caption": "" },
-  "promises": [
-    "To-do list mỗi ngày",
-    "Cam kết kiếm được học viên",
-    "Hoàn tiền 100% nếu không"
+  "versus": {
+    "title": "Bạn nghĩ khởi nghiệp online không cạnh tranh được với trung tâm lớn?",
+    "accent": "Sai lầm!",
+    "center": [
+      "Giáo trình chung",
+      "Sĩ số đông",
+      "Phụ thuộc địa điểm",
+      "Chi phí cao (phải đóng theo khóa lâu dài)"
+    ],
+    "you": [
+      "Linh động thiết kế giáo trình theo lớp/nhu cầu học",
+      "Kiểm soát được số lượng học viên/lớp",
+      "Chi phí linh hoạt, vẫn đảm bảo thu nhập"
+    ]
+  },
+  "packages": [
+    {
+      "id": "supported",
+      "name": "Supported Trainee",
+      "price": 968000,
+      "duration": "Đồng hành 3 tháng",
+      "items": [
+        "Học từ tài liệu chi tiết mà Duy và đội ngũ đã xây dựng, đúng với ngách, thị trường của bạn",
+        "1 buổi live Coaching chuyên sâu, giải quyết vấn đề gốc rễ",
+        "Hỗ trợ 24/7 tất cả câu hỏi cần trợ giúp"
+      ]
+    },
+    {
+      "id": "committed",
+      "name": "Committed Trainee",
+      "price": 6800000,
+      "duration": "Đồng hành 6 tháng",
+      "durationNote": "Đảm bảo tự đi được",
+      "items": [
+        "Bao gồm gói Supported Trainee",
+        "Live Coaching Call MỖI TUẦN"
+      ]
+    }
   ],
-  "checklistNote": "Ví dụ checklist một ngày",
-  "checklist": [
-    "Đăng 1 bài content về lớp học",
-    "Nhắn tin cho người quan tâm",
-    "Cập nhật giáo trình buổi tới",
-    "Ghi học viên mới vào phần mềm"
+  "reasons": [
+    { "title": "Mình hiểu thị trường", "text": "Sau 6 năm sống và làm việc ở Mỹ, mình tận mắt chứng kiến cực kì nhiều các mô hình kinh doanh trên thế giới, giúp mình nhìn nhận rất đúng về thị trường, đặc biệt là thị trường giáo dục ở Việt Nam." },
+    { "title": "Mình có hệ thống", "text": "Đào tạo qua rất nhiều giáo viên, học viên và trainee, mình có đầy đủ hệ thống, kiến thức, phần mềm để hỗ trợ đúng năng lực hiện tại của bạn." },
+    { "title": "Mình theo sát bạn", "text": "Mình live call Coach 1-1 với bạn, hỗ trợ 24/7, không cho bạn học lí thuyết suông." }
   ],
-  "pains": [
-    "Bạn muốn kinh doanh từ dịch vụ giảng dạy, gia sư của mình",
-    "Chưa hiểu thị trường, không biết cách khai thác",
-    "Thiếu các công cụ hỗ trợ",
-    "Chưa có chuyên môn sales, marketing"
-  ],
-  "gains": [
-    { "title": "Blueprint 3–6 tháng", "text": "Biết rõ mình sẽ làm gì trong 3–6 tháng tới để đi xa với dịch vụ dạy học." },
-    { "title": "Live coaching hàng tuần", "text": "Gặp trực tiếp mỗi tuần, liên tục trong 1 tháng." },
-    { "title": "Cầm tay chỉ việc", "text": "Có checklist cho từng ngày, biết hôm nay cần làm gì." },
-    { "title": "Công cụ hỗ trợ", "text": "Công cụ để tạo phần mềm quản lý học viên, lên giáo trình và tạo content." },
-    { "title": "Phần mềm quản lý", "text": "Được cung cấp phần mềm quản lý lớp học, lịch học và học viên." },
-    { "title": "Hoàn tiền 100%", "text": "Nếu bạn không kiếm được học viên." },
-    { "title": "Xuất hiện đúng nơi học viên có mặt", "text": "Biết học viên của bạn đang ở đâu để xuất hiện đúng chỗ." },
-    { "title": "Kịch bản chốt học viên, phụ huynh", "text": "Có sẵn kịch bản để chốt học viên và phụ huynh." },
-    { "title": "Bước 1-2-3 để scale lâu dài", "text": "Đi từng bước để mở rộng dịch vụ dạy học lâu dài." }
-  ],
-  "originalPrice": 12000000,
-  "price": 4168000,
-  "priceUnit": "cho 3 tháng",
-  "guarantee": "Cam kết hoàn tiền 100% nếu không kiếm được học viên",
-  "trial": {
-    "title": "Tham gia buổi Trial Coaching",
-    "text": "để được xem xét giảm học phí."
-  }
+  "refund": [
+    "Trong vòng 3 tháng, nếu bạn làm theo mình mà không kiếm được học viên",
+    "Bạn không được hỗ trợ như cam kết"
+  ]
 }

@@ -1,0 +1,49 @@
+---
+// Hộp điền tên + email của trang Coaching. Mọi nút có data-join đều mở hộp này.
+// Đăng ký xong: tên và email được giữ trong trình duyệt (sessionStorage) rồi chuyển sang trang thanh toán.
+// endpoint: web app Google Apps Script ghi tên + email vào Google Sheet (leadEndpoint trong coaching.json).
+interface Props { next: string; endpoint?: string; }
+const { next, endpoint } = Astro.props;
+const input = 'mt-1.5 block min-h-13 w-full rounded-2xl border-2 border-sky/60 bg-mist px-4 text-base font-semibold text-heading placeholder:font-normal placeholder:text-ink/60 focus:border-azure focus:outline-none';
+---
+<dialog id="join" aria-labelledby="join-h" class="theme-light m-auto w-[calc(100%-2rem)] max-w-md rounded-[2rem] p-0 shadow-lift backdrop:bg-deep/80 backdrop:backdrop-blur-sm">
+  <form data-join-form data-next={next} data-endpoint={endpoint || undefined} class="relative p-6 sm:p-8">
+    <button type="button" data-join-close aria-label="Đóng" class="absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-baby text-2xl font-bold text-heading transition active:scale-90">×</button>
+    <h2 id="join-h" class="pr-12 text-2xl font-extrabold">Đăng ký Coaching 1-1</h2>
+    <p class="mt-2 text-ink/80">Điền tên và email để sang bước thanh toán.</p>
+    <label class="mt-6 block text-sm font-bold text-heading">Tên của bạn
+      <input name="name" type="text" required maxlength="80" autocomplete="name" placeholder="Nguyễn Văn A" class={input} />
+    </label>
+    <label class="mt-4 block text-sm font-bold text-heading">Email
+      <input name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="ban@gmail.com" class={input} />
+    </label>
+    <button type="submit" class="btn btn-cta mt-6 w-full">Đăng ký</button>
+    <p class="mt-3 text-center text-sm text-ink/80">Duy dùng email này để liên hệ với bạn về Coaching.</p>
+  </form>
+</dialog>
+<script>
+  import { navigate } from 'astro:transitions/client';
+  document.addEventListener('click', (e) => {
+    const el = e.target as HTMLElement;
+    const dialog = document.querySelector<HTMLDialogElement>('#join');
+    if (!dialog) return;
+    if (el.closest('[data-join]')) dialog.showModal();
+    // Bấm nút × hoặc bấm ra nền ngoài thì đóng
+    else if (el.closest('[data-join-close]') || el === dialog) dialog.close();
+  });
+  document.addEventListener('submit', (e) => {
+    const form = (e.target as HTMLElement).closest<HTMLFormElement>('[data-join-form]');
+    if (!form) return;
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name')).trim();
+    const field = form.elements.namedItem('name') as HTMLInputElement;
+    if (!name) { field.value = ''; field.reportValidity(); return; }
+    const lead = JSON.stringify({ name, email: String(data.get('email')).trim() });
+    try { sessionStorage.setItem('coaching-join', lead); } catch {}
+    // Gửi về Google Sheet; không chờ và không chặn khách nếu lỗi mạng. Apps Script không trả CORS nên dùng no-cors.
+    if (form.dataset.endpoint) fetch(form.dataset.endpoint, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: lead }).catch(() => {});
+    form.closest('dialog')?.close();
+    navigate(form.dataset.next!);
+  });
+</script>

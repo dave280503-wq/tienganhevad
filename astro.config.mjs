@@ -9,7 +9,7 @@ export default defineConfig({
   // Sitemap cho Google. /quatang và /testdauvao chạy ở project Vercel riêng nên thêm tay.
   integrations: [sitemap({
     customPages: ['https://tienganhevad.com/quatang/', 'https://tienganhevad.com/testdauvao/'],
-    filter: (page) => !page.includes('/404'),
+    filter: (page) => !page.includes('/404') && !page.includes('/coaching-giao-vien/dang-ky'),
   })],
   // Giới thiệu đã gộp vào trang chủ; giữ link cũ không bị lỗi
   redirects: { '/gioi-thieu': '/' },

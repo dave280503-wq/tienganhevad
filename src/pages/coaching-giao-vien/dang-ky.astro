@@ -1,0 +1,146 @@
+---
+// Trang thanh toán Coaching: chọn gói -> quét QR chuyển khoản -> nhắn Zalo kèm ảnh chuyển khoản.
+// Gói và giá lấy từ coaching.json (packages). Tên, email do JoinDialog cất trong sessionStorage 'coaching-join'.
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import coaching from '../../content/coaching.json';
+import qr from '../../assets/bank-qr.jpg';
+import { ctaHref, ctaExternal, vnd, bank } from '../../lib';
+
+const { packages } = coaching;
+const qrFull = (await getImage({ src: qr, width: 1000 })).src;
+const stepNo = 'grid size-9 shrink-0 place-items-center rounded-full bg-azure text-sm font-extrabold text-white';
+const box = 'rounded-[2rem] bg-white p-5 shadow-card ring-1 ring-sky/40 sm:p-8';
+const input = 'mt-1.5 block w-full rounded-2xl bg-baby/40 px-4 py-3 text-base font-normal text-ink ring-1 ring-sky focus:outline-none focus:ring-2 focus:ring-glow';
+const check = 'M5 12l5 5L20 7';
+---
+<Base title="Thanh toán Coaching 1-1" description="Chọn gói và thanh toán chương trình Coaching giáo viên 1-1.">
+  <header class="page-hero">
+    <div class="wrap pb-20 pt-28 text-center sm:pt-36">
+      <h1 class="text-balance text-3xl font-extrabold sm:text-5xl"><span data-join-hello></span>Chọn gói phù hợp với bạn</h1>
+    </div>
+  </header>
+
+  <div class="sheet theme-light">
+    <div class="mx-auto grid max-w-4xl gap-6 px-5 py-12 sm:px-8 sm:py-16 [&>*]:min-w-0" data-coach-pay>
+      <!-- Bước 1: chọn gói -->
+      <fieldset>
+        <legend class="flex items-center gap-4 text-xl font-extrabold text-heading"><span class={stepNo}>1</span>Chọn gói</legend>
+        <div class="mt-5 grid gap-4 md:grid-cols-2">
+          {packages.map((p, i) => (
+            <label class="group relative flex cursor-pointer flex-col rounded-[2rem] bg-white p-6 ring-2 ring-sky/50 transition has-[:checked]:shadow-lift has-[:checked]:ring-4 has-[:checked]:ring-azure has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-4 has-[:focus-visible]:outline-glow sm:p-8">
+              <input type="radio" name="goi" value={p.id} data-total={p.price} data-label={p.name} checked={i === 0} class="sr-only" />
+              <span class="flex items-center justify-between gap-3">
+                <span class="text-xl font-extrabold text-heading">{p.name}</span>
+                <span class="grid size-7 shrink-0 place-items-center rounded-full text-transparent ring-2 ring-sky group-has-[:checked]:bg-azure group-has-[:checked]:text-white group-has-[:checked]:ring-azure" aria-hidden="true">
+                  <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d={check} /></svg>
+                </span>
+              </span>
+              <span class="mt-2 text-4xl font-extrabold tracking-tight text-glow">{vnd(p.price)}</span>
+              <span class="mt-4 rounded-2xl bg-gold/30 px-4 py-2.5 font-extrabold text-heading">{p.duration}{p.durationNote && <span class="block text-sm font-semibold">{p.durationNote}</span>}</span>
+              <span class="mt-5 grid gap-3">
+                {p.items.map((t) => (
+                  <span class="flex items-start gap-3 font-medium leading-snug text-ink">
+                    <svg class="mt-0.5 size-5 shrink-0 text-azure" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>{t}
+                  </span>
+                ))}
+              </span>
+            </label>
+          ))}
+        </div>
+        <p class="mt-5 flex items-start gap-3 rounded-2xl bg-baby p-4 font-semibold text-heading sm:px-6">
+          <svg class="mt-0.5 size-5 shrink-0 text-azure" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>
+          <span>Cả hai gói đều được hoàn tiền 100% nếu sau 3 tháng làm theo mà không kiếm được học viên, hoặc không được hỗ trợ như cam kết.</span>
+        </p>
+      </fieldset>
+
+      <!-- Bước 2: chuyển khoản -->
+      <section class={box} aria-labelledby="ck">
+        <div class="flex items-center gap-4"><span class={stepNo}>2</span><h2 id="ck" class="text-xl">Chuyển khoản</h2></div>
+        <p class="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 rounded-2xl bg-[#061330] p-5 text-white" aria-live="polite">
+          <span class="font-bold">Gói <span data-pack-out>{packages[0].name}</span></span>
+          <span class="text-3xl font-extrabold text-gold" data-total-out>{vnd(packages[0].price)}</span>
+        </p>
+        <div class="mt-6 grid items-start gap-7 md:grid-cols-[auto_1fr]">
+          <div class="mx-auto w-64">
+            <Image src={qr} alt={`Mã QR chuyển khoản ${bank.name}, ${bank.owner}`} width={600} class="h-auto w-full cursor-zoom-in rounded-3xl ring-1 ring-sky/40" data-zoom={qrFull} data-alt="Mã QR chuyển khoản" />
+            <dl class="mt-4 grid gap-1.5 text-sm">
+              <div class="flex justify-between gap-3"><dt>Ngân hàng</dt><dd class="font-bold text-heading">{bank.name}</dd></div>
+              <div class="flex justify-between gap-3"><dt>Chủ tài khoản</dt><dd class="text-right font-bold text-heading">{bank.owner}</dd></div>
+              <div class="flex items-center justify-between gap-3"><dt>Số tài khoản</dt>
+                <dd class="flex items-center gap-2 font-bold text-heading">{bank.number}
+                  <button type="button" data-chep={bank.number} class="min-h-9 rounded-full bg-baby px-3 text-xs font-bold text-glow">Chép</button></dd></div>
+            </dl>
+          </div>
+          <div>
+            <p class="font-bold text-heading">Nội dung chuyển khoản: <span class="text-glow">Số Zalo - Họ tên</span></p>
+            <p class="mt-1 text-sm">Điền vào đây để tạo sẵn nội dung, rồi bấm Sao chép.</p>
+            <div class="mt-4 grid gap-3">
+              <label class="text-sm font-bold text-heading">Số Zalo<input data-phone type="tel" inputmode="numeric" autocomplete="tel" placeholder="0912345678" class={input} /></label>
+              <label class="text-sm font-bold text-heading">Họ và tên<input data-name type="text" autocomplete="name" placeholder="Nguyễn Văn A" class={input} /></label>
+            </div>
+            <div class="mt-4 flex items-center gap-3 rounded-2xl bg-gold/15 p-3 ring-1 ring-gold">
+              <code data-memo class="min-w-0 flex-1 break-words font-bold text-heading">So Zalo - Ho ten</code>
+              <button type="button" data-chep-memo disabled class="btn btn-primary !min-h-11 shrink-0 !px-4 text-sm disabled:opacity-50">Sao chép</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bước 3: nhắn Zalo -->
+      <section class={box} aria-labelledby="zalo">
+        <div class="flex items-center gap-4"><span class={stepNo}>3</span><h2 id="zalo" class="text-xl">Nhắn Zalo kèm ảnh chuyển khoản</h2></div>
+        <p class="mt-4">Chuyển khoản xong, bạn chụp màn hình giao dịch và gửi qua Zalo. Duy xác nhận và hẹn lịch Coaching với bạn.</p>
+        <a href={ctaHref} target={ctaExternal ? '_blank' : undefined} rel={ctaExternal ? 'noopener' : undefined} class="btn btn-cta mt-5 w-full !whitespace-normal sm:w-auto" data-magnetic>Gửi ảnh chuyển khoản qua Zalo</a>
+      </section>
+      <a href="/coaching-giao-vien" class="mx-auto py-2 font-bold text-glow hover:underline">Quay lại trang Coaching</a>
+    </div>
+  </div>
+</Base>
+<script>
+  // Bỏ dấu tiếng Việt cho nội dung chuyển khoản (nhiều ngân hàng không nhận chữ có dấu)
+  const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd').replace(/Đ/g, 'D');
+
+  function init() {
+    const root = document.querySelector<HTMLElement>('[data-coach-pay]');
+    if (!root) return;
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const phone = $<HTMLInputElement>('[data-phone]');
+    const name = $<HTMLInputElement>('[data-name]');
+    const memo = $('[data-memo]');
+    const copyMemo = $<HTMLButtonElement>('[data-chep-memo]');
+
+    const updatePack = () => {
+      const r = $<HTMLInputElement>('input[name="goi"]:checked');
+      $('[data-pack-out]').textContent = r.dataset.label!;
+      $('[data-total-out]').textContent = Number(r.dataset.total).toLocaleString('vi-VN') + 'đ';
+    };
+    const updateMemo = () => {
+      const p = phone.value.replace(/\D/g, '');
+      const n = plain(name.value.trim().replace(/\s+/g, ' '));
+      memo.textContent = `${p || 'So Zalo'} - ${n || 'Ho ten'}`;
+      copyMemo.disabled = !p || !n; // chưa điền đủ thì không cho chép nội dung mẫu
+    };
+    const copy = async (b: HTMLButtonElement, text: string, label: string) => {
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Đã chép'; } catch { b.textContent = 'Chép tay nhé'; }
+      setTimeout(() => (b.textContent = label), 2000);
+    };
+    root.addEventListener('change', (e) => { if ((e.target as HTMLInputElement).name === 'goi') updatePack(); });
+    phone.addEventListener('input', updateMemo);
+    name.addEventListener('input', updateMemo);
+    copyMemo.addEventListener('click', () => copy(copyMemo, memo.textContent!, 'Sao chép'));
+    const acc = $<HTMLButtonElement>('[data-chep]');
+    acc.addEventListener('click', () => copy(acc, acc.dataset.chep!, 'Chép'));
+
+    try {
+      const d = JSON.parse(sessionStorage.getItem('coaching-join') ?? 'null');
+      if (d?.name) {
+        name.value = d.name;
+        document.querySelector('[data-join-hello]')!.textContent = `Chào ${d.name}! `;
+      }
+    } catch {}
+    updatePack();
+    updateMemo();
+  }
+  document.addEventListener('astro:page-load', init);
+</script>

@@ -38,6 +38,8 @@ const website = {
   alternateName: ['Evad', 'Tiếng Anh Evad'],
   url: 'https://tienganhevad.com/',
 };
+// Trang Coaching dành cho giáo viên: ẩn nút Duy AI (công cụ cho học viên), tránh đè lên nút đăng ký
+const isCoaching = Astro.url.pathname.startsWith('/coaching-giao-vien');
 const jsonLd = Astro.url.pathname === '/' ? [organization, website, ...schema] : [organization, ...schema];
 ---
 <!doctype html>
@@ -74,7 +76,7 @@ const jsonLd = Astro.url.pathname === '/' ? [organization, website, ...schema] :
     <Footer />
     <StickyCta />
     <ZaloFab />
-    <DuyAIFab />
+    {!isCoaching && <DuyAIFab />}
     <div id="cursor" aria-hidden="true"></div>
     <!-- Xem ảnh phóng to: mọi phần tử có data-zoom đều mở hộp này -->
     <dialog id="lightbox" class="m-auto max-h-[92vh] max-w-[94vw] overflow-auto rounded-3xl bg-surface p-0 text-ink shadow-lift">
