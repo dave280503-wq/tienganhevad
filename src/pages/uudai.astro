@@ -1,5 +1,5 @@
 ---
-// Trang ưu đãi (trang bán hàng cho quảng cáo): phần đầu gọn + phiếu quà 500k, đánh giá dạng thẻ nhỏ,
+// Trang đăng ký học (trang bán hàng cho quảng cáo): phần đầu gọn + video, đánh giá dạng thẻ nhỏ,
 // thẻ khóa học nhỏ, rồi khung đăng ký (components/Checkout.astro).
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
@@ -10,7 +10,6 @@ import { loadReviews } from '../reviews';
 
 const courses = (await getCollection('courses')).sort((a, b) => a.data.order - b.data.order);
 const monthly = courses.map((c) => monthlyFee(c.id, c.data)).filter((m) => m !== undefined);
-const promoCourses = courses.filter((c) => c.data.promo).map((c) => c.data.title);
 // Thông tin ngắn từng khóa (lấy từ src/content/courses)
 const briefs = courses.map((c) => {
   const m = monthly.find((x) => x.id === c.id);
@@ -21,14 +20,12 @@ const briefs = courses.map((c) => {
 });
 // Đánh giá của học viên (bỏ nhận xét của giáo viên)
 const reviews = (await loadReviews()).filter((r) => !/giáo viên/i.test(r.author));
-const gift = 'M3 8h18v4H3zM12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5';
-const check = 'M5 12l5 5L20 7';
 // Video dọc của Duy ở phần đầu (public/videos, nén từ IMG_5210.MOV)
 // preview: bản nhẹ không tiếng, tự chạy trên điện thoại; bấm vào thì chuyển sang bản đầy đủ có tiếng
 const reel = { src: '/videos/uudai-duy.mp4', preview: '/videos/uudai-duy-preview.mp4', poster: '/videos/uudai-duy-poster.webp' };
 const speaker = 'M11 5 6 9H2v6h4l5 4V5zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12';
 ---
-<Base title="Ưu đãi tháng 12" description="Đăng ký học tại Evad English trong tháng 12 để giữ ưu đãi tặng 500.000đ, hoặc làm test trình độ miễn phí.">
+<Base title="Đăng ký học" description="Chọn lớp và đăng ký học tại Evad English, hoặc làm test trình độ miễn phí.">
   <!-- Phần đầu: gọn, khoảng nửa màn hình điện thoại -->
   <header class="page-hero">
     <div class="pointer-events-none absolute -right-20 top-10 -z-10 size-80 rounded-full bg-gold/15 blur-3xl" aria-hidden="true"></div>
@@ -37,19 +34,9 @@ const speaker = 'M11 5 6 9H2v6h4l5 4V5zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12';
         <!-- Điện thoại: tiêu đề bên trái, video nhỏ bên phải -->
         <div class="grid grid-cols-[1fr_auto] items-start gap-4 lg:block">
         <div>
-        <p class="inline-flex items-center gap-2 rounded-full bg-[#e5484d] whitespace-nowrap px-2.5 py-1 text-[0.68rem] font-extrabold uppercase text-white shadow sm:px-3 sm:text-xs sm:tracking-wide-[0_6px_18px_-6px_rgb(229_72_77/0.8)]">
-          <span class="size-1.5 animate-pulse rounded-full bg-white" aria-hidden="true"></span>
-          Ưu đãi tháng 12<span data-days hidden></span>
-        </p>
-        <h1 class="mt-3 text-[2rem] font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl lg:text-[3.4rem]">
-          Giữ chỗ ngay để nhận <span class="text-gold">ưu đãi</span>
+        <h1 class="text-[2rem] font-extrabold leading-[1.08] tracking-tight text-heading sm:text-5xl lg:text-[3.4rem]">
+          Đăng ký học tại <span class="text-gold">Evad English</span>
         </h1>
-        <p class="mt-3 flex items-center gap-2 text-sm leading-snug text-ink/90 lg:hidden">
-          <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-gold text-deep" aria-hidden="true">
-            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={gift} /></svg>
-          </span>
-          <span>Tặng <strong class="text-lg font-extrabold text-gold">500.000đ</strong> tiền mặt</span>
-        </p>
         </div>
         <div class="w-[6.5rem] sm:w-36 lg:hidden" data-reel>
           <div class="relative aspect-[9/16] overflow-hidden rounded-2xl bg-deep shadow-lift ring-2 ring-gold/80">
@@ -65,7 +52,7 @@ const speaker = 'M11 5 6 9H2v6h4l5 4V5zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12';
 
 
         <div class="mt-4 grid max-w-lg grid-cols-2 gap-2.5 sm:mt-7 sm:gap-3">
-          <a href="#dang-ky" class="btn btn-cta !min-h-12 !whitespace-normal !px-3 py-2 text-center text-sm leading-tight sm:text-base" data-magnetic>Đăng ký học để giữ ưu đãi 500k</a>
+          <a href="#dang-ky" class="btn btn-cta !min-h-12 !whitespace-normal !px-3 py-2 text-center text-sm leading-tight sm:text-base" data-magnetic>Đăng ký học ngay</a>
           <a href="/testdauvao/" class="btn btn-ghost !min-h-12 !whitespace-normal !px-3 py-2 text-center text-sm leading-tight sm:text-base">Làm test trình độ FREE</a>
         </div>
         <a href="#cac-khoa" class="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-gold hover:underline sm:mt-4">
@@ -74,7 +61,7 @@ const speaker = 'M11 5 6 9H2v6h4l5 4V5zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12';
         </a>
       </div>
 
-      <!-- Phiếu quà, bản lớn cho máy tính -->
+      <!-- Video, bản lớn cho máy tính -->
       <aside class="relative hidden items-center lg:flex">
         <div class="relative z-0 w-60 shrink-0 xl:w-64" data-reel>
           <div class="pointer-events-none absolute -inset-5 -z-10 rounded-[3rem] bg-azure/40 blur-3xl" aria-hidden="true"></div>
@@ -86,22 +73,6 @@ const speaker = 'M11 5 6 9H2v6h4l5 4V5zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12';
                 <svg class="relative size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={speaker} /></svg>
               </span>
             </button>
-          </div>
-        </div>
-        <div class="relative z-10 -ml-8 mt-24 w-64 shrink-0 -rotate-3 rounded-[1.6rem] bg-gradient-to-br from-gold to-[#f5b93a] p-1.5 shadow-[0_30px_60px_-25px_rgb(245_185_58/0.7)] xl:w-72">
-          <div class="rounded-[1.3rem] border-2 border-dashed border-deep/25 bg-gradient-to-br from-[#fff7e0] to-[#ffe9b0] p-5 text-deep">
-            <p class="flex items-center gap-2 text-sm font-extrabold uppercase tracking-[0.18em]">
-              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={gift} /></svg>
-              Phiếu quà tặng
-            </p>
-            <p class="mt-1 text-[2.6rem] font-black leading-tight tracking-tight">500.000đ</p>
-            <p class="font-bold">tiền mặt cho học viên mới</p>
-            <ul class="mt-4 grid gap-2 border-t-2 border-dashed border-deep/20 pt-4 text-sm font-semibold">
-              {['Học đủ số buổi', 'Hoàn thành bài tập đúng hạn'].map((t) => (
-                <li class="flex items-center gap-2"><svg class="size-4 text-[#1a7f4b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>{t}</li>
-              ))}
-            </ul>
-            {promoCourses.length > 0 && <p class="mt-3 text-xs font-semibold text-deep/70">Áp dụng: {promoCourses.join(', ')}</p>}
           </div>
         </div>
       </aside>
@@ -138,19 +109,13 @@ const speaker = 'M11 5 6 9H2v6h4l5 4V5zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12';
         <p class="mt-1 text-ink/75">Chọn lớp phù hợp với bạn, rồi bấm "Đăng ký khóa này" để giữ chỗ.</p>
         <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {briefs.map(({ c, price }) => (
-            <li class:list={['flex flex-col overflow-hidden rounded-3xl bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift', c.data.promo ? 'ring-2 ring-gold' : 'ring-1 ring-sky/40']}>
+            <li class:list={['flex flex-col overflow-hidden rounded-3xl bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift ring-1 ring-sky/40']}>
               <div class="relative isolate h-28 overflow-hidden bg-[#091a3d]">
                 {(c.data.card ?? c.data.cover) && (
                   <Image src={c.data.card ?? c.data.cover!} alt="" width={560} aria-hidden="true" class="absolute inset-0 -z-10 size-full object-cover grayscale-[30%]"
                     style={`object-position: ${c.data.card ? c.data.cardPosition : c.data.coverPosition}`} />
                 )}
                 <span class="absolute inset-0 -z-10 bg-gradient-to-t from-[#061330]/95 via-[#061330]/40 to-transparent" aria-hidden="true"></span>
-                {c.data.promo && (
-                  <span class="absolute right-3 top-3 inline-flex -rotate-3 items-center gap-1.5 rounded-xl bg-gold px-3 py-1.5 text-sm font-black text-deep shadow-[0_8px_20px_-6px_rgb(245_185_58/0.9)]">
-                    <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={gift} /></svg>
-                    Tặng 500k
-                  </span>
-                )}
                 <h3 class="absolute inset-x-4 bottom-3 text-lg font-extrabold leading-tight !text-white">{c.data.title}</h3>
               </div>
               <div class="flex flex-1 flex-col p-4">
@@ -178,19 +143,6 @@ const speaker = 'M11 5 6 9H2v6h4l5 4V5zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12';
 </Base>
 
 <script>
-  // Đếm số ngày còn lại của ưu đãi (chỉ hiện trong tháng 12)
-  function showDays() {
-    const el = document.querySelector<HTMLElement>('[data-days]');
-    if (!el) return;
-    const now = new Date();
-    if (now.getMonth() !== 11) return;
-    const end = new Date(now.getFullYear(), 11, 31, 23, 59, 59);
-    const days = Math.ceil((end.getTime() - now.getTime()) / 86400000);
-    el.textContent = days <= 1 ? ' · Ngày cuối' : ` · Còn ${days} ngày`;
-    el.hidden = false;
-  }
-  document.addEventListener('astro:page-load', showDays);
-
   // Video dọc: tự chạy không tiếng ngay khi mở trang (trình duyệt chặn tự chạy có tiếng).
   // Bấm vào thì phát lại từ đầu có tiếng; trên điện thoại chuyển sang bản đầy đủ và mở toàn màn hình.
   function autoplayReel() {

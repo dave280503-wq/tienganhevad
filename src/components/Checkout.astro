@@ -4,7 +4,6 @@
 // Ảnh QR ngân hàng: src/assets/bank-qr.png (hoặc .jpg/.webp).
 import { getCollection } from 'astro:content';
 import { Image, getImage } from 'astro:assets';
-import Promo from './Promo.astro';
 import { ctaHref, ctaExternal, vnd, selfStudy, bank, monthlyFee } from '../lib';
 
 interface Props { only?: string; title?: string; class?: string; }
@@ -40,7 +39,7 @@ const stepNo = 'grid size-9 shrink-0 place-items-center rounded-full bg-azure te
     </select>
 
     {monthly.map((m) => (
-      <div data-panel={m.id} data-total={m.total} data-promo={m.promo ? '' : undefined} hidden class="mt-6">
+      <div data-panel={m.id} data-total={m.total} hidden class="mt-6">
         <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0b2a66] to-deep p-6 text-white shadow-lift">
           <span class="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-gold/20 blur-2xl" aria-hidden="true"></span>
           <p class="text-sm font-bold uppercase tracking-[0.14em] text-white/70">Học phí 1 tháng · {m.perMonth} buổi</p>
@@ -55,7 +54,6 @@ const stepNo = 'grid size-9 shrink-0 place-items-center rounded-full bg-azure te
           {m.was && <p class="mt-3 inline-flex rounded-full bg-white/10 px-3 py-1 text-sm font-bold text-gold ring-1 ring-gold/40">Tiết kiệm {vnd(m.was - m.total)} mỗi tháng</p>}
           <p class="mt-3 text-sm text-white/70">Đóng học phí theo tháng, không ép cả lộ trình</p>
         </div>
-        {m.promo && <Promo text={m.promo} class="mt-4" />}
       </div>
     ))}
 

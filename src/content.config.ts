@@ -35,7 +35,6 @@ const courses = defineCollection({
     // Giá gốc (cùng đơn vị với price): có thì hiện gạch đi và nhãn % giảm
     originalPrice: z.number().optional(),
     // Ưu đãi đang chạy: hiện ở thẻ khóa học và phần Học phí
-    promo: z.string().optional(),
     sessionsPerWeek: z.number().optional(),
     // chỉ dùng khi priceType = contact, để tab 5 xếp vào đúng mức ngân sách
     budgetMin: z.number().optional(),

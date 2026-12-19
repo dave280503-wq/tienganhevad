@@ -47,7 +47,6 @@ export const inTier = (c: Course, t: Tier) => {
 export const nav = [
   { href: '/', label: 'Giới thiệu' },
   { href: '/khoa-hoc', label: 'Các lớp học' },
-  { href: '/uudai', label: 'Ưu đãi 500k' },
   { href: '/doi-ngu-giao-vien', label: 'Đội ngũ giáo viên' },
   { href: '/coaching-giao-vien', label: 'Coaching giáo viên' },
   { href: '/blog', label: 'Blog' },
@@ -67,5 +66,5 @@ export function monthlyFee(id: string, c: Course) {
   if (c.priceType !== 'session' || !c.price) return undefined;
   const perMonth = (c.sessionsPerWeek ?? 2) * 4;
   const was = c.originalPrice ? c.originalPrice * perMonth : undefined;
-  return { id, title: c.title, price: c.price, original: c.originalPrice, perMonth, total: c.price * perMonth, was, promo: c.promo };
+  return { id, title: c.title, price: c.price, original: c.originalPrice, perMonth, total: c.price * perMonth, was };
 }
