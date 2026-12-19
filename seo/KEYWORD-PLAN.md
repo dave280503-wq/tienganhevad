@@ -5,7 +5,7 @@ File này do scheduled task "SEO – viết bài blog" đọc và cập nhật m
 - Được thêm từ khóa mới vào cuối nhóm phù hợp (tối đa 3 dòng mỗi lần chạy), không xoá dòng của người khác.
 - Không viết trùng ý với bài đã có (xem src/content/blog).
 
-Lượt tiếp theo: G
+Lượt tiếp theo: A
 
 ## Vòng xoay nhóm (lặp lại theo thứ tự)
 A → B → A → C → A → D → B → E → A → F → C → G → (quay lại A)
@@ -98,7 +98,7 @@ A → B → A → C → A → D → B → E → A → F → C → G → (quay l�
 ## G. Ngành nghề đặc thù (CTA: /khoa-hoc/ca-nhan-hoa, /lien-he)
 - [x] tiếng anh cho nghề nail ở mỹ → tieng-anh-nghe-nail (2026-12-07)
 - [x] tiếng anh cho nhân viên nhà hàng, khách sạn → tieng-anh-cho-nhan-vien-nha-hang-khach-san (2026-12-13)
-- [ ] tiếng anh cho môi giới bất động sản
+- [x] tiếng anh cho môi giới bất động sản → tieng-anh-cho-moi-gioi-bat-dong-san (2026-12-19)
 - [ ] tiếng anh cho virtual assistant (VA) amazon
 - [ ] tiếng anh cho nhân viên spa
 - [ ] tiếng anh cho barista, pha chế
