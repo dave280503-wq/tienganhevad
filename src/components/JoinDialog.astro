@@ -23,11 +23,13 @@ const input = 'mt-1.5 block min-h-13 w-full rounded-2xl border-2 border-sky/60 b
 </dialog>
 <script>
   import { navigate } from 'astro:transitions/client';
+  // Meta Pixel (components/MetaPixel.astro); bị trình chặn quảng cáo chặn thì bỏ qua. Không truyền tên/email vào đây.
+  const pixel = (...args: unknown[]) => (window as any).fbq?.(...args);
   document.addEventListener('click', (e) => {
     const el = e.target as HTMLElement;
     const dialog = document.querySelector<HTMLDialogElement>('#join');
     if (!dialog) return;
-    if (el.closest('[data-join]')) dialog.showModal();
+    if (el.closest('[data-join]')) { dialog.showModal(); pixel('trackCustom', 'OpenSignupForm'); }
     // Bấm nút × hoặc bấm ra nền ngoài thì đóng
     else if (el.closest('[data-join-close]') || el === dialog) dialog.close();
   });
@@ -41,8 +43,11 @@ const input = 'mt-1.5 block min-h-13 w-full rounded-2xl border-2 border-sky/60 b
     if (!name) { field.value = ''; field.reportValidity(); return; }
     const lead = JSON.stringify({ name, email: String(data.get('email')).trim() });
     try { sessionStorage.setItem('coaching-join', lead); } catch {}
-    // Gửi về Google Sheet; không chờ và không chặn khách nếu lỗi mạng. Apps Script không trả CORS nên dùng no-cors.
-    if (form.dataset.endpoint) fetch(form.dataset.endpoint, { method: 'POST', mode: 'no-cors', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: lead }).catch(() => {});
+    // Gửi về Google Sheet; không chờ và không chặn khách nếu lỗi mạng. Chỉ bắn Lead khi Apps Script trả về "ok".
+    if (form.dataset.endpoint) fetch(form.dataset.endpoint, { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' }, body: lead })
+      .then((r) => r.text())
+      .then((t) => { if (t.trim() === 'ok') pixel('track', 'Lead', { content_name: 'Coaching giao vien' }); })
+      .catch(() => {});
     form.closest('dialog')?.close();
     navigate(form.dataset.next!);
   });

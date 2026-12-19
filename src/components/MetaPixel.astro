@@ -1,0 +1,37 @@
+---
+// Meta Pixel, chạy trên mọi trang (gọi trong <head> của layouts/Base.astro).
+// - PageView: lần tải đầu + mỗi lần chuyển trang (ClientRouter đổi trang không tải lại).
+// - Contact: bấm link Zalo bất kỳ. OpenSignupForm và Lead nằm ở components/JoinDialog.astro.
+// KHÔNG gửi họ tên, email, số điện thoại vào Pixel.
+const id = '1527408923789223';
+---
+<script is:inline define:vars={{ id }}>
+  if (!window.fbq) {
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    // Tự bắn PageView khi đổi trang (bên dưới), nên tắt phần tự bắn theo history để không bị đếm đôi
+    fbq.disablePushState = true;
+    // Cho phép nhiều PageView trong một lần tải (mỗi trang một lần), nếu không Pixel bỏ qua vì tưởng trùng
+    fbq.allowDuplicatePageViews = true;
+    // Tắt tự thu thập nút bấm/form, để Pixel không đọc ô họ tên và email
+    fbq('set', 'autoConfig', false, id);
+    fbq('init', id);
+    fbq('track', 'PageView');
+
+    var last = location.pathname;
+    document.addEventListener('astro:page-load', function () {
+      if (location.pathname === last) return;
+      last = location.pathname;
+      fbq('track', 'PageView');
+    });
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a[href*="zalo.me"]')) fbq('track', 'Contact');
+    });
+  }
+</script>

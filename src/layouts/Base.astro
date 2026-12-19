@@ -6,6 +6,7 @@ import { getImage } from 'astro:assets';
 import logo from '../assets/evad-logo-ngang.png';
 import site from '../content/site.json';
 import founder from '../content/founder.json';
+import MetaPixel from '../components/MetaPixel.astro';
 import TopBar from '../components/TopBar.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -65,9 +66,11 @@ const jsonLd = Astro.url.pathname === '/' ? [organization, website, ...schema] :
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {jsonLd.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+    <MetaPixel />
     <ClientRouter />
   </head>
   <body class="pb-24 md:pb-0">
+    <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1527408923789223&ev=PageView&noscript=1" /></noscript>
     <a href="#main" class="sr-only fixed left-4 top-4 z-[60] rounded-full bg-gold px-5 py-3 font-bold text-deep focus:not-sr-only">Bỏ qua điều hướng</a>
     <div id="progress" class="fixed left-0 top-0 z-50 h-[3px] w-full bg-gradient-to-r from-glow to-gold" aria-hidden="true"></div>
     <TopBar />
