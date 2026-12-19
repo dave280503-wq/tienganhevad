@@ -3,7 +3,9 @@
   "headline": "Được Coach 1-1 để xây hệ thống tuyển sinh,",
   "headlineAccent": "tăng thu nhập",
   "lead": "Xây dựng hệ thống giảng dạy online, thu nhập ổn định lâu dài",
+  "originalPrice": 3900000,
   "price": 968000,
+  "cta": "Chốt, Mình muốn tham gia!",
   "_leadNote": "Link web app Google Apps Script (dạng https://script.google.com/macros/s/.../exec) để lưu tên + email vào Google Sheet. Để trống thì không lưu.",
   "leadEndpoint": "https://script.google.com/macros/s/AKfycbyFfrxnEjVNXW2eDZ7-wgRn8CX4mN-k8t1hF2mz2Pg3aymQI3ipgdqCWRx6esG10fvXWQ/exec",
   "_videoNote": "Có video thì điền src (file trong public/videos) và poster. Để src trống thì trang hiện khung chờ video.",
@@ -27,6 +29,7 @@
     {
       "id": "supported",
       "name": "Supported Trainee",
+      "originalPrice": 3900000,
       "price": 968000,
       "duration": "Đồng hành 3 tháng",
       "items": [
@@ -38,9 +41,9 @@
     {
       "id": "committed",
       "name": "Committed Trainee",
+      "originalPrice": 12800000,
       "price": 6800000,
       "duration": "Đồng hành 6 tháng",
-      "durationNote": "Đảm bảo tự đi được",
       "items": [
         "Bao gồm gói Supported Trainee",
         "Live Coaching Call MỖI TUẦN"

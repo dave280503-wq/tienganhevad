@@ -13,6 +13,7 @@ import duyGrad from '../assets/founder/duy-grad.jpg';
 
 const { versus, reasons, refund } = coaching;
 const check = 'M5 12l5 5L20 7';
+const gift = 'M3 8h18v4H3zM12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5';
 const cross = 'M6 6l12 12M18 6L6 18';
 const shots = appShots.slice(0, 3);
 const zoomed = await Promise.all(shots.map((s) => getImage({ src: s.src, width: 1600 })));
@@ -26,7 +27,8 @@ const big = 'btn btn-cta !min-h-14 w-full !px-8 text-lg font-extrabold sm:w-auto
         {coaching.headline} <span class="text-gold">{coaching.headlineAccent}</span>
       </h1>
       <p class="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
-        <span class="text-xl font-bold text-heading sm:text-2xl">Chỉ từ</span>
+        <del class="text-xl font-bold text-ink/80 decoration-[#ff6b70] decoration-[3px] sm:text-3xl">{vnd(coaching.originalPrice)}</del>
+        <svg class="size-6 text-gold sm:size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7" /></svg>
         <span class="rounded-2xl bg-gold px-4 py-1 text-2xl font-extrabold tracking-tight text-deep sm:text-4xl">{vnd(coaching.price)}</span>
       </p>
       <p class="mx-auto mt-5 max-w-2xl text-balance text-lg font-semibold text-ink sm:text-xl">{coaching.lead}</p>
@@ -48,7 +50,7 @@ const big = 'btn btn-cta !min-h-14 w-full !px-8 text-lg font-extrabold sm:w-auto
           </div>
         )}
       </div>
-      <button type="button" data-join class:list={[big, 'mt-9']} data-magnetic>Mình muốn tham gia</button>
+      <button type="button" data-join class:list={[big, 'mt-9']} data-magnetic>{coaching.cta}</button>
     </div>
   </header>
 
@@ -86,12 +88,17 @@ const big = 'btn btn-cta !min-h-14 w-full !px-8 text-lg font-extrabold sm:w-auto
             </ul>
           </div>
         </div>
-        <div class="mt-12 text-center">
-          <p class="text-balance text-xl font-bold text-heading sm:text-2xl">
-            <span class="mb-2 block text-4xl font-extrabold tracking-tight text-glow sm:text-5xl">Rủi ro = 0</span>
-            Khi không kiếm được học viên, Duy sẵn sàng hoàn tiền
+        <!-- Rủi ro = 0: dải vàng nổi bật nhất phần này -->
+        <div class="relative isolate mt-8 grid overflow-hidden rounded-[2.5rem] bg-gold text-deep lg:grid-cols-[1.15fr_1fr] lg:items-center">
+          <svg class="pointer-events-none absolute -right-10 -top-20 -z-10 hidden size-96 text-white/30 lg:block" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6.5c0 4.8 3.3 8.6 8 10.5 4.700-1.900 8-5.700 8-10.500V5z" /></svg>
+          <p class="flex items-center justify-center gap-3 px-6 pt-9 text-[2.75rem] font-extrabold leading-none tracking-tight sm:gap-5 sm:text-7xl lg:justify-start lg:py-14 lg:pl-12 lg:pr-0 lg:text-[5.25rem]">
+            <span class="whitespace-nowrap">Rủi ro =</span>
+            <span class="grid size-24 shrink-0 place-items-center rounded-full bg-deep text-[4rem] text-gold shadow-[0_18px_40px_-12px_rgb(6_19_48/0.7)] ring-8 ring-white/50 sm:size-36 sm:text-[6.5rem]">0</span>
           </p>
-          <button type="button" data-join class:list={[big, 'mt-7']} data-magnetic>Mình muốn tham gia ngay!</button>
+          <div class="px-6 pb-9 pt-7 text-center lg:py-14 lg:pl-8 lg:pr-12 lg:text-left">
+            <p class="text-balance text-xl font-bold leading-snug sm:text-2xl">Khi không kiếm được học viên, Duy sẵn sàng <strong class="font-extrabold underline decoration-[#d13238] decoration-4 underline-offset-4">hoàn tiền</strong></p>
+            <button type="button" data-join class="btn mt-6 !min-h-14 w-full bg-deep !px-8 text-lg font-extrabold text-white hover:-translate-y-0.5 hover:bg-[#102a5e] sm:w-auto" data-magnetic>{coaching.cta}</button>
+          </div>
         </div>
       </section>
 
@@ -114,28 +121,51 @@ const big = 'btn btn-cta !min-h-14 w-full !px-8 text-lg font-extrabold sm:w-auto
               </li>
             ))}
           </ol>
-          <button type="button" data-join class:list={[big, 'mt-9']} data-magnetic>Mình muốn tham gia ngay!</button>
+          <button type="button" data-join class:list={[big, 'mt-9']} data-magnetic>{coaching.cta}</button>
         </div>
       </section>
 
       <!-- Quà khi tham gia hôm nay + giá -->
       <section aria-labelledby="qua" class="mt-24 sm:mt-32">
         <h2 id="qua" class="mx-auto max-w-3xl text-balance text-center text-3xl sm:text-[2.75rem]">Tham gia hôm nay bạn sẽ được quà gì từ mình?</h2>
-        <ol class="mt-10 grid gap-4 md:grid-cols-2">
-          <li class="rounded-[2rem] bg-gold p-6 text-deep sm:p-9">
-            <p class="text-sm font-extrabold">Quà 1</p>
-            <h3 class="mt-2 text-2xl !text-deep sm:text-3xl">Bộ mẫu tin nhắn chốt sales</h3>
-            <p class="mt-3 text-lg font-semibold">Giúp bạn có hệ thống mang lại thu nhập ổn định lâu dài</p>
+        <ol class="mt-10 grid gap-5 md:grid-cols-2">
+          <!-- Quà 1: khung chat minh họa -->
+          <li class="relative flex flex-col overflow-hidden rounded-[2rem] bg-white shadow-card ring-1 ring-sky/60">
+            <span class="absolute left-5 top-5 z-10 inline-flex -rotate-3 items-center gap-2 rounded-xl bg-[#d13238] text-white px-3.5 py-2 text-base font-extrabold shadow-[0_10px_20px_-8px_rgb(6_19_48/0.6)]">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={gift} /></svg>Quà 1</span>
+            <div class="grid h-72 content-end gap-2.5 bg-gradient-to-br from-[#ffe7ae] to-gold px-6 pb-5 sm:px-10" aria-hidden="true">
+              <span class="grid w-3/5 gap-2 rounded-2xl rounded-bl-md bg-white p-3.5 shadow-md"><i class="h-2.5 rounded-full bg-sky/50"></i><i class="h-2.5 w-2/3 rounded-full bg-sky/50"></i></span>
+              <span class="grid w-3/4 gap-2 justify-self-end rounded-2xl rounded-br-md bg-azure p-3.5 shadow-md"><i class="h-2.5 rounded-full bg-white/80"></i><i class="h-2.5 rounded-full bg-white/80"></i><i class="h-2.5 w-1/2 rounded-full bg-white/80"></i></span>
+              <span class="flex w-fit items-center gap-2 rounded-2xl rounded-bl-md bg-white px-4 py-2.5 shadow-md"><svg class="size-6 text-[#1a7f4b]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d={check} /></svg><i class="h-2.5 w-16 rounded-full bg-[#1a7f4b]/40"></i></span>
+            </div>
+            <div class="p-6 sm:p-8">
+              <h3 class="text-2xl sm:text-3xl">Bộ mẫu tin nhắn chốt sales</h3>
+              <p class="mt-2 text-lg font-semibold text-ink">Giúp bạn có hệ thống mang lại thu nhập ổn định lâu dài</p>
+            </div>
           </li>
-          <li class="rounded-[2rem] bg-azure p-6 text-white sm:p-9">
-            <p class="text-sm font-extrabold">Quà 2</p>
-            <h3 class="mt-2 text-2xl !text-white sm:text-3xl">TẤT CẢ câu lệnh mẫu mình xài cho AI</h3>
-            <p class="mt-3 text-lg font-semibold">Để tối ưu hệ thống</p>
+          <!-- Quà 2: khung câu lệnh AI minh họa -->
+          <li class="relative flex flex-col overflow-hidden rounded-[2rem] bg-white shadow-card ring-1 ring-sky/60">
+            <span class="absolute left-5 top-5 z-10 inline-flex -rotate-3 items-center gap-2 rounded-xl bg-[#d13238] text-white px-3.5 py-2 text-base font-extrabold shadow-[0_10px_20px_-8px_rgb(6_19_48/0.6)]">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={gift} /></svg>Quà 2</span>
+            <div class="relative grid h-72 content-center bg-gradient-to-br from-azure to-[#0f3f9e] px-6 pt-10 sm:px-10" aria-hidden="true">
+              <div class="rounded-2xl bg-[#061330] p-4 shadow-xl ring-1 ring-white/25">
+                <span class="flex items-center gap-2.5"><b class="text-lg leading-none text-gold">›</b><i class="h-2.5 w-4/5 rounded-full bg-white/75"></i></span>
+                <span class="mt-3 flex items-center gap-2.5"><b class="text-lg leading-none text-gold">›</b><i class="h-2.5 w-3/5 rounded-full bg-white/75"></i></span>
+                <span class="mt-3 flex items-center gap-2.5"><b class="text-lg leading-none text-gold">›</b><i class="h-2.5 w-2/5 rounded-full bg-white/75"></i><i class="h-5 w-1 animate-pulse bg-gold"></i></span>
+              </div>
+              <svg class="absolute right-5 top-5 size-14 text-gold" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3l1.900 5.600L17.500 10.500l-5.600 1.900L10 18l-1.900-5.600L2.500 10.500l5.600-1.900zM19 14l.9 2.600 2.600.9-2.600.9L19 21l-.9-2.600-2.600-.9 2.600-.9z" /></svg>
+            </div>
+            <div class="p-6 sm:p-8">
+              <h3 class="text-balance text-2xl sm:text-3xl">TẤT CẢ câu lệnh mẫu mình xài cho AI</h3>
+              <p class="mt-2 text-lg font-semibold text-ink">Để tối ưu hệ thống</p>
+            </div>
           </li>
-          <li class="theme-dark grid gap-5 rounded-[2rem] p-6 sm:p-9 md:col-span-2 md:grid-cols-2 md:items-center md:gap-8">
+          <!-- Quà 3: ảnh thật của phần mềm, nhỏ gọn -->
+          <li class="theme-dark relative grid gap-6 overflow-hidden rounded-[2rem] p-6 pt-20 ring-2 ring-gold sm:p-8 sm:pt-20 md:col-span-2 md:grid-cols-2 md:items-center md:gap-8">
+            <span class="absolute left-5 top-5 z-10 inline-flex -rotate-3 items-center gap-2 rounded-xl bg-gold text-deep px-3.5 py-2 text-base font-extrabold shadow-[0_10px_20px_-8px_rgb(6_19_48/0.6)]">
+              <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={gift} /></svg>Quà 3</span>
             <div>
-              <p class="text-sm font-extrabold text-gold">Quà 3</p>
-              <h3 class="mt-2 text-2xl sm:text-3xl">TẶNG BẠN phần mềm quản lí học viên <span class="text-gold">CỰC KỲ HIỆU QUẢ</span></h3>
+              <h3 class="text-balance text-2xl sm:text-3xl">TẶNG BẠN phần mềm quản lí học viên <span class="text-gold">CỰC KỲ HIỆU QUẢ</span></h3>
               <p class="mt-2 text-sm text-ink/80">Bấm vào ảnh để xem rõ.</p>
             </div>
             <div class="grid grid-cols-3 gap-2 sm:gap-3">
@@ -148,10 +178,12 @@ const big = 'btn btn-cta !min-h-14 w-full !px-8 text-lg font-extrabold sm:w-auto
             </div>
           </li>
         </ol>
-        <div class="mt-12 text-center">
-          <p class="text-xl font-bold text-heading sm:text-2xl">Tất cả chỉ từ</p>
-          <p class="mt-2 text-6xl font-extrabold tracking-tight text-heading sm:text-8xl">{vnd(coaching.price)}</p>
-          <button type="button" data-join class:list={[big, 'mt-8']} data-magnetic>Mình muốn tham gia ngay!</button>
+        <!-- Giá gốc bị gạch khi cuộn tới, rồi giá mới hiện lên (fx.ts gắn lớp .struck) -->
+        <div class="price-drop mt-12 text-center" data-strike>
+          <p class="text-xl font-bold text-heading sm:text-2xl">Tất cả chỉ với</p>
+          <p class="mt-3"><del class="strike relative text-2xl font-bold text-ink/75 sm:text-4xl">{vnd(coaching.originalPrice)}</del></p>
+          <p class="price-new mt-1 text-6xl font-extrabold tracking-tight text-heading sm:text-8xl">{vnd(coaching.price)}</p>
+          <button type="button" data-join class:list={[big, 'mt-8']} data-magnetic>{coaching.cta}</button>
         </div>
       </section>
 
@@ -177,7 +209,7 @@ const big = 'btn btn-cta !min-h-14 w-full !px-8 text-lg font-extrabold sm:w-auto
             ))}
           </ul>
           <p class="mt-5 text-ink/80">Áp dụng cho cả hai gói Supported Trainee và Committed Trainee.</p>
-          <button type="button" data-join class:list={[big, 'mt-8']} data-magnetic>Mình muốn tham gia ngay!</button>
+          <button type="button" data-join class:list={[big, 'mt-8']} data-magnetic>{coaching.cta}</button>
         </div>
       </section>
     </div>

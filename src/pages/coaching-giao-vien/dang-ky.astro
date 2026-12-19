@@ -17,7 +17,9 @@ const check = 'M5 12l5 5L20 7';
 <Base title="Thanh toán Coaching 1-1" description="Chọn gói và thanh toán chương trình Coaching giáo viên 1-1.">
   <header class="page-hero">
     <div class="wrap pb-20 pt-28 text-center sm:pt-36">
-      <h1 class="text-balance text-3xl font-extrabold sm:text-5xl"><span data-join-hello></span>Chọn gói phù hợp với bạn</h1>
+      <p data-join-hello hidden class="mb-3 text-lg font-bold text-gold"></p>
+      <h1 class="mx-auto max-w-4xl text-balance text-[1.75rem] font-extrabold leading-tight sm:text-5xl">Một sự đầu tư hoàn toàn có căn cứ, để không phí phạm năng lực của bạn.</h1>
+      <p class="mx-auto mt-4 max-w-2xl text-balance text-lg font-semibold text-ink sm:text-xl">Mình sẽ đồng hành cùng bạn hướng tới <strong class="font-extrabold text-gold">1000$ đầu tiên</strong> từ việc giảng dạy.</p>
     </div>
   </header>
 
@@ -32,16 +34,22 @@ const check = 'M5 12l5 5L20 7';
               <input type="radio" name="goi" value={p.id} data-total={p.price} data-label={p.name} checked={i === 0} class="sr-only" />
               <span class="flex items-center justify-between gap-3">
                 <span class="text-xl font-extrabold text-heading">{p.name}</span>
-                <span class="grid size-7 shrink-0 place-items-center rounded-full text-transparent ring-2 ring-sky group-has-[:checked]:bg-azure group-has-[:checked]:text-white group-has-[:checked]:ring-azure" aria-hidden="true">
-                  <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d={check} /></svg>
+                <span class="grid size-9 shrink-0 place-items-center rounded-full text-transparent ring-2 ring-sky group-has-[:checked]:bg-azure group-has-[:checked]:text-white group-has-[:checked]:ring-azure" aria-hidden="true">
+                  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d={check} /></svg>
                 </span>
               </span>
-              <span class="mt-2 text-4xl font-extrabold tracking-tight text-glow">{vnd(p.price)}</span>
-              <span class="mt-4 rounded-2xl bg-gold/30 px-4 py-2.5 font-extrabold text-heading">{p.duration}{p.durationNote && <span class="block text-sm font-semibold">{p.durationNote}</span>}</span>
+              <span class="mt-3 flex flex-wrap items-center gap-2.5">
+                <del class="text-xl font-bold text-ink/70 decoration-[#e5484d] decoration-[3px]">{vnd(p.originalPrice)}</del>
+                <span class="rounded-full bg-[#d13238] px-2.5 py-0.5 text-xs font-extrabold text-white">Giảm {Math.round((1 - p.price / p.originalPrice) * 100)}%</span>
+              </span>
+              <span class="text-4xl font-extrabold tracking-tight text-glow">{vnd(p.price)}</span>
+              <span class="mt-4 rounded-2xl bg-gold/30 px-4 py-2.5 font-extrabold text-heading">{p.duration}</span>
               <span class="mt-5 grid gap-3">
                 {p.items.map((t) => (
-                  <span class="flex items-start gap-3 font-medium leading-snug text-ink">
-                    <svg class="mt-0.5 size-5 shrink-0 text-azure" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={check} /></svg>{t}
+                  <span class="flex items-start gap-3 font-semibold leading-snug text-heading">
+                    <span class="grid size-7 shrink-0 place-items-center rounded-full bg-[#15803d] text-white shadow-[0_6px_12px_-5px_rgb(21_128_61/0.9)]" aria-hidden="true">
+                      <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d={check} /></svg>
+                    </span><span class="pt-0.5">{t}</span>
                   </span>
                 ))}
               </span>
@@ -136,7 +144,9 @@ const check = 'M5 12l5 5L20 7';
       const d = JSON.parse(sessionStorage.getItem('coaching-join') ?? 'null');
       if (d?.name) {
         name.value = d.name;
-        document.querySelector('[data-join-hello]')!.textContent = `Chào ${d.name}! `;
+        const hello = document.querySelector<HTMLElement>('[data-join-hello]')!;
+        hello.textContent = `Chào ${d.name}!`;
+        hello.hidden = false;
       }
     } catch {}
     updatePack();
