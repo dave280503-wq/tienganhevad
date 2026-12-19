@@ -9,7 +9,7 @@
   "_leadNote": "Link web app Google Apps Script (dạng https://script.google.com/macros/s/.../exec) để lưu tên + email vào Google Sheet. Để trống thì không lưu.",
   "leadEndpoint": "https://script.google.com/macros/s/AKfycbyFfrxnEjVNXW2eDZ7-wgRn8CX4mN-k8t1hF2mz2Pg3aymQI3ipgdqCWRx6esG10fvXWQ/exec",
   "_videoNote": "Có video thì điền src (file trong public/videos) và poster. Để src trống thì trang hiện khung chờ video.",
-  "video": { "src": "", "poster": "", "caption": "" },
+  "video": { "src": "/videos/coaching-duy.mp4", "preview": "/videos/coaching-duy-preview.mp4", "poster": "/videos/coaching-duy-poster.webp", "caption": "" },
   "versus": {
     "title": "Bạn nghĩ khởi nghiệp online không cạnh tranh được với trung tâm lớn?",
     "accent": "Sai lầm!",

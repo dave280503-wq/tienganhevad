@@ -1,7 +1,8 @@
 ---
 // Video giới thiệu 16:9: hiện ảnh bìa + nút phát, bấm thì phát kèm tiếng và hiện thanh điều khiển
+// Có video.preview (bản nhẹ, không tiếng) thì video tự chạy im lặng, bấm nút mới chuyển sang bản đầy đủ có tiếng
 interface Props {
-  video: { src: string; poster: string; caption?: string };
+  video: { src: string; preview?: string; poster: string; caption?: string };
   label: string;
   button?: string;
   class?: string;
@@ -12,9 +13,13 @@ const { video, label, button = 'Xem video giới thiệu', class: className } = 
   <div class="pointer-events-none absolute -inset-6 -z-10 rounded-[3rem] bg-azure/30 blur-3xl" aria-hidden="true"></div>
   <div class="relative overflow-hidden rounded-[1.75rem] bg-deep p-1.5 shadow-lift ring-1 ring-white/20">
     <div class="relative aspect-video overflow-hidden rounded-[1.4rem] bg-deep">
-      <video class="block size-full object-cover" playsinline preload="none" poster={video.poster} data-intro-video>
-        <source src={video.src} type="video/mp4" />
-      </video>
+      {video.preview ? (
+        <video class="block size-full object-cover" playsinline muted loop preload="none" poster={video.poster} src={video.preview} data-full={video.src} data-intro-video data-autoplay></video>
+      ) : (
+        <video class="block size-full object-cover" playsinline preload="none" poster={video.poster} data-intro-video>
+          <source src={video.src} type="video/mp4" />
+        </video>
+      )}
       <button type="button" data-video-play aria-label={label}
         class="group absolute inset-0 bg-gradient-to-t from-deep/70 via-transparent to-transparent">
         <span class="absolute bottom-4 left-4 inline-flex items-center gap-3 rounded-full bg-gold py-2 pl-2 pr-5 text-sm font-extrabold text-deep shadow-lift transition-transform duration-300 group-hover:scale-105 sm:bottom-5 sm:left-5 sm:text-base">
@@ -43,7 +48,18 @@ const { video, label, button = 'Xem video giới thiệu', class: className } = 
     if (!video) return;
     btn.hidden = true;
     video.controls = true;
+    if (video.dataset.full) {
+      video.src = video.dataset.full;
+      delete video.dataset.full;
+      video.loop = false;
+      video.muted = false;
+    }
     video.play();
+  });
+  // Bản xem trước: tự chạy không tiếng (trình duyệt chặn tự chạy có tiếng); tôn trọng cài đặt giảm chuyển động
+  document.addEventListener('astro:page-load', () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((v) => { v.muted = true; v.play().catch(() => {}); });
   });
   // Chỉ một video phát cùng lúc
   document.addEventListener('play', (e) => {

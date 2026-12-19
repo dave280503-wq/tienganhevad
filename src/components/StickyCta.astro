@@ -1,12 +1,12 @@
 ---
 import { ctaHref, ctaExternal } from '../lib';
-import coachingData from '../content/coaching.json';
+import JoinButton from './JoinButton.astro';
 // Trang Coaching: nút này mở hộp đăng ký thay vì Zalo (JoinDialog)
 const path = Astro.url.pathname.replace(/\/$/, '');
 const coaching = path === '/coaching-giao-vien';
 ---
 <div class="fixed inset-x-0 bottom-0 z-30 bg-surface/95 p-3 shadow-[0_-8px_24px_-12px_rgb(3_51_122/0.3)] backdrop-blur md:hidden">
-  {coaching ? <button type="button" data-join class="btn btn-cta w-full">{coachingData.cta}</button> : (
+  {coaching ? <JoinButton /> : (
   <a href={ctaHref} target={ctaExternal ? '_blank' : undefined} rel={ctaExternal ? 'noopener' : undefined}
     class="btn btn-cta w-full">Nhắn Zalo để đăng ký</a>
   )}
