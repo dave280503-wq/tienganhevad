@@ -1,7 +1,8 @@
 ---
-title: "\"Tùy bạn\" tiếng Anh là gì? 8 cách nói tự nhiên, không bị cộc"
-description: "\"Tùy bạn\" tiếng Anh là gì? Đừng chỉ nói \"Whatever\" kẻo nghe khó chịu. 8 cách nói tự nhiên như It's up to you, I'm easy, Your call, kèm hội thoại mẫu."
+title: "Tùy bạn tiếng Anh là gì? 8 cách nói thay Whatever, không bị cộc"
+description: "\"Tùy bạn\" trong tiếng Anh là gì? Câu chuẩn là It's up to you. Thêm 8 cách nói tự nhiên như I'm easy, Your call, theo từng tình huống, kèm hội thoại mẫu."
 date: 2026-12-03
+updated: 2026-12-20
 keyword: "tùy bạn tiếng anh là gì"
 tags: ["Câu này tiếng Anh nói sao?"]
 ---
@@ -86,6 +87,20 @@ Cách này vừa nhường quyền chọn, vừa giúp cuộc nói chuyện ti�
 ## Chú ý giọng khi nói
 
 Cùng câu *"It's up to you"*, nói đều đều, xuống giọng ở cuối và không nhìn người đối diện thì nghe như bạn đang dỗi. Hãy nói nhẹ, hơi lên giọng ở **you**, kèm nụ cười. Ngữ điệu quyết định người kia hiểu bạn đang "thoải mái" hay đang "khó chịu". Phần này mình có viết kỹ trong [5 quy tắc ngữ điệu tiếng Anh](/blog/ngu-dieu-tieng-anh).
+
+## Câu hỏi thường gặp về "tùy bạn" trong tiếng Anh
+
+**"Tùy bạn thôi" tiếng Anh là gì?**
+Nói *"It's totally up to you."* hoặc *"It's your call."* Chữ *totally* giúp câu có sắc thái "thôi thì tùy bạn hết" giống tiếng Việt, nhưng vẫn nhẹ nhàng, không nghe như dỗi.
+
+**"Tùy ý bạn" tiếng Anh nói sao?**
+Dùng *"Do whatever you like."* hoặc *"Feel free to choose."* Hai câu này hợp khi bạn cho phép người kia làm theo ý họ, ví dụ chọn chỗ ngồi, chọn món, chọn cách làm.
+
+**"Whatever you want" là gì, có bất lịch sự không?**
+*Whatever you want* nghĩa là "bạn muốn gì cũng được". Nói nhẹ nhàng, kèm nụ cười thì hoàn toàn lịch sự. Chỉ khi nói cộc, xuống giọng trong lúc đang căng thẳng thì câu này mới nghe như bạn bực bội.
+
+**Nhắn tin "tùy bạn" bằng tiếng Anh viết sao?**
+Trong tin nhắn với bạn bè, người Mỹ hay viết *"Up to you!"* hoặc *"Your call 🙂"*. Thêm emoji hay dấu chấm than giúp câu nghe vui vẻ, không bị hiểu là hờ hững.
 
 ## Tóm lại
 

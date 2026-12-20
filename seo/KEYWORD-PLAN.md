@@ -35,6 +35,7 @@ A → B → A → C → A → D → B → A → F → C → G → D → (quay l�
 - [ ] hỏi thăm "dạo này thế nào" tiếng anh ngoài how are you
 - [ ] nói "tôi đồng ý" bằng tiếng anh ngoài I agree
 - [ ] đặt lịch hẹn qua điện thoại bằng tiếng anh
+- [ ] lời cảm ơn thầy cô dạy tiếng anh bằng tiếng anh (kèm gợi ý quà tặng)
 
 ## B. Lỗi người Việt hay mắc & phát âm (CTA: /quatang)
 - [x] ngữ điệu tiếng anh → ngu-dieu-tieng-anh (2026-12-01)
@@ -51,6 +52,7 @@ A → B → A → C → A → D → B → A → F → C → G → D → (quay l�
 - [ ] phát âm âm /r/ và /l/ cho người việt
 - [ ] lỗi quên chia động từ ngôi thứ ba (he go, she like)
 - [ ] phân biệt fun và funny
+- [ ] "wait me" hay "wait for me": lỗi thiếu giới từ sau động từ (wait for, listen to, depend on)
 
 ## C. Người đi làm / tiếng Anh công sở (CTA: /khoa-hoc/cong-viec, /testdauvao)
 - [x] mẫu câu tiếng anh trong cuộc họp → mau-cau-tieng-anh-trong-cuoc-hop (2026-12-03)

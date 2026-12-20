@@ -1,7 +1,8 @@
 ---
-title: "\"Ăn cơm chưa\" tiếng Anh nói sao? 10 câu tự nhiên, đúng ngữ cảnh"
-description: "\"Ăn cơm chưa\" tiếng Anh nói sao cho tự nhiên? Đừng dịch \"Have you eaten rice yet?\". 10 câu hỏi và cách đáp theo từng tình huống, kèm bảng lỗi và hội thoại mẫu."
+title: "Bạn ăn cơm chưa tiếng Anh là gì? 10 câu tự nhiên, đúng ngữ cảnh"
+description: "Bạn ăn cơm chưa tiếng Anh là gì? Đừng dịch \"Have you eaten rice yet?\". 10 câu hỏi tự nhiên như Have you eaten yet?, Did you eat yet?, kèm cách trả lời."
 date: 2026-12-13
+updated: 2026-12-20
 keyword: "\"ăn cơm chưa\" tiếng anh nói sao"
 tags: ["Câu này tiếng Anh nói sao?"]
 ---
@@ -101,6 +102,20 @@ Lưu ý: *"I ate already"* vẫn được nhiều người nói, nhưng *"I alre
 | Nhắn tin hỏi thăm | **Did you get a chance to eat?** |
 
 Câu *"Did you get a chance to eat?"* nghĩa là "Bạn có kịp ăn gì chưa?", rất hợp khi người kia đang bận rộn cả ngày.
+
+## Câu hỏi thường gặp về "ăn cơm chưa" tiếng Anh
+
+**"Bạn đã ăn cơm chưa" tiếng Anh là gì?**
+Câu đầy đủ, lịch sự là *"Have you eaten yet?"*. Không cần dịch chữ "cơm", vì người nói tiếng Anh hiểu bạn đang hỏi về bữa ăn nói chung.
+
+**"Bạn ăn gì chưa" tiếng Anh nói sao?**
+Dùng *"Have you eaten anything yet?"* hoặc *"Did you get something to eat?"*. Câu này hợp khi người kia vừa đi làm về, đi học về hay vừa đi xa về.
+
+**"Bạn ăn trưa chưa" tiếng Anh là gì?**
+Nói *"Have you had lunch yet?"* hoặc thân mật hơn là *"Did you eat lunch yet?"*. Bữa tối thì thay bằng *dinner*: *"Have you had dinner yet?"*.
+
+**Người ta hỏi lại "ăn chưa" thì đáp sao?**
+Trả lời ngắn rồi hỏi lại cho tự nhiên: *"Yeah, I already ate. How about you?"* hoặc *"Not yet. Want to grab something?"*.
 
 ## Tóm lại
 
