@@ -46,6 +46,8 @@ Hai khung câu nên thuộc lòng:
 
 Còn *agree* đã là động từ, nên không cần thêm *am* phía trước.
 
+Một lỗi cùng kiểu rất hay gặp là "rất thích" dịch thành *I very like*, xem bài ["I very like" sai ở đâu](/blog/i-very-like-sai-o-dau) để biết cách nói đúng.
+
 ## Nhóm 3: Câu quen miệng dịch nguyên văn
 
 Nhóm này không hẳn sai ngữ pháp, nhưng người bản xứ không nói như vậy, nên nghe rất "lạ tai".
