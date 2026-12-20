@@ -83,7 +83,7 @@ A → B → A → C → A → D → B → A → F → C → G → D → (quay l�
 - [x] cách tìm học viên dạy tiếng anh online → tim-hoc-vien-day-tieng-anh-online (2026-12-05)
 - [x] làm gia sư tiếng anh online cần gì → lam-gia-su-tieng-anh-online (2026-12-11)
 - [x] định giá học phí gia sư tiếng anh → dinh-gia-hoc-phi-gia-su-tieng-anh (2026-12-17)
-- [ ] xây kênh tiktok cho giáo viên tiếng anh
+- [x] xây kênh tiktok cho giáo viên tiếng anh → xay-kenh-tiktok-cho-giao-vien-tieng-anh (2026-12-20)
 - [ ] cách chốt học viên khi tư vấn
 - [ ] giáo viên tiếng anh freelance kiếm bao nhiêu
 - [ ] cách dạy buổi học thử tiếng anh online

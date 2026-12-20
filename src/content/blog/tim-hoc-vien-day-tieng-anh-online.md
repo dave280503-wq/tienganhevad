@@ -38,7 +38,7 @@ Video ngắn giúp người lạ biết bạn nhanh nhất. Mỗi video chỉ c�
 > A: I very like this song.
 > B: Nói vậy chưa đúng. Mình nói: "I really like this song."
 
-Một video 30 giây như vậy cho người xem thấy cách bạn giải thích, rõ hơn mọi lời tự giới thiệu.
+Một video 30 giây như vậy cho người xem thấy cách bạn giải thích, rõ hơn mọi lời tự giới thiệu. Muốn làm bài bản hơn, bạn xem thêm [cách xây kênh TikTok cho giáo viên tiếng Anh](/blog/xay-kenh-tiktok-cho-giao-vien-tieng-anh).
 
 ### 4. Website hoặc trang cá nhân có bài viết
 
