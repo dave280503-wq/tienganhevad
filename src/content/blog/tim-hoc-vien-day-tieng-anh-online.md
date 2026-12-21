@@ -61,7 +61,7 @@ Có người nhắn tin chưa phải là có học viên. Nhiều giáo viên m�
 > Phụ huynh: Con lớp 7, điểm thấp, ngại nói lắm.
 > Giáo viên: Em hiểu ạ. Mình cho con học thử một buổi nhé, em kiểm tra xem con hổng chỗ nào rồi gửi chị lộ trình cụ thể, chị xem hợp thì mình bắt đầu.
 
-Hỏi trước, nghe kỹ, rồi mới đề xuất. Buổi học thử nên có kết quả rõ: một nhận xét cụ thể và một bước tiếp theo. Nếu học viên là phụ huynh có con mất gốc, bài [con mất gốc tiếng Anh phải làm sao](/blog/con-mat-goc-tieng-anh) sẽ giúp bạn hiểu họ đang lo gì để tư vấn sát hơn.
+Hỏi trước, nghe kỹ, rồi mới đề xuất. Kịch bản từng bước và mẫu tin nhắn chốt lịch có trong bài [cách chốt học viên khi tư vấn](/blog/cach-chot-hoc-vien-khi-tu-van). Buổi học thử nên có kết quả rõ: một nhận xét cụ thể và một bước tiếp theo. Nếu học viên là phụ huynh có con mất gốc, bài [con mất gốc tiếng Anh phải làm sao](/blog/con-mat-goc-tieng-anh) sẽ giúp bạn hiểu họ đang lo gì để tư vấn sát hơn.
 
 ## Giữ học viên để họ giới thiệu thêm
 
