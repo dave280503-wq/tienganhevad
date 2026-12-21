@@ -96,7 +96,7 @@ Muốn đổi kiểu cảm ơn cho đỡ lặp, bạn xem thêm bài [cảm ơn 
 - Sau *Do you know / Could you tell me*, dùng trật tự câu kể: **where the station is**.
 - Nói **I'm lost** thay cho *I lost my way*.
 - Học thuộc nhóm từ chỉ đường: **go straight, turn left/right, block, on your left, across from, next to, on the corner**.
-- Chưa nghe kịp thì hỏi **Could you say that again?**, rồi tự nhắc lại chỉ dẫn để người kia xác nhận.
+- Chưa nghe kịp thì hỏi **Could you say that again?**, rồi tự nhắc lại chỉ dẫn để người kia xác nhận. Xem thêm [15 cách nói "tôi không hiểu" bằng tiếng Anh lịch sự](/blog/toi-khong-hieu-tieng-anh).
 - Kết thúc bằng **Thanks so much** hoặc **Thanks anyway** nếu họ không biết đường.
 
 Đọc một lần thì dễ, nhưng đứng giữa phố nghe người ta nói nhanh mới là lúc phản xạ cần nhanh. [Nhận quà tặng tự học tiếng Anh miễn phí](/quatang/?src=blog-hoi-duong-tieng-anh) để luyện nghe nói mỗi ngày, hoặc làm [bài test đầu vào free](/testdauvao/) để biết trình độ hiện tại và nên bắt đầu từ đâu.
