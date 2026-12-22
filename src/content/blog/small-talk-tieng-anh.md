@@ -110,6 +110,8 @@ Tình huống: Lan đang xếp hàng mua cà phê, người đứng sau là Mike
 
 Để ý cách Lan luôn trả lời rồi thêm chi tiết (*"Almost every morning. Their iced latte is really good."*) và hỏi ngược lại. Nhờ vậy câu chuyện chạy tự nhiên mà không ai phải cố.
 
+Nếu bạn cần small talk ở chỗ làm, nhất là với cấp trên, hãy xem thêm bài [small talk với sếp nước ngoài](/blog/small-talk-voi-sep-nuoc-ngoai).
+
 ## Tóm lại
 
 - **Small talk** là chuyện phiếm ngắn, nhẹ nhàng để tạo thiện cảm, rất phổ biến ở Mỹ.
