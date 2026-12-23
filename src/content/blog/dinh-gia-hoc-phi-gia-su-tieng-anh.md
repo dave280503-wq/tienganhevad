@@ -99,6 +99,8 @@ Với học viên đang học, hãy báo trước ít nhất một tháng và c�
 - Báo giá bằng kết quả học viên nhận được, không xin lỗi về giá.
 - Tăng giá cho học viên mới khi lịch gần kín hoặc bạn có thêm chuyên môn.
 
+Xem thêm: [giáo viên tiếng Anh freelance kiếm bao nhiêu và cách tự tính thu nhập thật](/blog/giao-vien-tieng-anh-freelance-kiem-bao-nhieu).
+
 ## Muốn có người cùng tính giá và xây gói học?
 
 Định giá học phí gia sư tiếng Anh chỉ là một phần. Chọn ngách, dạy thử và tư vấn mới quyết định thu nhập của bạn. Chương trình [coaching cho giáo viên tiếng Anh](/coaching-giao-vien) của mình sẽ cùng bạn xây gói học, mức giá và cách báo giá phù hợp với học viên của bạn. Bạn cũng có thể [nhận cẩm nang ngữ điệu và phát âm miễn phí](/quatang/?src=blog-dinh-gia-hoc-phi-gia-su-tieng-anh) để dùng làm tài liệu khi dạy.
