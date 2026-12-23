@@ -23,7 +23,7 @@ const cross = 'M6 6l12 12M18 6L6 18';
 const shots = appShots.slice(0, 3);
 const zoomed = await Promise.all(shots.map((s) => getImage({ src: s.src, width: 1600 })));
 ---
-<Base title={coaching.title} description={`${coaching.headline} ${coaching.headlineAccent}. ${coaching.lead}.`}>
+<Base title={coaching.title} description={`${coaching.headline} ${coaching.headlineAccent}. ${coaching.lead}.`} image="/og/coaching-giao-vien.jpg">
   <header class="page-hero">
     <div class="pointer-events-none absolute left-1/2 top-40 -z-10 h-96 w-[56rem] max-w-full -translate-x-1/2 rounded-full bg-azure/30 blur-3xl" aria-hidden="true"></div>
     <div class="wrap xl:!max-w-[86rem] pb-24 pt-20 text-center sm:pb-28 sm:pt-24">

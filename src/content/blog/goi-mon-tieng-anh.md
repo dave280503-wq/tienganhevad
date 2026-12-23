@@ -1,5 +1,5 @@
 ---
-title: "Gọi món ở nhà hàng bằng tiếng Anh: 30 câu từ lúc vào đến tính tiền"
+title: "Gọi món ở nhà hàng bằng tiếng Anh: 30 câu từ lúc vào tới trả tiền"
 description: "Gọi món ở nhà hàng bằng tiếng Anh sao cho tự nhiên, lịch sự? 30 câu theo từng bước: xin bàn, gọi món, nhờ phục vụ, tính tiền. Kèm bảng lỗi và hội thoại mẫu."
 date: 2026-12-17
 keyword: "gọi món ở nhà hàng bằng tiếng anh"

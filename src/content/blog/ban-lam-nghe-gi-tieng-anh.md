@@ -1,5 +1,5 @@
 ---
-title: "\"Bạn làm nghề gì?\" tiếng Anh hỏi sao cho tự nhiên (đừng hỏi \"What is your job?\")"
+title: "\"Bạn làm nghề gì?\" tiếng Anh hỏi sao cho tự nhiên?"
 description: "Người Mỹ hiếm khi hỏi \"What is your job?\". Cách hỏi và trả lời \"bạn làm nghề gì\" tự nhiên bằng tiếng Anh, kèm mẫu câu để nói chuyện tiếp mà không bị cụt."
 date: 2026-12-01
 keyword: "bạn làm nghề gì tiếng anh"

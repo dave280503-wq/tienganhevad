@@ -7,7 +7,7 @@
 - Tiếng Anh phải tự nhiên, chuẩn Mỹ, đúng ngữ pháp. Không dùng từ C1/C2 trong ví dụ cho người mới.
 
 ## Cấu trúc bài (700–1.200 chữ)
-1. Frontmatter: title (≤ 65 ký tự, chứa từ khóa chính, có lợi ích/con số), description (140–160 ký tự, chứa từ khóa), date (YYYY-MM-DD hôm nay), keyword, tags (1–2, dùng lại tag có sẵn nếu hợp: "Câu này tiếng Anh nói sao?", "Ngữ điệu & phát âm", "Tiếng Anh công sở", "Phụ huynh", "Giáo viên & gia sư", "Đi nước ngoài", "Tiếng Anh theo ngành").
+1. Frontmatter: title (≤ 65 ký tự tính cả dấu cách, web dùng nguyên title này trên Google, không thêm đuôi "| Evad English", chứa từ khóa chính, có lợi ích/con số), description (140–160 ký tự, chứa từ khóa), date (YYYY-MM-DD hôm nay), keyword, tags (1–2, dùng lại tag có sẵn nếu hợp: "Câu này tiếng Anh nói sao?", "Ngữ điệu & phát âm", "Tiếng Anh công sở", "Phụ huynh", "Giáo viên & gia sư", "Đi nước ngoài", "Tiếng Anh theo ngành").
 2. Mở bài 2–3 câu: đúng nỗi đau người tìm kiếm, có từ khóa trong 100 chữ đầu.
 3. 3–6 mục `##`, có ít nhất 1 bảng so sánh (❌ hay nói / ✅ nên nói, hoặc câu / sắc thái) và hội thoại mẫu dạng `> A: … / > B: …`.
 4. Mục "Tóm lại" gạch đầu dòng.
@@ -27,3 +27,6 @@
 
 ## Slug
 - Tên file = slug, không dấu, gạch nối, ngắn: `co-len-tieng-anh.md`.
+
+## Ảnh chia sẻ link
+- Mỗi bài tự có ảnh riêng ở `/og/blog/<slug>.jpg`, tạo từ title và tag đầu tiên lúc build. Không cần thêm ảnh hay sửa gì.

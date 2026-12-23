@@ -7,6 +7,8 @@ const courses = defineCollection({
   schema: ({ image }) => z.object({
     order: z.number(),
     title: z.string(),
+    // Tiêu đề hiện trên Google (có từ khóa người ta hay tìm); trên trang vẫn hiện title
+    seoTitle: z.string().optional(),
     summary: z.string(),
     audience: z.string(),
     // Ảnh chìm ở phần tiêu đề trang chi tiết; coverPosition chỉnh phần ảnh được giữ lại (CSS object-position)

@@ -9,7 +9,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const fmt = (d: Date) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 ---
-<Base title="Blog học tiếng Anh giao tiếp" description="Mẹo nói tiếng Anh tự nhiên như người bản xứ: câu này tiếng Anh nói sao, lỗi người Việt hay mắc, ngữ điệu, tiếng Anh công sở. Viết bởi Duy, 6 năm sống ở Mỹ.">
+<Base title="Blog học tiếng Anh giao tiếp" description="Mẹo nói tiếng Anh tự nhiên như người bản xứ: câu này tiếng Anh nói sao, lỗi người Việt hay mắc, ngữ điệu, tiếng Anh công sở. Viết bởi Duy, 6 năm sống ở Mỹ." image="/og/blog.jpg">
   <PageHero title="Blog tiếng Anh thực tế" lead="Câu này tiếng Anh nói sao, lỗi người Việt hay mắc và cách nói tự nhiên như người bản xứ. Đọc 3 phút, dùng được ngay." />
 
   <section class="wrap pb-16 sm:pb-24">

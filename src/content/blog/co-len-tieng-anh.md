@@ -1,5 +1,5 @@
 ---
-title: "\"Cố lên\" tiếng Anh nói sao? 9 cách động viên tự nhiên hơn \"Fighting\""
+title: "\"Cố lên\" tiếng Anh nói sao? 9 cách nói thay \"Fighting\""
 description: "\"Cố lên\" tiếng Anh không phải là \"Fighting!\". 9 cách nói tự nhiên theo từng tình huống: trước kỳ thi, khi bạn bè gặp khó, khi cổ vũ thể thao, kèm hội thoại mẫu."
 date: 2026-12-02
 keyword: "cố lên tiếng anh"

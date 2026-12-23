@@ -32,7 +32,7 @@ const schema = [
   },
 ];
 ---
-<Base title={t.title} description={t.intro.slice(0, 155)} schema={schema}>
+<Base title={t.title} description={t.intro.slice(0, 155)} schema={schema} suffix={false} image={`/og/blog/chu-de/${t.slug}.jpg`}>
   <PageHero title={t.title} lead={t.intro} />
   <section class="wrap pb-16 sm:pb-24">
     <nav class="mb-6 flex flex-wrap gap-2" aria-label="Chủ đề">

@@ -47,7 +47,7 @@ export const topics: Topic[] = [
   {
     slug: 'giao-vien-gia-su',
     tag: 'Giáo viên & gia sư',
-    title: 'Dành cho giáo viên và gia sư: tìm học viên, định giá, làm nghề bài bản',
+    title: 'Giáo viên và gia sư: tìm học viên, định giá học phí',
     intro: 'Kinh nghiệm thực tế cho gia sư và giáo viên dạy riêng: tìm học viên, báo giá không bị seen, chốt học viên, giữ chân học viên lâu dài và xây kênh nội dung.',
     cta: { href: '/coaching-giao-vien', label: 'Xem dịch vụ coaching giáo viên' },
   },

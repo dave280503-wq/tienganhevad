@@ -2,8 +2,6 @@
 import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
-import { getImage } from 'astro:assets';
-import logo from '../assets/evad-logo-ngang.png';
 import site from '../content/site.json';
 import founder from '../content/founder.json';
 import MetaPixel from '../components/MetaPixel.astro';
@@ -14,11 +12,18 @@ import StickyCta from '../components/StickyCta.astro';
 import ZaloFab from '../components/ZaloFab.astro';
 import DuyAIFab from '../components/DuyAIFab.astro';
 
-interface Props { title: string; description?: string; schema?: object[]; }
-const { title, description = site.description, schema = [] } = Astro.props;
-const fullTitle = title === site.name ? `${site.name} | ${site.tagline}` : `${title} | ${site.name}`;
-const og = await getImage({ src: logo, width: 1200, format: 'png' });
-const ogUrl = Astro.site ? new URL(og.src, Astro.site).href : og.src;
+interface Props {
+  title: string;
+  description?: string;
+  schema?: object[];
+  // false: không thêm đuôi "| Evad English" (bài blog, để tiêu đề không bị Google cắt)
+  suffix?: boolean;
+  // Ảnh khi chia sẻ link, tạo ở src/pages/og
+  image?: string;
+}
+const { title, description = site.description, schema = [], suffix = true, image = '/og/default.jpg' } = Astro.props;
+const fullTitle = title === site.name ? `${site.name} | ${site.tagline}` : suffix ? `${title} | ${site.name}` : title;
+const ogUrl = new URL(image, Astro.site).href;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 
 const organization = {
@@ -58,8 +63,12 @@ const jsonLd = Astro.url.pathname === '/' ? [organization, website, ...schema] :
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogUrl} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />

@@ -1,5 +1,5 @@
 ---
-title: "\"Không sao đâu\" tiếng Anh nói sao? 8 cách nói tự nhiên như người Mỹ"
+title: "\"Không sao đâu\" tiếng Anh nói sao? 8 cách nói như người Mỹ"
 description: "\"Không sao đâu\" tiếng Anh không phải lúc nào cũng là \"Never mind\". 8 cách nói tự nhiên theo từng tình huống: khi người khác xin lỗi, cảm ơn hay lo lắng."
 date: 2026-12-01
 keyword: "không sao đâu tiếng anh"

@@ -22,11 +22,13 @@ const related = all
   .map((x) => x.p);
 const fmt = (d: Date) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const url = new URL(`/blog/${post.id}`, Astro.site).href;
+const image = `/og/blog/${post.id}.jpg`;
 const article = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: post.data.title,
   description: post.data.description,
+  image: new URL(image, Astro.site).href,
   datePublished: post.data.date.toISOString(),
   dateModified: (post.data.updated ?? post.data.date).toISOString(),
   inLanguage: 'vi',
@@ -47,7 +49,7 @@ const crumbs = {
 const toc = headings.filter((h) => h.depth === 2);
 const topic = topicByTag(post.data.tags[0] ?? '');
 ---
-<Base title={post.data.title} description={post.data.description} schema={[article, crumbs]}>
+<Base title={post.data.title} description={post.data.description} schema={[article, crumbs]} suffix={false} image={image}>
   <article class="wrap pb-12 pt-28 sm:pt-36">
     <div class="mx-auto max-w-3xl">
       <nav class="text-sm text-ink/60" aria-label="Breadcrumb"><a href="/" class="hover:text-glow">Trang chủ</a> / <a href="/blog" class="hover:text-glow">Blog</a>{topic && <> / <a href={`/blog/chu-de/${topic.slug}`} class="hover:text-glow">{topic.tag}</a></>}</nav>

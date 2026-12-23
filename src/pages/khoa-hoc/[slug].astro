@@ -29,7 +29,7 @@ const phaseZoom = await Promise.all(
 );
 const check = 'M5 12l5 5L20 7';
 ---
-<Base title={c.title} description={c.summary}>
+<Base title={c.seoTitle ?? c.title} description={c.summary} image={`/og/khoa-hoc/${course.id}.jpg`}>
   <!-- Tiêu đề: ảnh chìm bên phải, nhuộm xanh và tan vào nền -->
   <header class="relative isolate overflow-hidden bg-mist">
     {c.cover && (
