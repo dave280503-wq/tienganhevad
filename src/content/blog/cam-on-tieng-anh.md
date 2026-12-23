@@ -51,7 +51,7 @@ Câu này nghe chân thành và trưởng thành hơn "Thank you". Dùng đượ
 "Mình không biết cảm ơn bạn sao cho đủ." Dành cho những việc lớn, như ai đó giúp bạn tìm được việc hay chăm con giùm khi bạn ốm.
 
 **8. That's so kind of you.** / **That's really sweet of you.**
-Dùng khi người kia làm điều tử tế mà bạn không nhờ, như mang đồ ăn tới hay nhớ sinh nhật bạn. *Sweet* nghe thân thiết hơn, hợp với người quen.
+Dùng khi người kia làm điều tử tế mà bạn không nhờ, như mang đồ ăn tới hay nhớ sinh nhật bạn. *Sweet* nghe thân thiết hơn, hợp với người quen. Còn muốn chúc lại người khác trong ngày của họ, bạn xem thêm [15 câu chúc mừng sinh nhật tiếng Anh ngoài "Happy birthday"](/blog/chuc-mung-sinh-nhat-tieng-anh).
 
 > A: I brought you some soup. I heard you were sick.
 > B: Aw, **that's so sweet of you.** You didn't have to do that.

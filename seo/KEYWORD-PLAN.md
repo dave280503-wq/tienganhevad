@@ -7,7 +7,7 @@ File này do scheduled task "SEO – viết bài blog" đọc và cập nhật m
 - Được thêm từ khóa mới vào cuối nhóm phù hợp (tối đa 3 dòng mỗi lần chạy), không xoá dòng của người khác.
 - Không viết trùng ý với bài đã có (xem src/content/blog).
 
-Lượt tiếp theo: A
+Lượt tiếp theo: D
 
 ## Vòng xoay nhóm cho lượt SÁNG (lặp lại theo thứ tự)
 A → B → A → C → A → D → B → A → F → C → G → D → (quay lại A)
@@ -30,7 +30,7 @@ A → B → A → C → A → D → B → A → F → C → G → D → (quay l�
 - [x] gọi món ở nhà hàng bằng tiếng anh → goi-mon-tieng-anh (2026-12-17)
 - [x] small talk tiếng anh là gì, cách bắt chuyện → small-talk-tieng-anh (2026-12-19)
 - [x] nói "tôi không hiểu" bằng tiếng anh lịch sự → toi-khong-hieu-tieng-anh (2026-12-21)
-- [ ] chúc mừng sinh nhật tiếng anh ngoài happy birthday
+- [x] chúc mừng sinh nhật tiếng anh ngoài happy birthday → chuc-mung-sinh-nhat-tieng-anh (2026-12-23)
 - [ ] hỏi giá bằng tiếng anh khi đi mua sắm
 - [ ] hỏi thăm "dạo này thế nào" tiếng anh ngoài how are you
 - [ ] nói "tôi đồng ý" bằng tiếng anh ngoài I agree
