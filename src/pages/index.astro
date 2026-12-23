@@ -9,6 +9,7 @@ import Faq from '../components/Faq.astro';
 import VideoCard from '../components/VideoCard.astro';
 import DuyAI from '../components/DuyAI.astro';
 import Software from '../components/Software.astro';
+import Wave from '../components/Wave.astro';
 import { ctaHref, ctaExternal } from '../lib';
 import faq from '../content/faq.json';
 import site from '../content/site.json';
@@ -34,7 +35,10 @@ const diffIcons = [
   'M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4',
   'M7 18c0-3 1-4 2.5-5.5S12 10 12 8a3 3 0 0 0-6 0M15 7a5 5 0 0 1 0 6M18 4a9 9 0 0 1 0 12',
 ];
-const headline = 'Học tiếng Anh áp dụng thực tế 1-1, không lý thuyết suông';
+// Tiêu đề chia theo cụm để khi xuống dòng không bị ngắt giữa cụm
+const phrases = ['Học tiếng Anh', 'áp dụng', 'thực tế 1-1,', 'không', 'lý thuyết suông'];
+const headline = phrases.join(' ');
+const wordIndex = (p: number, w: number) => phrases.slice(0, p).join(' ').split(' ').filter(Boolean).length + w;
 
 const steps = [
   { title: 'Nhắn Zalo cho Evad', text: 'Cho biết mục tiêu và ngân sách của bạn.' },
@@ -49,79 +53,74 @@ const faqSchema = {
 };
 ---
 <Base title="Evad English" schema={[faqSchema]}>
-  <!-- Hero tối -->
-  <section class="hero-bg">
-    <div class="wrap pb-8 pt-24 sm:pb-12 sm:pt-28">
-      <div class="hero-window relative overflow-hidden rounded-[2rem] bg-surface/70 shadow-lift ring-1 ring-sky/50 backdrop-blur">
-        <div class="flex items-center gap-2 border-b border-sky/30 bg-baby/80 px-5 py-3">
-          <span class="size-3 rounded-full bg-[#ff6b6b]" aria-hidden="true"></span>
-          <span class="size-3 rounded-full bg-gold" aria-hidden="true"></span>
-          <span class="size-3 rounded-full bg-[#4ade80]" aria-hidden="true"></span>
-          <span class="ml-3 flex items-center gap-2 text-xs font-bold text-heading/80">
-            <span class="relative flex size-2" aria-hidden="true">
-              <span class="absolute inline-flex size-full animate-ping rounded-full bg-[#ff5a5f] opacity-75"></span>
-              <span class="relative inline-flex size-2 rounded-full bg-[#ff5a5f]"></span>
-            </span>
-            Buổi học 1-1 · Online
-          </span>
-          <span class="ml-auto text-xs font-bold tabular-nums text-heading/60" data-call-timer aria-hidden="true">24:10</span>
+  <!-- Đầu trang: tiêu đề được "nói" ra từng chữ, dải sóng âm ở mép dưới là giọng thật trong video giới thiệu -->
+  <section class="hero-bg" data-hero>
+    <div class="wrap pt-28 sm:pt-32" data-hero-inner>
+      <p class="flex items-center gap-2.5 text-sm font-bold text-white/85" data-enter style="--e:0">
+        <span class="relative flex size-2" aria-hidden="true">
+          <span class="absolute inline-flex size-full animate-ping rounded-full bg-[#ff5a5f] opacity-75"></span>
+          <span class="relative inline-flex size-2 rounded-full bg-[#ff5a5f]"></span>
+        </span>
+        Buổi học 1-1 · Online
+        <span class="tabular-nums text-white/60" data-call-timer aria-hidden="true">24:10</span>
+      </p>
+
+      <h1 class="h-display mt-4" aria-label={headline}>
+        {phrases.map((ph, p) => (
+          <><span class="whitespace-nowrap" aria-hidden="true">{ph.split(' ').map((w, n) => <>{n > 0 && ' '}<span class="word" data-w={w} style={`--i:${wordIndex(p, n)}`}><span>{w}</span></span></>)}</span>{' '}</>
+        ))}
+      </h1>
+
+      <div class="mt-8 grid gap-8 sm:mt-10 md:grid-cols-[1.15fr_0.85fr] md:items-center md:gap-12 [&>*]:min-w-0">
+        <div data-enter style="--e:9">
+          <div class="relative" data-tilt="5">
+            <VideoCard video={site.introVideo} label="Phát video giới thiệu Evad English" />
+            <span class="pop sticker absolute -right-3 -top-5 z-10 hidden rotate-6 rounded-2xl bg-gold px-4 py-2 text-sm font-extrabold text-deep sm:block">Tiếng Mỹ thực chiến ✦</span>
+          </div>
         </div>
 
-        <div class="p-6 sm:px-10 sm:py-8">
-          <h1 class="h-display max-w-5xl lg:!text-6xl" aria-label={headline}>
-            {headline.split(' ').map((w, i) => <><span class="word" style={`--i:${i}`} aria-hidden="true">{w}</span>{' '}</>)}
-          </h1>
-
-          <div class="mt-6 grid gap-8 md:grid-cols-[1.15fr_0.85fr] md:items-start md:gap-10 [&>*]:min-w-0">
-            <div class="relative">
-              <VideoCard video={site.introVideo} label="Phát video giới thiệu Evad English" />
-              <span class="sticker absolute -right-2 -top-5 z-10 hidden rotate-6 rounded-2xl bg-gold px-4 py-2 text-sm font-extrabold text-deep shadow-lg sm:block">Tiếng Mỹ thực chiến ✦</span>
-            </div>
-
-            <div>
-              <p class="lead md:mt-1">
-                Evad English hoạt động dựa trên tinh thần ưu tiên kết nối với học viên, từ đó hiểu rõ nhu cầu và giúp tháo gỡ những vướng mắc.
-              </p>
-              <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a href={ctaHref} target={ctaExternal ? '_blank' : undefined} rel={ctaExternal ? 'noopener' : undefined} class="btn btn-cta !whitespace-normal py-3 text-center leading-snug" data-magnetic>Đăng ký ngay để được tặng công cụ luyện nói mỗi ngày</a>
-                <a href="#founder" class="btn btn-ghost">Xem thông tin người sáng lập</a>
-                <a href={ctaHref} target={ctaExternal ? '_blank' : undefined} rel={ctaExternal ? 'noopener' : undefined} class="btn btn-ghost">Đăng ký test trình độ FREE</a>
-              </div>
-            </div>
+        <div>
+          <p class="lead" data-enter style="--e:11">
+            Evad English hoạt động dựa trên tinh thần ưu tiên kết nối với học viên, từ đó hiểu rõ nhu cầu và giúp tháo gỡ những vướng mắc.
+          </p>
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-enter style="--e:13">
+            <a href={ctaHref} target={ctaExternal ? '_blank' : undefined} rel={ctaExternal ? 'noopener' : undefined} class="btn btn-cta !whitespace-normal py-3 text-center leading-snug" data-magnetic>Đăng ký ngay để được tặng công cụ luyện nói mỗi ngày</a>
+            <a href="#founder" class="btn btn-ghost">Xem thông tin người sáng lập</a>
+            <a href={ctaHref} target={ctaExternal ? '_blank' : undefined} rel={ctaExternal ? 'noopener' : undefined} class="btn btn-ghost">Đăng ký test trình độ FREE</a>
           </div>
-
-          <a href="#gioi-thieu" aria-label="Xuống xem tiếp" class="bounce mx-auto mt-4 block w-fit text-heading/60 hover:text-heading">
-            <svg class="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
-          </a>
         </div>
       </div>
     </div>
+
+    <a href="#gioi-thieu" aria-label="Xuống xem tiếp" class="relative mt-8 block pb-[5.5rem] text-heading/70 transition-colors hover:text-heading sm:mt-6">
+      <Wave band />
+      <svg class="bounce absolute bottom-12 left-1/2 -ml-4 size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+    </a>
   </section>
 
 
   <!-- Nội dung sáng -->
   <div class="sheet theme-light">
-    <section id="gioi-thieu" class="wrap section">
+    <section id="gioi-thieu" class="wrap section !pb-5">
       <div class="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div class="lg:sticky lg:top-28 lg:self-start">
           <h2 class="h-section">Về Evad English</h2>
-          <div class="relative mt-8 rounded-[2rem] bg-white p-7 shadow-card ring-1 ring-sky/40 sm:p-9">
-            <span class="pointer-events-none absolute -top-7 left-6 select-none font-serif text-8xl leading-none text-gold" aria-hidden="true">“</span>
-            <p class="text-lg font-semibold leading-relaxed text-heading sm:text-xl sm:leading-relaxed">
-              {introParts.map((part, i) => (i % 2 ? <mark class="rounded-md bg-gold/45 px-0.5 text-heading [box-decoration-break:clone]">{part}</mark> : part))}
-            </p>
-            <div class="mt-7 flex items-center gap-4 border-t border-sky/30 pt-6">
-              <Image src={duyUs} alt="" width={112} class="size-14 rounded-full object-cover ring-4 ring-baby" aria-hidden="true" />
-              <div>
-                <p class="font-extrabold text-heading">{founderData.name}</p>
-                <p class="text-sm text-ink/70">{founderData.role}</p>
-              </div>
+          <!-- Đoạn giới thiệu sáng dần theo nhịp cuộn (data-read), các cụm chính được quẹt vàng -->
+          <p class="mt-7 font-display text-[1.6rem] font-medium leading-[1.36] tracking-[-0.012em] text-heading sm:text-[2rem]" data-read>
+            {introParts.map((part, i) => (i % 2 ? <mark class="mark">{part}</mark> : part))}
+          </p>
+          <div class="mt-8 flex items-center gap-4">
+            <Image src={duyUs} alt="" width={112} class="size-14 rounded-full object-cover" aria-hidden="true" />
+            <div>
+              <p class="font-extrabold text-heading">{founderData.name}</p>
+              <p class="text-sm text-ink/70">{founderData.role}</p>
             </div>
           </div>
-          <ul class="mt-5 flex flex-wrap gap-2">
+          <ul class="mt-9 grid grid-cols-2 gap-6 border-t border-heading/15 pt-7">
             {site.stats.filter((st) => st.suffix !== '/10').map((st) => (
-              <li class="rounded-full bg-baby px-4 py-2 text-sm font-bold text-heading ring-1 ring-sky/40">
-                <span class="text-glow">{st.value}{st.suffix}</span> {st.label}
+              <li>
+                <span class="block font-display text-5xl font-extrabold leading-none tracking-tight text-glow sm:text-6xl" data-count={st.value} data-suffix={st.suffix}>{st.value}{st.suffix}</span>
+                {' '}<span class="mt-3 block text-sm font-semibold leading-snug text-ink/85">{st.label}</span>
               </li>
             ))}
           </ul>
@@ -136,33 +135,31 @@ const faqSchema = {
         </div>
       </div>
 
+      <!-- Bốn khối màu của logo xếp liền nhau: xanh nhạt, vàng, xanh biếc, xanh đêm -->
       <!-- Đánh giá: bản gọn, ngay sau phần giới thiệu -->
-      <section id="danh-gia" class="mt-16 scroll-mt-28" aria-labelledby="fb-title">
-        <div class="theme-dark overflow-hidden rounded-[2.5rem] px-6 py-8 sm:px-10 sm:py-10">
+      <section id="danh-gia" class="mt-20 scroll-mt-28 sm:mt-28" aria-labelledby="fb-title">
+        <div class="theme-sky overflow-hidden rounded-[2rem] px-6 py-10 sm:px-12 sm:py-14">
           <div class="flex flex-wrap items-center justify-between gap-4">
-            <h2 id="fb-title" class="text-2xl sm:text-3xl">Học viên nói gì sau những buổi học</h2>
+            <h2 id="fb-title" class="text-3xl sm:text-4xl">Học viên nói gì sau những buổi học</h2>
             <div class="flex flex-wrap gap-2">
-              <a href="#cam-ket" class="btn btn-cta !px-5 !py-2.5 text-sm">Chúng tôi cam kết những gì</a>
-              <a href="#trai-nghiem" class="btn btn-ghost !px-5 !py-2.5 text-sm">Trải nghiệm của học viên</a>
+              <a href="#cam-ket" class="btn btn-cta !min-h-11 !px-5 text-sm">Chúng tôi cam kết những gì</a>
+              <a href="#trai-nghiem" class="btn btn-ghost !min-h-11 !px-5 text-sm">Trải nghiệm của học viên</a>
             </div>
           </div>
-          <div class="mt-6"><ReviewSpotlight compact /></div>
+          <div class="mt-8"><ReviewSpotlight compact /></div>
         </div>
       </section>
 
-      <!-- Chúng tôi cam kết: khối tối nổi giữa tờ sáng -->
-      <div id="cam-ket" class="theme-dark relative mt-14 scroll-mt-28 overflow-hidden rounded-[2.5rem] px-6 py-10 sm:px-10 sm:py-12">
-        <div class="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-azure/40 blur-3xl" aria-hidden="true"></div>
-        <h3 class="relative text-2xl sm:text-3xl">Chúng tôi cam kết</h3>
-        <ul class="relative mt-8 grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-white/15">
+      <!-- Chúng tôi cam kết: khối vàng, biểu tượng tự vẽ khi cuộn tới -->
+      <div id="cam-ket" class="theme-gold relative mt-5 scroll-mt-28 overflow-hidden rounded-[2rem] px-6 py-10 sm:px-12 sm:py-14">
+        <h3 class="text-3xl sm:text-4xl">Chúng tôi cam kết</h3>
+        <ul class="mt-9 grid gap-9 md:grid-cols-3 md:gap-0 md:divide-x md:divide-deep/20">
           {about.differences.map((d, i) => (
-            <li class:list={['md:px-8', i === 0 && 'md:pl-0', i === about.differences.length - 1 && 'md:pr-0']}>
-              <span class="grid size-12 place-items-center rounded-2xl bg-gold text-deep" aria-hidden="true">
-                <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d={diffIcons[i % diffIcons.length]} /></svg>
-              </span>
-              <p class="mt-5 text-xl font-extrabold leading-snug text-heading">{d.title}</p>
-              <p class="mt-3 inline-flex items-start gap-2 rounded-xl bg-gold/15 px-3 py-1.5 text-sm font-bold text-gold ring-1 ring-gold/40">
-                <svg class="mt-0.5 size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
+            <li class:list={['md:px-9', i === 0 && 'md:pl-0', i === about.differences.length - 1 && 'md:pr-0']}>
+              <svg class="size-14 text-deep" data-draw style={`--d:${i * 0.18}s`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={diffIcons[i % diffIcons.length]} /></svg>
+              <p class="mt-5 font-display text-2xl font-bold leading-snug text-heading">{d.title}</p>
+              <p class="mt-3 inline-flex items-start gap-2 text-[0.95rem] font-bold text-deep">
+                <svg class="mt-0.5 size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7" /></svg>
                 {d.text}
               </p>
             </li>
@@ -172,16 +169,16 @@ const faqSchema = {
     </section>
 
     <!-- Trải nghiệm của học viên: Duy AI speaking buddy + phần mềm -->
-    <div id="trai-nghiem" class="wrap grid scroll-mt-28 gap-10 pb-16 sm:pb-24">
+    <div id="trai-nghiem" class="wrap grid scroll-mt-28 gap-5">
       <DuyAI />
       <Software />
     </div>
 
     <!-- Người sáng lập -->
-    <section id="founder" class="wrap pb-16 sm:pb-24">
+    <section id="founder" class="wrap section">
       <div class="grid items-start gap-8 md:grid-cols-[0.9fr_1.1fr] md:gap-14">
-        <div class="overflow-hidden rounded-[2rem] shadow-lift md:sticky md:top-28">
-          <div data-tilt>
+        <div class="md:sticky md:top-28">
+          <div class="overflow-hidden rounded-[1.5rem]" data-wipe>
             <Image src={duyWork} alt="Duy làm việc trên laptop bên bờ biển" width={640} class="aspect-[4/5] w-full object-cover object-[80%_center]" loading="lazy" />
           </div>
         </div>
@@ -189,16 +186,16 @@ const faqSchema = {
           <h2 class="h-section">Người sáng lập</h2>
           <h3 class="mt-4 text-xl !text-glow">{founderData.name}</h3>
           <p class="text-sm font-semibold text-ink/70">{founderData.role}</p>
-          <p class="mt-4 max-w-prose text-lg leading-relaxed text-ink/85">{founderData.intro}</p>
-          <ul class="mt-6 grid gap-3 sm:grid-cols-3">
+          <p class="mt-5 max-w-prose text-lg leading-relaxed text-ink/90">{founderData.intro}</p>
+          <ul class="mt-8 grid gap-6 sm:grid-cols-3" data-stagger>
             {founderData.highlights.map((h) => (
-              <li class="card p-5">
-                <p class="font-extrabold text-heading">{h.title}</p>
-                <p class="mt-1 text-sm leading-relaxed text-ink/75">{h.text}</p>
+              <li class="border-t-[3px] border-gold pt-4">
+                <p class="font-display text-xl font-bold leading-tight text-heading">{h.title}</p>
+                <p class="mt-1.5 text-sm leading-relaxed text-ink/80">{h.text}</p>
               </li>
             ))}
           </ul>
-          <div class="mt-6 max-w-prose space-y-4 leading-relaxed text-ink/80">
+          <div class="mt-8 max-w-prose space-y-4 leading-relaxed text-ink/85">
             {founderData.story.map((p) => <p>{p}</p>)}
           </div>
         </div>
@@ -207,15 +204,15 @@ const faqSchema = {
       <ul class="mt-12 grid gap-5 sm:grid-cols-2">
         <li>
           <figure>
-            <div class="aspect-[4/3] overflow-hidden rounded-3xl shadow-card">
-              <Image src={duyUs} alt="Duy cùng bạn bè tại một trận bóng rổ ở Mỹ" width={720} class="size-full object-cover object-[55%_center] transition-transform duration-700 hover:scale-105" loading="lazy" />
+            <div class="aspect-[4/3] overflow-hidden rounded-[1.5rem]" data-wipe>
+              <Image src={duyUs} alt="Duy cùng bạn bè tại một trận bóng rổ ở Mỹ" width={720} class="size-full object-cover object-[55%_center]" loading="lazy" />
             </div>
             <figcaption class="mt-3 text-sm font-semibold text-ink/75">Những năm sống ở Mỹ</figcaption>
           </figure>
         </li>
         <li>
           <figure>
-            <div class="aspect-[4/3] overflow-hidden rounded-3xl bg-white p-3 shadow-card ring-1 ring-sky/40">
+            <div class="aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-white p-3" data-wipe>
               <Image src={cert} alt="Chứng chỉ TESOL 120 giờ của Nguyễn Ngọc Hoàng Duy" width={720} class="size-full object-contain" loading="lazy" />
             </div>
             <figcaption class="mt-3 text-sm font-semibold text-ink/75">Chứng chỉ TESOL 120 giờ</figcaption>
@@ -232,30 +229,44 @@ const faqSchema = {
         </div>
         <a href="/khoa-hoc" class="font-bold text-glow underline underline-offset-4">Xem tất cả</a>
       </div>
-      <ul class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+      <ul class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-6" data-stagger>
         {courses.map((c) => <CourseRow course={c} />)}
       </ul>
     </section>
 
-    <!-- Cách bắt đầu: một chuỗi các bước nên đánh số -->
+    <!-- Cách bắt đầu: một chuỗi các bước nên đánh số. Sợi chỉ vàng chạy theo nhịp cuộn, tới bước nào số bước đó sáng lên. -->
     <section id="cach-bat-dau" class="wrap pb-16 sm:pb-24">
       <h2 class="h-section max-w-2xl">Bắt đầu học như thế nào</h2>
       <p class="mt-3 max-w-prose text-ink/80">Bốn bước, bạn chỉ cần một tin nhắn Zalo để bắt đầu.</p>
-      <ol class="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-        {steps.map((s, i) => (
-          <li class="card p-6">
-            <span class="grid size-10 place-items-center rounded-full bg-azure text-base font-extrabold text-white">{i + 1}</span>
-            <h3 class="mt-5 text-xl">{s.title}</h3>
-            <p class="mt-2 leading-relaxed text-ink/80">{s.text}</p>
-          </li>
-        ))}
-      </ol>
+      <div class="thread mt-12">
+        <svg class="thread-line left-0 top-0 hidden h-12 w-full lg:block" viewBox="0 0 1000 48" preserveAspectRatio="none" aria-hidden="true">
+          {['stroke-sky', 'run stroke-gold-deep'].map((k) => <path class={k} pathLength="1" d="M24 24 C60 24 80 2 125 2 S190 46 235 24 S330 2 375 2 S440 46 485 24 S580 2 625 2 S690 46 735 24 S830 2 875 2 S950 24 1000 24" />)}
+        </svg>
+        <svg class="thread-line left-6 top-6 h-[calc(100%-5rem)] w-px lg:hidden" viewBox="0 0 1 100" preserveAspectRatio="none" aria-hidden="true">
+          {['stroke-sky', 'run stroke-gold-deep'].map((k) => <path class={k} pathLength="1" d="M0.5 0V100" />)}
+        </svg>
+        <ol class="grid gap-10 lg:grid-cols-4 lg:gap-8">
+          {steps.map((s, i) => (
+            <li class="relative grid grid-cols-[3rem_1fr] gap-x-5 lg:block">
+              <span class="step-no grid size-12 place-items-center rounded-full bg-gold font-display text-xl font-bold text-deep">{i + 1}</span>
+              <div class="lg:pr-4">
+                <h3 class="text-2xl lg:mt-6">{s.title}</h3>
+                <p class="mt-2 leading-relaxed text-ink/80">{s.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
 
     <section id="cau-hoi" class="wrap pb-16 sm:pb-24">
-      <h2 class="h-section max-w-2xl">Câu hỏi thường gặp</h2>
-      <p class="mt-3 max-w-prose text-ink/80">Chưa thấy câu trả lời bạn cần? Nhắn Zalo, bên mình trả lời trực tiếp.</p>
-      <div class="mt-8 max-w-3xl"><Faq /></div>
+      <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div>
+          <h2 class="h-section max-w-2xl">Câu hỏi thường gặp</h2>
+          <p class="mt-3 max-w-prose text-ink/80">Chưa thấy câu trả lời bạn cần? Nhắn Zalo, bên mình trả lời trực tiếp.</p>
+        </div>
+        <Faq />
+      </div>
     </section>
   </div>
 

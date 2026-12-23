@@ -1,4 +1,5 @@
 ---
+// Dưới video có thanh sóng âm lấy từ âm thanh thật của video (public/videos/<tên>.wave.json)
 // Video giới thiệu 16:9: hiện ảnh bìa + nút phát, bấm thì phát kèm tiếng và hiện thanh điều khiển
 // Có video.preview (bản nhẹ, không tiếng) thì video tự chạy im lặng, bấm nút mới chuyển sang bản đầy đủ có tiếng
 interface Props {
@@ -10,9 +11,8 @@ interface Props {
 const { video, label, button = 'Xem video giới thiệu', class: className } = Astro.props;
 ---
 <figure class:list={['video-card relative', className]}>
-  <div class="pointer-events-none absolute -inset-6 -z-10 rounded-[3rem] bg-azure/30 blur-3xl" aria-hidden="true"></div>
-  <div class="relative overflow-hidden rounded-[1.75rem] bg-deep p-1.5 shadow-lift ring-1 ring-white/20">
-    <div class="relative aspect-video overflow-hidden rounded-[1.4rem] bg-deep">
+  <div class="relative overflow-hidden rounded-[1.5rem] bg-deep shadow-lift">
+    <div class="relative aspect-video overflow-hidden bg-deep">
       {video.preview ? (
         <video class="block size-full object-cover" playsinline muted loop preload="none" poster={video.poster} src={video.preview} data-full={video.src} data-intro-video data-autoplay></video>
       ) : (
@@ -22,22 +22,22 @@ const { video, label, button = 'Xem video giới thiệu', class: className } = 
       )}
       <button type="button" data-video-play aria-label={label}
         class="group absolute inset-0 bg-gradient-to-t from-deep/70 via-transparent to-transparent">
-        <span class="absolute bottom-4 left-4 inline-flex items-center gap-3 rounded-full bg-gold py-2 pl-2 pr-5 text-sm font-extrabold text-deep shadow-lift transition-transform duration-300 group-hover:scale-105 sm:bottom-5 sm:left-5 sm:text-base">
+        <span class="absolute bottom-4 left-4 inline-flex items-center gap-3 rounded-full bg-gold py-2 pl-2 pr-5 text-sm font-extrabold text-deep transition-transform duration-300 group-hover:scale-[1.04] sm:bottom-5 sm:left-5 sm:text-base">
           <span class="relative grid size-9 place-items-center rounded-full bg-deep text-gold sm:size-10">
-            <span class="absolute inset-0 animate-ping rounded-full bg-deep/30 motion-reduce:hidden" aria-hidden="true"></span>
             <svg class="relative ml-0.5 size-4 sm:size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" /></svg>
           </span>
           {button}
+          <span class="bars text-[0.9em]" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </span>
       </button>
     </div>
   </div>
-  {video.caption && (
-    <figcaption class="mt-4 flex items-center gap-2 text-sm font-bold text-heading/80">
-      <span class="size-2 rounded-full bg-gold" aria-hidden="true"></span>
-      {video.caption}
-    </figcaption>
-  )}
+  <!-- Sóng âm của chính video này: chạy theo khi phát, bấm vào để tua (scripts/wave.ts) -->
+  <div class="vnote text-heading">
+    <canvas class="wave" data-wave="note" aria-hidden="true"></canvas>
+    <span class="vnote-time" data-wave-time aria-hidden="true"></span>
+  </div>
+  {video.caption && <figcaption class="mt-1.5 text-sm font-bold text-heading/80">{video.caption}</figcaption>}
 </figure>
 <script>
   // Nút phát lớn đè lên video: bấm thì ẩn nút và phát video kèm tiếng

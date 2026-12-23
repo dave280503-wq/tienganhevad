@@ -14,7 +14,7 @@ const { tone = 'gold', class: cls } = Astro.props;
 <style>
   .join-btn {
     --edge: #c98a14;
-    --face: linear-gradient(180deg, #ffe39a 0%, #fbcf6e 45%, #f5b93a 100%);
+    --face: linear-gradient(180deg, #ffe39a 0%, #ffc94a 45%, #ffb722 100%);
     --glow: 245 185 58;
     position: relative;
     display: inline-flex;
@@ -26,7 +26,7 @@ const { tone = 'gold', class: cls } = Astro.props;
     overflow: hidden;
     border-radius: 9999px;
     background: var(--face);
-    color: #061330;
+    color: #0a1034;
     font-size: 1.125rem;
     font-weight: 800;
     letter-spacing: -0.01em;
@@ -51,11 +51,11 @@ const { tone = 'gold', class: cls } = Astro.props;
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 9999px;
-    background: #061330;
-    color: #fbcf6e;
+    background: #0a1034;
+    color: #ffc94a;
     transition: translate 0.25s cubic-bezier(.2,.7,.2,1);
   }
-  .join-btn-dark .join-arrow { background: #fbcf6e; color: #061330; }
+  .join-btn-dark .join-arrow { background: #ffc94a; color: #0a1034; }
   .join-arrow svg { animation: nudge 1.6s ease-in-out infinite; }
   @keyframes nudge { 0%, 55%, 100% { translate: 0 0; } 75% { translate: 4px 0; } }
   /* Vệt sáng quét qua, cách vài giây một lần */

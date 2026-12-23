@@ -1,9 +1,11 @@
 ---
+// Mép dưới có dải sóng âm trang trí (Wave), các phần lần lượt mọc lên khi vào trang (data-enter).
 // Phần đầu trang dùng chung: ảnh chìm bên phải (nhuộm xanh, tan vào nền), tiêu đề lớn, vạch vàng.
 // slot "top": phía trên tiêu đề · slot mặc định: dưới đoạn mô tả · slot "aside": cột bên phải (thay cho ảnh).
 // eyebrow: nhãn nhỏ trên tiêu đề · highlight: cụm chữ trong tiêu đề tô vàng
 // photo: ảnh đóng khung nghiêng ở cột phải (photoCaption: nhãn dán trên ảnh)
 import { Image } from 'astro:assets';
+import Wave from './Wave.astro';
 
 interface Props {
   title: string; lead?: string; cover?: ImageMetadata; coverPosition?: string;
@@ -13,53 +15,52 @@ const { title, lead, cover, coverPosition = 'center 30%', eyebrow, highlight, ph
 const hasAside = Astro.slots.has('aside') || Boolean(photo);
 const [before, after] = highlight && title.includes(highlight) ? title.split(highlight) : [title, undefined];
 ---
-<header class="page-hero">
+<header class="page-hero" data-hero>
   {cover && (
     <div class="absolute inset-0 -z-10 lg:left-[40%]" aria-hidden="true">
       <Image src={cover} alt="" widths={[640, 1100, 1600]} sizes="(min-width: 1024px) 60vw, 100vw" loading="eager"
-        class="cover-in size-full object-cover grayscale contrast-125" style={`object-position: ${coverPosition}`} />
+        class="cover-in size-full object-cover grayscale contrast-110" style={`object-position: ${coverPosition}`} />
       <div class="absolute inset-0 bg-azure mix-blend-color"></div>
-      <div class="absolute inset-0 bg-mist/75 lg:bg-[linear-gradient(90deg,var(--color-mist)_0%,rgb(9_26_61/0.55)_45%,rgb(9_26_61/0.1)_100%)]"></div>
+      <div class="absolute inset-0 bg-mist/75 lg:bg-[linear-gradient(90deg,var(--color-mist)_0%,rgb(27_54_220/0.55)_45%,rgb(27_54_220/0.1)_100%)]"></div>
       <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-mist to-transparent"></div>
     </div>
   )}
-  <div class:list={['wrap pb-28 pt-28 sm:pb-36 sm:pt-40', hasAside && 'grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center']}>
+  <div data-hero-inner class:list={['wrap pb-10 pt-28 sm:pb-14 sm:pt-40', hasAside && 'grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:items-center']}>
     <div class="max-w-2xl">
       <slot name="top" />
       {eyebrow && (
-        <p class="mb-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-sm font-bold text-heading ring-1 ring-sky/40">
+        <p class="mb-6 inline-flex items-center gap-2 rounded-full bg-deep px-4 py-1.5 text-sm font-bold text-heading" data-enter style="--e:0">
           <span class="size-2 rounded-full bg-gold" aria-hidden="true"></span>{eyebrow}
         </p>
       )}
-      <h1 class="text-[2.6rem] font-extrabold leading-[1.04] tracking-tight text-heading sm:text-6xl lg:text-7xl">
+      <h1 data-enter style="--e:1" class:list={['font-extrabold text-heading', title.length > 34 ? 'text-4xl leading-[1.12] sm:text-5xl lg:text-6xl' : 'h-display']}>
         {after === undefined ? title : <>{before}<span class="whitespace-nowrap text-gold">{highlight}</span>{after}</>}
       </h1>
       {photo ? (
-        lead && <p class="mt-7 max-w-xl border-l-4 border-gold pl-5 text-lg font-medium leading-relaxed text-ink/90 sm:text-xl">{lead}</p>
+        lead && <p class="lead mt-7" data-enter style="--e:3">{lead}</p>
       ) : (
         <>
-          <span class="mt-7 block h-1.5 w-16 rounded-full bg-gold" aria-hidden="true"></span>
-          {lead && <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink/85 sm:text-xl">{lead}</p>}
+          {lead && <p class="lead mt-7" data-enter style="--e:3">{lead}</p>}
         </>
       )}
-      <slot />
+      <div data-enter style="--e:5"><slot /></div>
     </div>
     {hasAside && (
-      <div>
+      <div data-enter style="--e:6">
         <slot name="aside" />
         {photo && (
           <figure class="relative mx-auto max-w-lg">
-            <div class="pointer-events-none absolute -inset-6 -z-10 rounded-[3rem] bg-azure/40 blur-3xl" aria-hidden="true"></div>
-            <div class="overflow-hidden rounded-[2rem] bg-surface p-2 shadow-lift ring-1 ring-sky/50 lg:rotate-2">
+            <div class="overflow-hidden rounded-[1.5rem] bg-white p-2.5 shadow-lift lg:rotate-2">
               <Image src={photo} alt="" widths={[480, 900]} sizes="(min-width: 1024px) 520px, 100vw" loading="eager"
-                class="aspect-[4/3] w-full rounded-[1.5rem] object-cover" style={`object-position: ${photoPosition}`} />
+                class="aspect-[4/3] w-full rounded-[1rem] object-cover" style={`object-position: ${photoPosition}`} />
             </div>
             {photoCaption && (
-              <figcaption class="absolute -bottom-5 left-4 -rotate-2 rounded-2xl bg-gold px-4 py-2 text-sm font-extrabold text-deep shadow-lg">{photoCaption}</figcaption>
+              <figcaption class="absolute -bottom-5 left-4 -rotate-2 rounded-2xl bg-gold px-4 py-2 text-sm font-extrabold text-deep">{photoCaption}</figcaption>
             )}
           </figure>
         )}
       </div>
     )}
   </div>
+  <Wave band seed={title} class="mb-16" />
 </header>

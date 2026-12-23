@@ -110,12 +110,12 @@ const speaker = 'M11 5 6 9H2v6h4l5 4V5zM16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12';
         <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {briefs.map(({ c, price }) => (
             <li class:list={['flex flex-col overflow-hidden rounded-3xl bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lift ring-1 ring-sky/40']}>
-              <div class="relative isolate h-28 overflow-hidden bg-[#091a3d]">
+              <div class="relative isolate h-28 overflow-hidden bg-[#0a1034]">
                 {(c.data.card ?? c.data.cover) && (
                   <Image src={c.data.card ?? c.data.cover!} alt="" width={560} aria-hidden="true" class="absolute inset-0 -z-10 size-full object-cover grayscale-[30%]"
                     style={`object-position: ${c.data.card ? c.data.cardPosition : c.data.coverPosition}`} />
                 )}
-                <span class="absolute inset-0 -z-10 bg-gradient-to-t from-[#061330]/95 via-[#061330]/40 to-transparent" aria-hidden="true"></span>
+                <span class="absolute inset-0 -z-10 bg-gradient-to-t from-[#0a1034]/95 via-[#0a1034]/40 to-transparent" aria-hidden="true"></span>
                 <h3 class="absolute inset-x-4 bottom-3 text-lg font-extrabold leading-tight !text-white">{c.data.title}</h3>
               </div>
               <div class="flex flex-1 flex-col p-4">

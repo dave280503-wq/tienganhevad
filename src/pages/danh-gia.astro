@@ -28,7 +28,7 @@ const reviews = await loadReviews();
               <button type="button" data-zoom={r.full} data-alt={`Tin nhắn của ${r.author}`} aria-label={`Phóng to tin nhắn của ${r.author}`}
                 class="group relative block w-full cursor-zoom-in overflow-hidden bg-[#eef2f8] p-3">
                 <Image src={r.screenshot} alt="" width={640} class="h-auto w-full rounded-[1.3rem] transition-transform duration-500 group-hover:scale-[1.03]" loading={i < 3 ? 'eager' : 'lazy'} />
-                <span class="absolute right-5 top-5 grid size-9 place-items-center rounded-full bg-white/90 text-[#06214f] opacity-0 shadow transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
+                <span class="absolute right-5 top-5 grid size-9 place-items-center rounded-full bg-white/90 text-[#0a1034] opacity-0 shadow transition group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
                   <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5" /></svg>
                 </span>
               </button>

@@ -12,10 +12,11 @@ const fmt = (d: Date) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: 
 <Base title="Blog học tiếng Anh giao tiếp" description="Mẹo nói tiếng Anh tự nhiên như người bản xứ: câu này tiếng Anh nói sao, lỗi người Việt hay mắc, ngữ điệu, tiếng Anh công sở. Viết bởi Duy, 6 năm sống ở Mỹ." image="/og/blog.jpg">
   <PageHero title="Blog tiếng Anh thực tế" lead="Câu này tiếng Anh nói sao, lỗi người Việt hay mắc và cách nói tự nhiên như người bản xứ. Đọc 3 phút, dùng được ngay." />
 
-  <section class="wrap pb-16 sm:pb-24">
-    <a href="/quatang/" class="card mb-10 flex flex-col gap-4 bg-[linear-gradient(120deg,#102a5e,#2f6fe0)] p-6 transition hover:-translate-y-0.5 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+  <div class="sheet theme-light">
+  <section class="wrap section">
+    <a href="/quatang/" class="block-blue spot mb-10 flex flex-col gap-4 rounded-[1.5rem] p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
       <div>
-        <span class="chip !bg-gold/15 !text-gold">🎁 Quà tặng miễn phí</span>
+        <span class="chip !bg-gold !text-deep">🎁 Quà tặng miễn phí</span>
         <p class="mt-3 text-xl font-extrabold text-heading sm:text-2xl">Cẩm nang cải thiện ngữ điệu tiếng Anh</p>
         <p class="mt-1 text-ink/80">5 quy tắc giúp bạn nói bớt "đều đều" + lịch luyện 7 ngày.</p>
       </div>
@@ -26,7 +27,7 @@ const fmt = (d: Date) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: 
       {topics.map((t) => <a href={`/blog/chu-de/${t.slug}`} class="chip hover:text-glow">{t.tag}</a>)}
     </nav>
 
-    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
       {posts.map((p) => (
         <a href={`/blog/${p.id}`} class="card group flex flex-col p-6 transition hover:-translate-y-1 hover:shadow-lift">
           {p.data.tags[0] && <span class="chip self-start">{p.data.tags[0]}</span>}
@@ -38,4 +39,5 @@ const fmt = (d: Date) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: 
     </div>
   </section>
   <CtaBand />
+  </div>
 </Base>

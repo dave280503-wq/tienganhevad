@@ -1,0 +1,10 @@
+---
+// Dải vạch sóng âm, vẽ bằng canvas trong src/scripts/wave.ts.
+// Nằm chung khối (đầu trang, thẻ video) với một video thì vẽ đúng theo giọng nói trong video đó
+// (dữ liệu ở public/videos/<tên>.wave.json, tạo bằng scripts/make-waveforms.mjs) và chạy theo khi video phát.
+// Không có video thì vẽ một đoạn sóng ngẫu nhiên theo seed.
+// band: dải lớn trang trí, phản ứng theo con trỏ chuột.
+interface Props { band?: boolean; seed?: string; class?: string; }
+const { band = false, seed = 'evad', class: cls } = Astro.props;
+---
+<canvas class:list={['wave', band && 'wave-band', cls]} data-wave={band ? 'band' : 'note'} data-seed={seed} aria-hidden="true"></canvas>
