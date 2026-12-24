@@ -87,7 +87,7 @@ A → B → A → C → A → D → B → A → F → C → G → D → (quay l�
 - [x] xây kênh tiktok cho giáo viên tiếng anh → xay-kenh-tiktok-cho-giao-vien-tieng-anh (2026-12-20)
 - [x] cách chốt học viên khi tư vấn → cach-chot-hoc-vien-khi-tu-van (2026-12-21)
 - [x] giáo viên tiếng anh freelance kiếm bao nhiêu → giao-vien-tieng-anh-freelance-kiem-bao-nhieu (2026-12-23)
-- [ ] cách dạy buổi học thử tiếng anh online
+- [x] cách dạy buổi học thử tiếng anh online → day-buoi-hoc-thu-tieng-anh-online (2026-12-24)
 - [ ] soạn giáo án tiếng anh giao tiếp 1 kèm 1
 - [ ] giáo viên tiếng anh làm nội dung facebook
 - [ ] phụ huynh hỏi giá xong không trả lời

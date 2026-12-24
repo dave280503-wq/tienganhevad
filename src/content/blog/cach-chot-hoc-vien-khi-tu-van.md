@@ -66,7 +66,7 @@ Vài lo lắng thường gặp và cách trả lời:
 - **"Đắt quá":** đừng giảm giá ngay. Nhắc lại gói gồm những gì, hoặc đề xuất gói ngắn hơn để thử.
 - **"Để hỏi ý chồng/vợ":** hỏi xem bạn có thể gửi một tóm tắt ngắn để họ dễ trao đổi không.
 
-Buổi học thử là bước chốt quan trọng nhất. Mình có hướng dẫn chuẩn bị chi tiết trong bài [làm gia sư tiếng Anh online cần gì](/blog/lam-gia-su-tieng-anh-online).
+Buổi học thử là bước chốt quan trọng nhất. Mình có hướng dẫn chuẩn bị chi tiết trong bài [làm gia sư tiếng Anh online cần gì](/blog/lam-gia-su-tieng-anh-online). Còn kịch bản từng phút cho buổi đó, bạn xem bài [cách dạy buổi học thử tiếng Anh online](/blog/day-buoi-hoc-thu-tieng-anh-online).
 
 ## Bước 5: Chốt bằng một bước tiếp theo cụ thể
 
