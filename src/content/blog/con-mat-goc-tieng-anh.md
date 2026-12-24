@@ -81,7 +81,7 @@ Ba mẹ tự kèm ở nhà được, nhưng nên cân nhắc tìm người kèm 
 - Sắp tới kỳ thi quan trọng và thời gian không còn nhiều.
 - Ba mẹ bận, không thể ngồi cùng con mỗi ngày.
 
-Học 1 kèm 1 có lợi thế là giáo viên thấy ngay con hổng chỗ nào và đi đúng tốc độ của con. Với những em đã quen bị bỏ lại phía sau trong lớp đông, cảm giác "có người kiên nhẫn với mình" thường là bước ngoặt.
+Học 1 kèm 1 có lợi thế là giáo viên thấy ngay con hổng chỗ nào và đi đúng tốc độ của con. Với những em đã quen bị bỏ lại phía sau trong lớp đông, cảm giác "có người kiên nhẫn với mình" thường là bước ngoặt. Nếu đang phân vân hình thức này, ba mẹ xem thêm bài [có nên cho con học tiếng Anh online 1 kèm 1](/blog/cho-con-hoc-tieng-anh-online-1-kem-1).
 
 ## Tóm lại
 

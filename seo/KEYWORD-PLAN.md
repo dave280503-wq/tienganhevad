@@ -7,7 +7,7 @@ File này do scheduled task "SEO – viết bài blog" đọc và cập nhật m
 - Được thêm từ khóa mới vào cuối nhóm phù hợp (tối đa 3 dòng mỗi lần chạy), không xoá dòng của người khác.
 - Không viết trùng ý với bài đã có (xem src/content/blog).
 
-Lượt tiếp theo: D
+Lượt tiếp theo: B
 
 ## Vòng xoay nhóm cho lượt SÁNG (lặp lại theo thứ tự)
 A → B → A → C → A → D → B → A → F → C → G → D → (quay lại A)
@@ -73,11 +73,12 @@ A → B → A → C → A → D → B → A → F → C → G → D → (quay l�
 ## D. Phụ huynh có con 6–18 tuổi (CTA: /quatang, /testdauvao, /lien-he)
 - [x] con mất gốc tiếng anh phải làm sao → con-mat-goc-tieng-anh (2026-12-04)
 - [x] cách giúp con học tiếng anh tại nhà → giup-con-hoc-tieng-anh-tai-nha (2026-12-16)
-- [ ] nên cho con học tiếng anh online 1 kèm 1 không
+- [x] nên cho con học tiếng anh online 1 kèm 1 không → cho-con-hoc-tieng-anh-online-1-kem-1 (2026-12-24)
 - [ ] lộ trình tiếng anh cho học sinh cấp 2
 - [ ] ôn thi tiếng anh vào lớp 10 cho con
 - [ ] con ngại nói tiếng anh phải làm sao
 - [ ] chọn gia sư tiếng anh cho con cần lưu ý gì
+- [ ] con học tiếng anh mãi không tiến bộ, ba mẹ nên làm gì
 
 ## E. Giáo viên / gia sư khởi nghiệp (CTA: /coaching-giao-vien)
 - [x] cách tìm học viên dạy tiếng anh online → tim-hoc-vien-day-tieng-anh-online (2026-12-05)
