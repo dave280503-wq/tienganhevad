@@ -72,7 +72,7 @@ Dấu ‿ cho biết chỗ cần nối. Đọc to vài lần cho đến khi th�
 
 1. **Chọn câu ngắn (2 phút):** lấy 3 đến 5 câu trong bảng ở trên, đánh dấu ‿ vào chỗ nối.
 2. **Đọc chậm rồi nhanh dần (3 phút):** đọc thật chậm, kéo âm cuối sang từ sau. Khi đã chắc, tăng tốc dần mà vẫn giữ chỗ nối.
-3. **Nghe và nhại lại (3 phút):** tìm một đoạn video ngắn có phụ đề, nghe một câu, dừng lại, nhại theo đúng nhịp. Cách này gọi là shadowing.
+3. **Nghe và nhại lại (3 phút):** tìm một đoạn video ngắn có phụ đề, nghe một câu, dừng lại, nhại theo đúng nhịp. Cách này gọi là shadowing, mình hướng dẫn kỹ trong bài [shadowing là gì và cách luyện nói](/blog/shadowing-la-gi).
 4. **Ghi âm so sánh (2 phút):** ghi âm giọng bạn, nghe lại cạnh bản gốc, xem chỗ nào bạn vẫn còn "ngắt".
 
 Nối âm đi cùng với nhấn và lên xuống giọng. Khi đã nối quen, bạn nên luyện tiếp phần [ngữ điệu tiếng Anh](/blog/ngu-dieu-tieng-anh) để câu nói vừa liền vừa có nhịp.

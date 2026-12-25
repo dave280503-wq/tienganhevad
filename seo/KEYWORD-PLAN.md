@@ -7,7 +7,7 @@ File này do scheduled task "SEO – viết bài blog" đọc và cập nhật m
 - Được thêm từ khóa mới vào cuối nhóm phù hợp (tối đa 3 dòng mỗi lần chạy), không xoá dòng của người khác.
 - Không viết trùng ý với bài đã có (xem src/content/blog).
 
-Lượt tiếp theo: B
+Lượt tiếp theo: A
 
 ## Vòng xoay nhóm cho lượt SÁNG (lặp lại theo thứ tự)
 A → B → A → C → A → D → B → A → F → C → G → D → (quay lại A)
@@ -46,7 +46,7 @@ A → B → A → C → A → D → B → A → F → C → G → D → (quay l�
 - [x] nối âm trong tiếng anh → noi-am-tieng-anh (2026-12-14)
 - [x] lỗi dịch word-by-word người việt hay mắc → loi-dich-word-by-word (2026-12-16)
 - [x] "I very like" sai ở đâu → i-very-like-sai-o-dau (2026-12-20)
-- [ ] shadowing là gì, cách luyện nói
+- [x] shadowing là gì, cách luyện nói → shadowing-la-gi (2026-12-25)
 - [ ] âm schwa /ə/ là gì, vì sao quan trọng
 - [ ] phân biệt âm /s/ và /ʃ/ (see – she)
 - [ ] phát âm âm /r/ và /l/ cho người việt
