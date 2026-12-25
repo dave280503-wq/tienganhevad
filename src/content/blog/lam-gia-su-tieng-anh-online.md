@@ -47,6 +47,8 @@ Nhiều gia sư mới chuẩn bị bài theo kiểu "hôm nay dạy gì thì tí
 - Một lộ trình 4 đến 8 tuần với mục tiêu đo được, ví dụ "tự giới thiệu 1 phút không cần nhìn giấy".
 - Một khung buổi học lặp lại: khởi động, học mới, luyện, sửa lỗi, giao bài.
 
+Cách chia một buổi 60 phút cụ thể, kèm mẫu giáo án 1 trang, mình viết trong bài [soạn giáo án tiếng Anh giao tiếp 1 kèm 1](/blog/soan-giao-an-tieng-anh-giao-tiep-1-kem-1).
+
 Phần tiếng Anh dùng trong lớp cũng nên chuẩn bị sẵn để nói tự nhiên:
 
 | ❌ Hay nói | ✅ Nên nói |

@@ -88,7 +88,7 @@ A → B → A → C → A → D → B → A → F → C → G → D → (quay l�
 - [x] cách chốt học viên khi tư vấn → cach-chot-hoc-vien-khi-tu-van (2026-12-21)
 - [x] giáo viên tiếng anh freelance kiếm bao nhiêu → giao-vien-tieng-anh-freelance-kiem-bao-nhieu (2026-12-23)
 - [x] cách dạy buổi học thử tiếng anh online → day-buoi-hoc-thu-tieng-anh-online (2026-12-24)
-- [ ] soạn giáo án tiếng anh giao tiếp 1 kèm 1
+- [x] soạn giáo án tiếng anh giao tiếp 1 kèm 1 → soan-giao-an-tieng-anh-giao-tiep-1-kem-1 (2026-12-25)
 - [ ] giáo viên tiếng anh làm nội dung facebook
 - [ ] phụ huynh hỏi giá xong không trả lời
 - [ ] cách viết bài đăng tìm học viên gia sư
