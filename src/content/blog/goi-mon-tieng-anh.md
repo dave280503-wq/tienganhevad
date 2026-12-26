@@ -116,4 +116,4 @@ Câu 23 hoàn toàn bình thường ở Mỹ. Khẩu phần thường lớn, man
 - Ở Mỹ nói **check** nhiều hơn *bill*, muốn tách hóa đơn thì hỏi **Can we split the check?**
 - Kết thúc bằng một câu cảm ơn, ví dụ **Everything was delicious!**
 
-Đọc thì dễ, nhưng ngồi trong quán, phục vụ nói nhanh mới là lúc cần phản xạ. Nếu bạn sắp đi du lịch, xem thêm bài [hỏi đường bằng tiếng Anh](/blog/hoi-duong-tieng-anh) để chuẩn bị luôn cho chuyến đi. [Nhận quà tặng tự học tiếng Anh miễn phí](/quatang/?src=blog-goi-mon-tieng-anh) để luyện nghe nói mỗi ngày, hoặc làm [bài test đầu vào free](/testdauvao/) để biết trình độ hiện tại và nên bắt đầu từ đâu.
+Đọc thì dễ, nhưng ngồi trong quán, phục vụ nói nhanh mới là lúc cần phản xạ. Nếu bạn sắp đi du lịch, xem thêm bài [hỏi đường bằng tiếng Anh](/blog/hoi-duong-tieng-anh) để chuẩn bị luôn cho chuyến đi. Ghé cửa hàng mua sắm thì có bài [hỏi giá bằng tiếng Anh khi đi mua sắm](/blog/hoi-gia-tieng-anh). [Nhận quà tặng tự học tiếng Anh miễn phí](/quatang/?src=blog-goi-mon-tieng-anh) để luyện nghe nói mỗi ngày, hoặc làm [bài test đầu vào free](/testdauvao/) để biết trình độ hiện tại và nên bắt đầu từ đâu.
