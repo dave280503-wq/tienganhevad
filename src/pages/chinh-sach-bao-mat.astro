@@ -1,0 +1,85 @@
+---
+// Chính sách bảo mật. Chỉ ghi những gì code đang làm; đổi form, Pixel hoặc nơi nhận dữ liệu thì sửa lại trang này:
+// Trang /testdauvao và /quatang nằm ngoài repo này (project Vercel riêng), nội dung ghi theo bản đang chạy 12/2026.
+// components/JoinDialog.astro, components/Checkout.astro, components/MetaPixel.astro, pages/coaching-giao-vien/dang-ky.astro.
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { ctaHref, ctaExternal } from '../lib';
+
+const h2 = 'text-2xl font-extrabold text-heading';
+const list = 'mt-4 grid list-disc gap-2 pl-5';
+const link = 'font-semibold text-glow underline underline-offset-4';
+---
+<Base title="Chính sách bảo mật" description="Web Evad English thu thập thông tin gì, gửi đi đâu và dùng để làm gì.">
+  <PageHero title="Chính sách bảo mật" lead="Web này thu thập thông tin gì, gửi đi đâu và dùng để làm gì." />
+  <div class="sheet theme-light">
+    <div class="wrap section">
+      <div class="grid max-w-3xl gap-10 text-lg leading-relaxed text-ink">
+        <p>Cập nhật: tháng 12/2026. Trang này áp dụng cho web tienganhevad.com, gồm cả trang Test đầu vào và trang Quà tặng.</p>
+
+        <section>
+          <h2 class={h2}>1. Form đăng ký Coaching</h2>
+          <p class="mt-4">Khi bạn bấm Đăng ký, web gửi <strong>tên</strong> và <strong>email</strong> bạn đã điền vào một bảng Google Sheet của Evad English, thông qua Google Apps Script. Duy dùng email này để liên hệ với bạn về Coaching và gửi thông tin quảng cáo của Evad English. Không muốn nhận quảng cáo nữa, bạn báo Duy qua Zalo hoặc email ở mục 9.</p>
+        </section>
+
+        <section>
+          <h2 class={h2}>2. Bài test đầu vào</h2>
+          <p class="mt-4">Khi bạn nộp bài, trang Test đầu vào gửi đi:</p>
+          <ul class={list}>
+            <li>họ tên, số Zalo, độ tuổi và ngày làm bài</li>
+            <li>đáp án và điểm phần trắc nghiệm</li>
+            <li>các file ghi âm giọng nói của bạn, trừ câu bạn bỏ qua</li>
+          </ul>
+          <p class="mt-4">Bài làm được lưu trên Supabase (dịch vụ lưu trữ dữ liệu) và gửi thêm một bản tới Google qua Google Apps Script. Trang chỉ dùng micro sau khi bạn cho phép trên trình duyệt.</p>
+          <p class="mt-4">Với học viên dưới 18 tuổi, Evad English nói trước với phụ huynh về bài test. Nếu bạn dưới 18 tuổi và tự mở trang này, bạn hỏi phụ huynh trước khi làm bài nhé.</p>
+        </section>
+
+        <section>
+          <h2 class={h2}>3. Form nhận quà tặng</h2>
+          <p class="mt-4">Khi bạn bấm nhận cẩm nang, trang Quà tặng gửi tên, số Zalo, mục đích học tiếng Anh bạn chọn và nguồn bạn đến (ví dụ bài blog hoặc trang web trước đó) về cho Evad English, để Duy nhắn Zalo cho bạn.</p>
+        </section>
+
+        <section>
+          <h2 class={h2}>4. Ô số Zalo và họ tên ở phần chuyển khoản</h2>
+          <p class="mt-4">Hai ô này chỉ để tạo sẵn nội dung chuyển khoản ngay trên máy của bạn. Web không gửi số Zalo và họ tên ở đây về cho Evad English. Khi bạn dán nội dung đó vào lệnh chuyển khoản, ngân hàng và người nhận sẽ thấy.</p>
+        </section>
+
+        <section>
+          <h2 class={h2}>5. Nhắn tin qua Zalo</h2>
+          <p class="mt-4">Các nút Zalo mở ứng dụng hoặc trang Zalo. Tin nhắn và ảnh chuyển khoản bạn gửi ở đó đi qua Zalo, không đi qua web này.</p>
+        </section>
+
+        <section>
+          <h2 class={h2}>6. Meta Pixel</h2>
+          <p class="mt-4">Web dùng Meta Pixel, công cụ đo lường quảng cáo của Meta (Facebook). Trang Test đầu vào và trang Quà tặng không gắn công cụ này. Ở các trang còn lại, công cụ báo cho Meta khi bạn:</p>
+          <ul class={list}>
+            <li>mở một trang trên web</li>
+            <li>bấm vào link Zalo</li>
+            <li>mở form đăng ký Coaching</li>
+            <li>gửi form đăng ký Coaching thành công</li>
+          </ul>
+          <p class="mt-4">Web không gửi họ tên, email hay số điện thoại của bạn vào Meta Pixel. Vì trình duyệt kết nối trực tiếp tới Meta, Meta có thể nhận địa chỉ IP, địa chỉ trang đang xem, thông tin trình duyệt và dùng cookie.</p>
+        </section>
+
+        <section>
+          <h2 class={h2}>7. Thông tin lưu trên trình duyệt của bạn</h2>
+          <ul class={list}>
+            <li>Tên và email ở form Coaching được giữ tạm trong tab đang mở, để điền sẵn tên ở trang thanh toán. Đóng tab là mất.</li>
+            <li>Thời điểm hết hạn của đồng hồ nhận quà ở trang thanh toán Coaching. Mục này nằm lại cho đến khi bạn xóa dữ liệu trình duyệt.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class={h2}>8. Máy chủ của web</h2>
+          <p class="mt-4">Web đặt trên máy chủ của Vercel. Khi bạn mở trang, Vercel nhận các thông tin kỹ thuật cần để tải trang, như địa chỉ IP và loại trình duyệt. Trang Test đầu vào và trang Quà tặng còn tải phông chữ từ Google, trang Test đầu vào tải thêm thư viện từ jsDelivr, nên hai bên này cũng nhận được các thông tin đó.</p>
+        </section>
+
+        <section>
+          <h2 class={h2}>9. Ai xem thông tin và cách liên hệ</h2>
+          <p class="mt-4">Người chịu trách nhiệm về thông tin bạn gửi qua web là Duy Nguyễn. Ở Evad English, chỉ Duy xem các thông tin này.</p>
+          <p class="mt-4">Bạn có câu hỏi hoặc muốn xóa thông tin đã gửi, <a href={ctaHref} target={ctaExternal ? '_blank' : undefined} rel={ctaExternal ? 'noopener' : undefined} class={link}>nhắn Zalo cho Duy</a> hoặc gửi email tới <a href="mailto:dave280503@gmail.com" class={`${link} break-words`}>dave280503@gmail.com</a>.</p>
+        </section>
+      </div>
+    </div>
+  </div>
+</Base>
