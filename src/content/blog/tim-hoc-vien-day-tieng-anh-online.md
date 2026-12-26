@@ -29,7 +29,7 @@ Ngách không làm bạn mất khách. Ngách giúp bạn được nhớ đến.
 
 ### 2. Hội nhóm Facebook đúng đối tượng
 
-Vào nhóm nơi học viên của bạn sinh hoạt: nhóm phụ huynh, nhóm dân văn phòng, nhóm người Việt ở nước ngoài. Đừng vào chỉ để đăng quảng cáo. Hãy trả lời câu hỏi, chia sẻ mẹo nhỏ. Khi người ta thấy bạn giúp được thật, họ sẽ tự nhắn tin.
+Vào nhóm nơi học viên của bạn sinh hoạt: nhóm phụ huynh, nhóm dân văn phòng, nhóm người Việt ở nước ngoài. Đừng vào chỉ để đăng quảng cáo. Hãy trả lời câu hỏi, chia sẻ mẹo nhỏ. Khi người ta thấy bạn giúp được thật, họ sẽ tự nhắn tin. Nên đăng gì và viết thế nào, bạn xem bài [giáo viên tiếng Anh làm nội dung Facebook](/blog/giao-vien-tieng-anh-lam-noi-dung-facebook).
 
 ### 3. TikTok, Reels, YouTube Shorts
 
