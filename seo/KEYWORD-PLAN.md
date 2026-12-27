@@ -93,7 +93,7 @@ A → B → A → C → A → D → B → A → F → C → G → D → (quay l�
 - [x] cách dạy buổi học thử tiếng anh online → day-buoi-hoc-thu-tieng-anh-online (2026-12-24)
 - [x] soạn giáo án tiếng anh giao tiếp 1 kèm 1 → soan-giao-an-tieng-anh-giao-tiep-1-kem-1 (2026-12-25)
 - [x] giáo viên tiếng anh làm nội dung facebook → giao-vien-tieng-anh-lam-noi-dung-facebook (2026-12-26)
-- [ ] phụ huynh hỏi giá xong không trả lời
+- [x] phụ huynh hỏi giá xong không trả lời → phu-huynh-hoi-gia-xong-khong-tra-loi (2026-12-27)
 - [ ] cách viết bài đăng tìm học viên gia sư
 - [ ] gia sư nên dạy online hay offline
 - [ ] cách giữ chân học viên học lâu dài

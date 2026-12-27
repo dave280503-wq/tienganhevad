@@ -78,7 +78,7 @@ Nếu họ vẫn chưa trả lời, hãy nhắn lại một lần sau 2 đến 3
 
 > Chào chị, cô gửi chị vài câu bé có thể luyện nói ở nhà trong tuần này. Nếu chị muốn giữ khung tối thứ 3 cho bé thì báo cô trước cuối tuần nha, vì cô sắp xếp lịch cho học viên mới.
 
-Nhắc một đến hai lần là đủ.
+Nhắc một đến hai lần là đủ. Nếu phụ huynh im lặng ngay sau khi nhận học phí, bạn xem lịch nhắn lại và mẫu tin cụ thể trong bài [phụ huynh hỏi giá xong không trả lời](/blog/phu-huynh-hoi-gia-xong-khong-tra-loi).
 
 ## Tóm lại
 
