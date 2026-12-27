@@ -7,7 +7,7 @@ File này do scheduled task "SEO – viết bài blog" đọc và cập nhật m
 - Được thêm từ khóa mới vào cuối nhóm phù hợp (tối đa 3 dòng mỗi lần chạy), không xoá dòng của người khác.
 - Không viết trùng ý với bài đã có (xem src/content/blog).
 
-Lượt tiếp theo: C
+Lượt tiếp theo: A
 
 ## Vòng xoay nhóm cho lượt SÁNG (lặp lại theo thứ tự)
 A → B → A → C → A → D → B → A → F → C → G → D → (quay lại A)
@@ -66,7 +66,7 @@ A → B → A → C → A → D → B → A → F → C → G → D → (quay l�
 - [x] cách nhắc deadline bằng tiếng anh lịch sự → nhac-deadline-tieng-anh (2026-12-15)
 - [x] tiếng anh cho nhân viên sales → tieng-anh-cho-nhan-vien-sales (2026-12-18)
 - [x] small talk với sếp nước ngoài → small-talk-voi-sep-nuoc-ngoai (2026-12-22)
-- [ ] gọi điện thoại công việc bằng tiếng anh
+- [x] gọi điện thoại công việc bằng tiếng anh → goi-dien-thoai-cong-viec-tieng-anh (2026-12-27)
 - [ ] xin tăng lương bằng tiếng anh
 - [ ] mở đầu bài thuyết trình bằng tiếng anh
 - [ ] đàm phán giá bằng tiếng anh

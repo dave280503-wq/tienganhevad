@@ -98,4 +98,6 @@ Hai lỗi ngữ pháp hay gặp: thêm **about** sau *discuss* (đúng là *disc
 - Tránh câu quá thẳng như *What do you want?*, *Wait.*, *You are wrong.*
 - Kết thúc bằng **Is there anything else I can help you with?** và email tóm tắt.
 
+Nếu phần lớn việc với khách diễn ra qua điện thoại, xem thêm [30 câu gọi điện thoại công việc bằng tiếng Anh](/blog/goi-dien-thoai-cong-viec-tieng-anh).
+
 Nếu công việc của bạn cần nói chuyện với khách nước ngoài mỗi ngày, [khóa tiếng Anh cho công việc](/khoa-hoc/cong-viec) của Evad English học 1 kèm 1, luyện đúng tình huống trong ngành của bạn. Chưa biết trình độ mình đang ở đâu? Làm [bài test đầu vào miễn phí](/testdauvao/) trước, hoặc [nhận quà tặng tự học](/quatang/?src=blog-tieng-anh-giao-tiep-voi-khach-hang) để bắt đầu luyện ngay hôm nay.
