@@ -39,6 +39,8 @@ A → B → A → C → A → D → B → A → F → C → G → D → (quay l�
 - [ ] nói "tôi đang bận" bằng tiếng anh lịch sự
 - [ ] hỏi "bạn có rảnh không" bằng tiếng anh khi rủ đi chơi
 - [ ] chúc mừng năm mới tiếng anh ngoài happy new year
+- [ ] "tôi không nghĩ vậy" tiếng anh: phản đối nhẹ nhàng ngoài I don't think so
+- [ ] "làm ơn" tiếng anh là gì: please và cách nhờ vả lịch sự
 
 ## B. Lỗi người Việt hay mắc & phát âm (CTA: /quatang)
 - [x] ngữ điệu tiếng anh → ngu-dieu-tieng-anh (2026-12-01)

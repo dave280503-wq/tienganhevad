@@ -1,7 +1,8 @@
 ---
-title: "Khen ai đó bằng tiếng Anh: 20 câu tự nhiên hơn \"Good job\""
-description: "Cách khen ai đó bằng tiếng Anh tự nhiên: khen ngoại hình, công việc, ý tưởng, món ăn. 20 câu mẫu, bảng lỗi hay gặp, hội thoại mẫu và cách đáp khi được khen."
+title: "Lời khen tiếng Anh: 20 câu khen tự nhiên hơn \"Great job\""
+description: "Lời khen tiếng Anh tự nhiên hơn \"Great job\": 20 câu khen ngoại hình, công việc, ý tưởng, giọng hát. Kèm bảng lỗi hay gặp và cách đáp lại khi được khen."
 date: 2026-12-10
+updated: 2026-12-27
 keyword: "khen ai đó bằng tiếng anh"
 tags: ["Câu này tiếng Anh nói sao?"]
 ---
@@ -121,6 +122,20 @@ Người Việt hay khiêm tốn: được khen thì xua tay *"No, no, I'm not g
 > A: Really? You have to teach me.
 
 Muốn đổi cách cảm ơn cho đỡ lặp, bạn xem thêm bài [cảm ơn bằng tiếng Anh thay cho "Thank you"](/blog/cam-on-tieng-anh).
+
+## Câu hỏi thường gặp về lời khen tiếng Anh
+
+**"Khen" trong tiếng Anh là gì?**
+Động từ "khen" là **compliment** (đọc /ˈkɑːmplɪment/), danh từ "lời khen" cũng là **compliment**. Ví dụ: *"She complimented my dress."* (Cô ấy khen váy của mình.) hoặc *"Thanks for the compliment!"* (Cảm ơn lời khen nhé!). Khen ai đó vì một việc họ làm tốt thì còn dùng **praise**, nhưng từ này nghe trang trọng hơn.
+
+**"Great job" nghĩa là gì, khác gì "Good job"?**
+Cả hai đều nghĩa là "Làm tốt lắm". *Great job* mạnh hơn *Good job* một chút. Cả hai đều hơi chung chung, nên thêm một chi tiết sẽ nghe chân thành hơn: *"Great job on the report. It was really clear."*
+
+**Khen hát hay bằng tiếng Anh nói sao?**
+Nói *"You have a beautiful voice!"* (Bạn có giọng hát hay quá!) hoặc *"You sing so well!"* Thân mật, hào hứng hơn thì *"You killed it up there!"* sau khi ai đó vừa hát xong. Tránh nói *"You sing very good"*, câu đúng là **You sing very well**.
+
+**Khen con, khen học trò bằng tiếng Anh thế nào?**
+Khen nỗ lực thay vì khen "giỏi": *"I can see you worked really hard on this."*, *"I'm proud of you."*, *"You're getting better every day."* Cách khen này giúp trẻ muốn cố gắng tiếp.
 
 ## Tóm lại
 

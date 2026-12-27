@@ -1,7 +1,8 @@
 ---
-title: "Nói \"tôi không hiểu\" bằng tiếng Anh lịch sự: 15 câu tự nhiên"
-description: "Nói \"tôi không hiểu\" bằng tiếng Anh lịch sự thế nào cho khỏi cộc? 15 câu xin nhắc lại, nói chậm, giải thích lại, kèm bảng lỗi hay gặp và hội thoại mẫu."
+title: "Tôi không hiểu tiếng Anh nói sao? 15 câu lịch sự, tự nhiên"
+description: "\"Tôi không hiểu\" tiếng Anh nói sao cho lịch sự? 15 câu thay \"I don't understand\": xin nhắc lại, nói chậm, giải thích lại, kèm bảng lỗi và hội thoại mẫu."
 date: 2026-12-21
+updated: 2026-12-27
 keyword: "nói tôi không hiểu bằng tiếng anh lịch sự"
 tags: ["Câu này tiếng Anh nói sao?"]
 ---
@@ -87,6 +88,20 @@ Tình huống: Minh gọi đến phòng khám để đổi lịch hẹn, nhân v
 > B: **Great, I'll take that one. Thank you so much.**
 
 Để ý cách Minh không nói *"I don't understand"* lần nào, mà mỗi lần đều nói rõ mình cần gì: nói lại, nói chậm, hay xác nhận con số. Cuộc gọi vì vậy vẫn trôi chảy và lịch sự.
+
+## Câu hỏi thường gặp về "tôi không hiểu" tiếng Anh
+
+**"Xin lỗi, tôi không hiểu" tiếng Anh là gì?**
+Câu đơn giản nhất là *"Sorry, I don't understand."* Nếu muốn người kia biết bạn còn đang học tiếng Anh, nói thêm: *"Sorry, my English isn't very good. Could you say that more slowly?"* Người nghe sẽ tự điều chỉnh tốc độ cho bạn.
+
+**"Tôi không hiểu bạn nói gì" tiếng Anh nói sao?**
+Nói *"Sorry, I'm not sure what you mean."* nghe mềm hơn *"I don't understand what you're saying."* Câu sau vẫn đúng, nhưng nói thẳng như vậy có thể nghe như bạn trách người kia nói khó hiểu.
+
+**"Tôi chưa hiểu lắm" khác gì "tôi không hiểu"?**
+"Chưa hiểu lắm" là hiểu được một phần, bạn có thể nói *"I don't quite get it."* hoặc *"I'm still a little confused."* Chữ **quite** và **a little** làm câu nhẹ hơn, cho người kia biết bạn chỉ cần giải thích thêm một chút.
+
+**Hiểu rồi thì đáp sao?**
+Thân mật: *"Got it!"* hoặc *"Oh, I see."* Lịch sự, trong công việc: *"That makes sense. Thank you."* Đáp lại như vậy để người kia biết họ có thể nói tiếp.
 
 ## Tóm lại
 
