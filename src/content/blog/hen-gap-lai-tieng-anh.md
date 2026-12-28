@@ -120,5 +120,6 @@ Người Mỹ ít nói *"Goodbye, see you again"* liền một mạch. Nghe tự
 - Công việc: **Talk to you soon, I look forward to seeing you**.
 - **Goodbye** nghe trang trọng, ít dùng hằng ngày. **See you again** hợp khi chưa biết lúc nào gặp lại.
 - Đáp lại hầu hết lời chào: **You too!**
+- Lâu ngày gặp lại thì hỏi thăm sao? Xem bài [dạo này thế nào tiếng Anh nói sao](/blog/dao-nay-the-nao-tieng-anh).
 
 Đọc thì dễ, nhưng tới lúc chia tay thật lại chỉ nhớ mỗi *"Bye"*? Đó là lúc bạn cần luyện phản xạ. [Nhận quà tặng tự học tiếng Anh miễn phí](/quatang/?src=blog-hen-gap-lai-tieng-anh) để luyện thêm mỗi ngày, hoặc làm [bài test đầu vào free](/testdauvao/) để biết mình đang ở trình độ nào và nên bắt đầu từ đâu.
