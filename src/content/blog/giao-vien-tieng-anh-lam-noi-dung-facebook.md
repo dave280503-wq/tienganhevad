@@ -32,7 +32,7 @@ Cách dễ nhất: bắt đầu từ trang cá nhân, để chế độ công kh
 
 **4. Góc nhìn của người dạy.** Chia sẻ cách bạn nghĩ về việc học: vì sao học mãi vẫn không nói được, nên học ngữ pháp hay luyện nói trước. Dạng bài này giúp người đọc hiểu phong cách dạy của bạn.
 
-**5. Bài mời học.** Nói rõ bạn dạy ai, học thế nào, có buổi học thử không. Dạng này chỉ nên chiếm khoảng một phần năm số bài. Khi 4 dạng kia đã tạo được lòng tin, bài mời học mới có người phản hồi.
+**5. Bài mời học.** Nói rõ bạn dạy ai, học thế nào, có buổi học thử không. Dạng này chỉ nên chiếm khoảng một phần năm số bài. Khi 4 dạng kia đã tạo được lòng tin, bài mời học mới có người phản hồi. Muốn viết bài mời học cho có người nhắn, bạn xem thêm [cách viết bài đăng tìm học viên gia sư](/blog/viet-bai-dang-tim-hoc-vien-gia-su).
 
 ## Mẫu bài "sửa lỗi" dùng được ngay
 
