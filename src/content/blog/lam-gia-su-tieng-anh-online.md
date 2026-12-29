@@ -12,7 +12,7 @@ Bạn muốn dạy kèm tiếng Anh qua mạng nhưng chưa biết bắt đầu 
 
 Bạn không cần nói như người bản xứ mới đi dạy. Bạn cần giỏi hơn học viên của mình một khoảng rõ ràng và giải thích được vì sao đúng, vì sao sai. Một chứng chỉ như IELTS, TOEIC hay TESOL giúp phụ huynh và học viên yên tâm hơn, nhưng thứ giữ chân họ vẫn là cách bạn dạy.
 
-Hãy chọn một mảng bạn mạnh nhất để bắt đầu: kèm học sinh cấp 2, luyện nói cho người đi làm, sửa phát âm. Dạy một mảng chắc tay dễ có kết quả hơn nhận dạy mọi thứ.
+Hãy chọn một mảng bạn mạnh nhất để bắt đầu: kèm học sinh cấp 2, luyện nói cho người đi làm, sửa phát âm. Dạy một mảng chắc tay dễ có kết quả hơn nhận dạy mọi thứ. Nếu bạn còn phân vân giữa dạy qua mạng và dạy tại nhà, bài [gia sư nên dạy online hay offline](/blog/gia-su-day-online-hay-offline) so sánh 6 tiêu chí để bạn chọn.
 
 ## 2. Thiết bị: đầu tư vào âm thanh trước
 
