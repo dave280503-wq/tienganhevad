@@ -90,6 +90,7 @@ Học 1 kèm 1 có lợi thế là giáo viên thấy ngay con hổng chỗ nào
 - Tập trung vào phần nền: từ vựng thông dụng, các thì cơ bản, cách đặt câu.
 - Học 20 đến 30 phút mỗi ngày, có nghe và có nói.
 - Khen cụ thể, tránh so sánh, để con hết sợ môn Anh trước đã.
+- Lấy lại nền xong, ba mẹ xem tiếp [lộ trình tiếng Anh cho học sinh cấp 2](/blog/lo-trinh-tieng-anh-cho-hoc-sinh-cap-2) để biết con cần đạt gì ở từng lớp.
 
 ## Ba mẹ muốn biết con đang hổng ở đâu?
 
