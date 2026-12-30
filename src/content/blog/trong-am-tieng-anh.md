@@ -89,7 +89,7 @@ Mấy năm làm việc ở Mỹ, mình để ý người Việt bị hỏi lại
 3. **Cặp danh từ, động từ (2 phút):** đọc liên tục *PRE-sent / pre-SENT, REC-ord / re-CORD* cho đến khi miệng tự đổi.
 4. **Ghi âm câu (3 phút):** đọc lại hội thoại mẫu, ghi âm, nghe lại xem bạn có nhấn đúng chỗ không.
 
-Trọng âm từ chỉ là bước đầu. Khi đã quen, bạn chuyển sang nhấn từ quan trọng trong câu và lên xuống giọng, mình có viết trong bài [5 quy tắc ngữ điệu tiếng Anh](/blog/ngu-dieu-tieng-anh). Nếu bạn nhấn đúng mà vẫn bị hỏi lại, thử kiểm tra thêm phần [âm cuối người Việt hay bỏ](/blog/loi-phat-am-am-cuoi).
+Trọng âm từ chỉ là bước đầu. Khi đã quen, bạn chuyển sang nhấn từ quan trọng trong câu và lên xuống giọng, mình có viết trong bài [5 quy tắc ngữ điệu tiếng Anh](/blog/ngu-dieu-tieng-anh). Nếu bạn nhấn đúng mà vẫn bị hỏi lại, thử kiểm tra thêm phần [âm cuối người Việt hay bỏ](/blog/loi-phat-am-am-cuoi). Còn các âm tiết không được nhấn thường bị đọc nhẹ thành âm "ơ" ngắn, xem bài [âm schwa /ə/ là gì](/blog/am-schwa-la-gi).
 
 ## Tóm lại
 
