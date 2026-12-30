@@ -108,6 +108,8 @@ Tin nhắn này chỉ mất 3 phút nhưng giúp học viên nhớ bài và th�
 - Dùng mẫu giáo án 1 trang, ghi lỗi để làm nội dung buổi sau.
 - Gửi tóm tắt và bài về nhà ngắn ngay trong ngày.
 
+Xem thêm: [cách giữ chân học viên học lâu dài](/blog/giu-chan-hoc-vien-hoc-lau-dai) để học viên ở lại qua nhiều khóa.
+
 ## Muốn có bộ giáo án riêng cho ngách bạn dạy?
 
 Khung trên dùng được cho hầu hết học viên giao tiếp, nhưng mỗi ngách như người đi làm, học sinh hay người sắp đi nước ngoài sẽ cần chủ đề và lộ trình khác nhau. Trong chương trình [coaching cho giáo viên tiếng Anh](/coaching-giao-vien), mình cùng bạn xây lộ trình và bộ giáo án theo đúng đối tượng bạn dạy, để bạn soạn bài nhanh hơn và học viên thấy rõ tiến bộ sau từng tuần.
