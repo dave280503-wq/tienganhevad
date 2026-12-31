@@ -14,7 +14,7 @@ export async function getStaticPaths() {
     { path: 'blog', title: 'Blog học tiếng Anh giao tiếp', label: 'Blog' },
     { path: 'khoa-hoc', title: 'Khóa học tiếng Anh giao tiếp online 1-1', label: 'Khóa học' },
     { path: 'coaching-giao-vien', title: `${coaching.headline} ${coaching.headlineAccent}`, label: coaching.title },
-    { path: 'grow', title: '4 bộ tài liệu giúp gia sư tìm và giữ học viên', label: 'Quà cho gia sư' },
+    { path: 'grow', title: 'Tặng bạn các “bí kíp” kinh doanh ngoại ngữ', label: 'Quà cho gia sư' },
     // Hai trang này nằm ở project Vercel riêng nhưng dùng chung ảnh từ đây
     { path: 'quatang', title: 'Cẩm nang cải thiện ngữ điệu tiếng Anh cho người Việt', label: 'Quà tặng miễn phí' },
     { path: 'testdauvao', title: 'Test trình độ nói tiếng Anh online', label: 'Miễn phí' },

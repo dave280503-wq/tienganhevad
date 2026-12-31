@@ -5,16 +5,17 @@ import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import { gifts } from '../../grow/qua';
 const input = 'mt-1.5 block min-h-13 w-full rounded-2xl border-2 border-sky/60 bg-mist px-4 text-base font-semibold text-heading placeholder:font-normal placeholder:text-ink/60 focus:border-azure focus:outline-none';
+const heading = 'Tặng bạn các “bí kíp” kinh doanh ngoại ngữ';
 const formats = ['Online 1 kèm 1', 'Online nhóm', 'Offline 1 kèm 1', 'Offline nhóm', 'Chưa bắt đầu dạy'];
 ---
-<Base title="Quà cho gia sư" description="4 bộ tài liệu cho gia sư: viết bài quảng cáo khoá học, prompt tạo video, kịch bản chốt sale bằng tin nhắn, buổi Trial Coaching 1:1 miễn phí." image="/og/grow.jpg">
+<Base title="Tặng bạn các “bí kíp” kinh doanh ngoại ngữ" description="4 món quà cho gia sư: viết bài quảng cáo khoá học, prompt tạo video, kịch bản chốt sale bằng tin nhắn, buổi Trial Coaching 1:1 miễn phí." image="/og/grow.jpg">
   <header class="page-hero">
     <div class="mx-auto max-w-2xl px-5 pb-20 pt-24 text-center sm:pt-28">
       <div class="mb-5 flex justify-center -space-x-3" aria-hidden="true">
         {gifts.map((g, i) => <Image src={g.img} alt="" width={176} height={176} fit="cover" loading="eager" class="size-16 rounded-2xl object-cover ring-4 ring-white sm:size-22" style={`transform:rotate(${[-6, 4, -3, 6][i]}deg)`} />)}
       </div>
-      <h1 class="text-balance text-[2rem] font-extrabold leading-tight sm:text-5xl" data-grow-h>Quà cho gia sư</h1>
-      <p class="mx-auto mt-3 max-w-md text-lg text-ink" data-grow-p>Điền 4 ô dưới đây, rồi chọn món quà bạn cần.</p>
+      <h1 class="text-balance text-[2rem] font-extrabold leading-tight sm:text-5xl" data-grow-h data-first={heading}>{heading}</h1>
+      <p class="mx-auto mt-3 max-w-md text-lg text-ink" data-grow-p>Điền thông tin dưới đây, rồi chọn món quà bạn cần.</p>
     </div>
   </header>
   <div class="sheet theme-light">
@@ -26,8 +27,8 @@ const formats = ['Online 1 kèm 1', 'Online nhóm', 'Offline 1 kèm 1', 'Offline
         <label class="mt-5 block text-sm font-bold text-heading">Email
           <input name="email" type="email" required maxlength="120" autocomplete="email" inputmode="email" placeholder="ban@gmail.com" class={input} />
         </label>
-        <label class="mt-5 block text-sm font-bold text-heading">Môn đang dạy
-          <input name="subject" type="text" required maxlength="120" placeholder="Ví dụ: tiếng Anh cho bé, IELTS" class={input} />
+        <label class="mt-5 block text-sm font-bold text-heading">Môn đang dạy <span class="font-normal">(không bắt buộc)</span>
+          <input name="subject" type="text" maxlength="120" placeholder="Ví dụ: tiếng Anh cho bé, IELTS" class={input} />
         </label>
         <fieldset class="mt-5">
           <legend class="text-sm font-bold text-heading">Hình thức dạy <span class="font-normal">(chọn được nhiều)</span></legend>
@@ -81,8 +82,9 @@ const formats = ['Online 1 kèm 1', 'Online nhóm', 'Offline 1 kèm 1', 'Offline
   function show(step: 'form' | 'pick') {
     $('[data-grow-form]')!.hidden = step !== 'form';
     $('[data-grow-pick]')!.hidden = step !== 'pick';
-    $('[data-grow-h]')!.textContent = step === 'pick' && lead ? `Chào ${lead.name}, chọn quà nhé` : 'Quà cho gia sư';
-    $('[data-grow-p]')!.textContent = step === 'pick' ? 'Bấm vào món bạn cần, quà mở ra ngay.' : 'Điền 4 ô dưới đây, rồi chọn món quà bạn cần.';
+    const h = $('[data-grow-h]')!;
+    h.textContent = step === 'pick' && lead ? `Chào ${lead.name}, chọn quà nhé` : h.dataset.first!;
+    $('[data-grow-p]')!.textContent = step === 'pick' ? 'Bấm vào món bạn cần, quà mở ra ngay.' : 'Điền thông tin dưới đây, rồi chọn món quà bạn cần.';
   }
 
   document.addEventListener('astro:page-load', () => {
@@ -102,9 +104,7 @@ const formats = ['Online 1 kèm 1', 'Online nhóm', 'Offline 1 kèm 1', 'Offline
     e.preventDefault();
     const d = new FormData(form);
     const get = (k: string) => String(d.get(k) ?? '').trim();
-    for (const k of ['name', 'subject']) if (!get(k)) {
-      const f = form.elements.namedItem(k) as HTMLInputElement; f.value = ''; f.reportValidity(); return;
-    }
+    if (!get('name')) { const f = form.elements.namedItem('name') as HTMLInputElement; f.value = ''; f.reportValidity(); return; }
     const format = d.getAll('format').map(String);
     $('[data-grow-err]')!.hidden = format.length > 0;
     if (!format.length) { form.querySelector<HTMLInputElement>('[name=format]')!.focus(); return; }
