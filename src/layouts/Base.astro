@@ -81,6 +81,11 @@ const jsonLd = Astro.url.pathname === '/' ? [organization, website, ...schema] :
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {jsonLd.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
     <MetaPixel />
+    <script is:inline>
+      (function(){var f=window.fetch;var show=function(){var b=document.getElementById('dbg')||document.body.appendChild(Object.assign(document.createElement('pre'),{id:'dbg'}));b.textContent='NHATKY '+(sessionStorage.getItem('dbg')||'');};
+      window.fetch=function(u){sessionStorage.setItem('dbg',(sessionStorage.getItem('dbg')||'')+' | '+String(u&&u.url||u));return f.apply(this,arguments)};
+      document.addEventListener('astro:page-load',show);})();
+    </script>
     <ClientRouter />
   </head>
   <body class:list={[!isGrow && 'pb-24 md:pb-0']}>
