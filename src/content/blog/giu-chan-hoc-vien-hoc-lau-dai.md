@@ -73,7 +73,7 @@ Dấu hiệu sắp nghỉ thường xuất hiện trước: đi học trễ, kh�
 
 > "Dạo này mình thấy em hơi mệt. Có phần nào trong buổi học em thấy chưa hợp không? Mình đổi cách học một chút cho đỡ nhàm nhé."
 
-Sau đó đổi chất liệu: đóng vai tình huống thật trong công việc của họ, chữa một email họ sắp gửi, luyện trước cho một buổi phỏng vấn. Khi bài học dính vào việc họ đang làm, họ sẽ thấy khó bỏ.
+Sau đó đổi chất liệu: đóng vai tình huống thật trong công việc của họ, chữa một email họ sắp gửi, luyện trước cho một buổi phỏng vấn. Khi bài học dính vào việc họ đang làm, họ sẽ thấy khó bỏ. Nếu học viên đã nhắn xin nghỉ, bạn có thể xem [5 bước xử lý khi học viên nghỉ học giữa chừng](/blog/hoc-vien-nghi-hoc-giua-chung).
 
 ## 6. Đề xuất chặng tiếp theo trước khi hết khóa
 

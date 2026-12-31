@@ -101,7 +101,7 @@ A → B → A → C → A → D → B → A → F → C → G → D → (quay l�
 - [x] cách viết bài đăng tìm học viên gia sư → viet-bai-dang-tim-hoc-vien-gia-su (2026-12-28)
 - [x] gia sư nên dạy online hay offline → gia-su-day-online-hay-offline (2026-12-29)
 - [x] cách giữ chân học viên học lâu dài → giu-chan-hoc-vien-hoc-lau-dai (2026-12-30)
-- [ ] học viên nghỉ học giữa chừng phải làm sao
+- [x] học viên nghỉ học giữa chừng phải làm sao → hoc-vien-nghi-hoc-giua-chung (2026-12-31)
 - [ ] gia sư có nên thu học phí trước không
 - [ ] cách xin feedback và review từ học viên
 - [ ] gia sư mới chưa có kinh nghiệm bắt đầu từ đâu
