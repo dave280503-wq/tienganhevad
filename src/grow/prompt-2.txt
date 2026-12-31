@@ -1,0 +1,24 @@
+Mình duyệt kịch bản trên. Giờ dựng nó thành hoạt hình chạy trong trình duyệt, để mình quay màn hình thành video.
+
+KỸ THUẬT
+- Một file HTML duy nhất, đủ HTML, CSS và JavaScript. Không tải ảnh, font hay thư viện từ ngoài.
+- Khung dọc 1080x1920, giữ đúng tỉ lệ, tự co cho vừa màn hình máy tính và điện thoại, không có thanh cuộn.
+- Đầu phần JavaScript có mảng GIAY = [7, 7, 8, 7] là số giây của 4 cảnh, để mình sửa cho khớp giọng đọc.
+- Mở file lên thấy nút "Bấm để chạy". Bấm vào thì đếm 3, 2, 1 rồi chạy 4 cảnh. Khi chạy không hiện nút nào. Hết cảnh 4 thì chuyển sang khung cuối riêng và đứng yên ở đó. Bấm vào màn hình thì đếm lại và chạy từ đầu.
+
+HÌNH VẼ
+- Vẽ bằng SVG, kiểu tranh màu nước: nền giấy kem, mảng màu nhạt hơi loang, nét mực nâu mảnh. Không dùng emoji.
+- Nhân vật chính giống nhau ở mọi cảnh, đúng mô tả ở phần B: có đầu, tóc, mắt, miệng, thân áo, hai tay. Vẽ to, thấy từ ngực trở lên, chiếm khoảng nửa khung hình.
+- Mỗi cảnh có một bối cảnh khác nhau và 1-2 đồ vật đúng nội dung (điện thoại, laptop, bàn học, khung chat...).
+- Bàn tay vẽ xoè hoặc nắm tự nhiên, không giơ một ngón.
+
+CHUYỂN ĐỘNG
+- Nhân vật chớp mắt, thở nhẹ, miệng cử động khi có lời thoại. Mỗi cảnh có thêm chuyển động đã ghi trong bảng.
+- Chuyển cảnh mềm trong khoảng nửa giây.
+
+CHỮ
+- Chữ to của từng cảnh ở phía trên, hiện trọn một lần. Phụ đề lời thoại ở phía dưới, hiện theo từng cụm. Font có dấu tiếng Việt, chữ đậm, dễ đọc trên điện thoại, không đè lên mặt nhân vật.
+- Chừa trống 220px trên cùng, 380px dưới cùng và 140px bên phải, vì TikTok che các chỗ đó.
+- Khung cuối ghi lại lời mời và tên mình.
+
+Trả về toàn bộ file, không rút gọn, không để chỗ nào ghi "phần còn lại tương tự".

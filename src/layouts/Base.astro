@@ -20,8 +20,10 @@ interface Props {
   suffix?: boolean;
   // Ảnh khi chia sẻ link, tạo ở src/pages/og
   image?: string;
+  // true: không cho Google đưa trang này vào kết quả tìm kiếm
+  noindex?: boolean;
 }
-const { title, description = site.description, schema = [], suffix = true, image = '/og/default.jpg' } = Astro.props;
+const { title, description = site.description, schema = [], suffix = true, image = '/og/default.jpg', noindex = false } = Astro.props;
 const fullTitle = title === site.name ? `${site.name} | ${site.tagline}` : suffix ? `${title} | ${site.name}` : title;
 const ogUrl = new URL(image, Astro.site).href;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -46,6 +48,8 @@ const website = {
 };
 // Trang Coaching dành cho giáo viên: ẩn nút Duy AI (công cụ cho học viên), tránh đè lên nút đăng ký
 const isCoaching = Astro.url.pathname.startsWith('/coaching-giao-vien');
+// Trang nhận quà cho gia sư (/grow): ẩn thêm các nút Zalo dành cho học viên
+const isGrow = /^\/grow(\/|$)/.test(Astro.url.pathname);
 const jsonLd = Astro.url.pathname === '/' ? [organization, website, ...schema] : [organization, ...schema];
 ---
 <!doctype html>
@@ -56,6 +60,7 @@ const jsonLd = Astro.url.pathname === '/' ? [organization, website, ...schema] :
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#091a3d" />
+    {noindex && <meta name="robots" content="noindex" />}
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
@@ -78,17 +83,17 @@ const jsonLd = Astro.url.pathname === '/' ? [organization, website, ...schema] :
     <MetaPixel />
     <ClientRouter />
   </head>
-  <body class="pb-24 md:pb-0">
+  <body class:list={[!isGrow && 'pb-24 md:pb-0']}>
     <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1527408923789223&ev=PageView&noscript=1" /></noscript>
     <a href="#main" class="sr-only fixed left-4 top-4 z-[60] rounded-full bg-gold px-5 py-3 font-bold text-deep focus:not-sr-only">Bỏ qua điều hướng</a>
     <div id="progress" class="fixed left-0 top-0 z-50 h-[3px] w-full bg-gradient-to-r from-glow to-gold" aria-hidden="true"></div>
-    <TopBar />
+    {!isGrow && <TopBar />}
     <Header />
     <main id="main"><slot /></main>
     <Footer />
-    <StickyCta />
-    <ZaloFab />
-    {!isCoaching && <DuyAIFab />}
+    {!isGrow && <StickyCta />}
+    {!isGrow && <ZaloFab />}
+    {!isCoaching && !isGrow && <DuyAIFab />}
     <div id="cursor" aria-hidden="true"></div>
     <!-- Xem ảnh phóng to: mọi phần tử có data-zoom đều mở hộp này -->
     <dialog id="lightbox" class="m-auto max-h-[92vh] max-w-[94vw] overflow-auto rounded-3xl bg-surface p-0 text-ink shadow-lift">

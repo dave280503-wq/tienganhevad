@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bé nhát học online được không - Cô Lan</title>
+<style>
+  /* --u là 1 đơn vị của khung 1080x1920, tự co theo màn hình */
+  :root { --u: calc(min(100vw, 100vh * 0.5625) / 1080); }
+  @supports (height: 100dvh) {
+    :root { --u: calc(min(100vw, 100dvh * 0.5625) / 1080); }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #2c211a; }
+  body {
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Segoe UI", "Helvetica Neue", Roboto, "Noto Sans", Arial, sans-serif;
+    color: #4a2e1d;
+    -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #khung {
+    position: relative; flex: none; overflow: hidden;
+    width: calc(1080 * var(--u)); height: calc(1920 * var(--u));
+    background: #fbf3e1;
+  }
+  #khung.dang-chay { cursor: none; }
+  #khung.xong { cursor: pointer; }
+  .canh { position: absolute; inset: 0; visibility: hidden; opacity: 0; will-change: opacity; }
+  .canh svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+  .nen { will-change: transform; }
+  .hat { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
+  .hat svg { width: 100%; height: 100%; display: block; }
+
+  /* Chữ to: nằm dưới vùng chừa 220px, cách mép phải hơn 140px */
+  .tua {
+    position: absolute;
+    left: calc(50 * var(--u)); top: calc(236 * var(--u)); width: calc(880 * var(--u));
+    text-align: center; font-weight: 800;
+    font-size: calc(84 * var(--u)); line-height: 1.16; letter-spacing: -0.01em;
+    color: #4a2e1d;
+    text-shadow:
+      0 0 calc(10 * var(--u)) #fff8e8, 0 0 calc(10 * var(--u)) #fff8e8,
+      0 0 calc(18 * var(--u)) #fff8e8, 0 0 calc(18 * var(--u)) #fff8e8,
+      0 0 calc(26 * var(--u)) #fff8e8;
+  }
+  .tua span { display: inline-block; opacity: 0; white-space: nowrap; }
+  .tua span.nhan { color: #1f6546; }
+
+  /* Phụ đề: mép dưới dừng ở 1530, trên vùng chừa 380px */
+  .phude {
+    position: absolute;
+    left: calc(50 * var(--u)); width: calc(880 * var(--u)); bottom: calc(392 * var(--u));
+    display: flex; justify-content: center;
+  }
+  .phude div {
+    background: rgba(255, 250, 238, 0.95);
+    border: calc(4 * var(--u)) solid #5b3a26;
+    border-radius: calc(38 * var(--u)) calc(30 * var(--u)) calc(42 * var(--u)) calc(28 * var(--u));
+    padding: calc(18 * var(--u)) calc(34 * var(--u)) calc(22 * var(--u));
+    font-size: calc(56 * var(--u)); line-height: 1.24; font-weight: 800; text-align: center;
+    opacity: 0;
+  }
+  .the-cuoi {
+    position: absolute; opacity: 0;
+    left: calc(50 * var(--u)); width: calc(880 * var(--u)); bottom: calc(390 * var(--u));
+    background: #fffaee; border: calc(5 * var(--u)) solid #1f6546;
+    border-radius: calc(42 * var(--u)) calc(32 * var(--u)) calc(46 * var(--u)) calc(30 * var(--u));
+    padding: calc(16 * var(--u)) calc(24 * var(--u)) calc(24 * var(--u)); text-align: center;
+  }
+  .the-cuoi .ten { font-size: calc(76 * var(--u)); font-weight: 800; line-height: 1.15; color: #1f6546; }
+  .the-cuoi .day { font-size: calc(35 * var(--u)); font-weight: 700; line-height: 1.35; }
+  .the-cuoi .moi { font-size: calc(46 * var(--u)); font-weight: 800; line-height: 1.3; }
+
+  #man {
+    position: absolute; inset: 0; z-index: 20;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(251, 243, 225, 0.72);
+  }
+  #man[hidden] { display: none; }
+  #nut {
+    font: inherit; font-weight: 800; font-size: calc(64 * var(--u)); color: #fffaee;
+    background: #1f6546; border: calc(6 * var(--u)) solid #4a2e1d;
+    border-radius: calc(60 * var(--u)) calc(48 * var(--u)) calc(64 * var(--u)) calc(46 * var(--u));
+    padding: calc(34 * var(--u)) calc(70 * var(--u)) calc(40 * var(--u)); cursor: pointer;
+  }
+  #nut:hover { background: #2a7d58; }
+  #nut:focus-visible { outline: calc(8 * var(--u)) solid #e9b13c; outline-offset: calc(6 * var(--u)); }
+  #dem { font-size: calc(420 * var(--u)); font-weight: 800; color: #4a2e1d; line-height: 1; }
+  #nut[hidden], #dem[hidden] { display: none; }
+</style>
+</head>
+<body>
+
+<!-- Màu và bộ lọc màu nước dùng chung -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="mau" x="-6%" y="-6%" width="112%" height="112%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.013" numOctaves="4" seed="4" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="24" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.005" numOctaves="4" seed="11" result="m"/>
+      <feColorMatrix in="m" type="matrix" values="0 0 0 0 1  0 0 0 0 0.98  0 0 0 0 0.93  2.2 0 0 0 -0.82" result="w"/>
+      <feComposite in="w" in2="d" operator="in" result="w2"/>
+      <feMerge><feMergeNode in="d"/><feMergeNode in="w2"/></feMerge>
+    </filter>
+    <filter id="giay" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="2"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.30  0 0 0 0 0.18  0.5 0 0 0 -0.2"/>
+    </filter>
+    <radialGradient id="gDa" cx="45%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#fde6d2"/><stop offset="0.7" stop-color="#f8d5b9"/><stop offset="1" stop-color="#eebd9b"/>
+    </radialGradient>
+    <linearGradient id="gToc" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#54473f"/><stop offset="0.5" stop-color="#3b302b"/><stop offset="1" stop-color="#2d2522"/>
+    </linearGradient>
+    <radialGradient id="gVang" gradientUnits="userSpaceOnUse" cx="-60" cy="300" r="420">
+      <stop offset="0" stop-color="#f6cf72"/><stop offset="0.55" stop-color="#ecb845"/><stop offset="1" stop-color="#dfa02c"/>
+    </radialGradient>
+    <radialGradient id="gXanh" gradientUnits="userSpaceOnUse" cx="-40" cy="260" r="380">
+      <stop offset="0" stop-color="#bcdde0"/><stop offset="0.6" stop-color="#8fc0c6"/><stop offset="1" stop-color="#74a9b1"/>
+    </radialGradient>
+    <radialGradient id="gCam" gradientUnits="userSpaceOnUse" cx="-40" cy="280" r="400">
+      <stop offset="0" stop-color="#efb89d"/><stop offset="0.6" stop-color="#dd9576"/><stop offset="1" stop-color="#c97d5f"/>
+    </radialGradient>
+    <linearGradient id="gGo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dcae7c"/><stop offset="0.25" stop-color="#cf9c68"/><stop offset="1" stop-color="#b98555"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div id="khung">
+  <div id="cac-canh"></div>
+  <div class="hat"><svg viewBox="0 0 1080 1920" aria-hidden="true"><rect width="1080" height="1920" filter="url(#giay)" opacity="0.35"/></svg></div>
+  <div id="man">
+    <button id="nut" type="button">Bấm để chạy</button>
+    <div id="dem" hidden>3</div>
+  </div>
+</div>
+
+<script>
+/* ====== SỬA Ở ĐÂY: số giây của 4 cảnh, cho khớp giọng đọc ====== */
+var GIAY = [7, 7, 8, 7];
+
+/* Chữ to (tua) và phụ đề (cum) của từng cảnh */
+var CHU = [
+  { tua: ["Cô gọi tên", "*là cúi mặt"],
+    cum: ["Bé nhà mình nhát,", "cô gọi tới tên là cúi mặt,", "không nói tiếng nào,", "đúng không anh chị?"] },
+  { tua: ["Gặp cô lạ,", "*sợ nói sai"],
+    cum: ["Gặp cô lạ,", "lại thấy mặt mình trên màn hình,", "bé sợ nói sai", "nên im luôn."] },
+  { tua: ["Tắt camera,", "*chỉ cần yes / no"],
+    cum: ["Buổi đầu,", "em cho bé tắt camera,", "chỉ cần trả lời yes hoặc no,", "quen rồi mới mở camera."] },
+  { tua: ["Nhắn em:", "*học thử 30 phút"],
+    cum: ["Anh chị nhắn em một tiếng,", "em cho bé học thử 30 phút", "xem bé có hợp không nha."] }
+];
+
+var MUC = "#5b3a26";                       // màu nét mực
+var NET = 'stroke="' + MUC + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"';
+var FONT = "font-family=\"'Segoe UI','Helvetica Neue',Roboto,'Noto Sans',Arial,sans-serif\" font-weight=\"800\"";
+
+/* ================= CÁC BỘ PHẬN VẼ ================= */
+
+// Tay áo: một nét dày có viền mực
+function ong(d, mau, day) {
+  day = day || 80;
+  return '<path d="' + d + '" fill="none" stroke="' + MUC + '" stroke-width="' + (day + 9) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
+         '<path d="' + d + '" fill="none" stroke="' + mau + '" stroke-width="' + day + '" stroke-linecap="round" stroke-linejoin="round"/>';
+}
+
+// Bàn tay xoè đủ năm ngón
+function tayXoe(x, y, goc, s) {
+  var ngon = "M-25,-14 L-47,-72 M-9,-20 L-16,-92 M9,-20 L16,-91 M25,-14 L46,-74 M-24,14 L-66,-18";
+  function lop(mau, them) {
+    return '<path d="' + ngon + '" fill="none" stroke="' + mau + '" stroke-width="' + (21 + them) + '" stroke-linecap="round"/>' +
+           '<ellipse cx="0" cy="6" rx="' + (37 + them / 2) + '" ry="' + (39 + them / 2) + '" fill="' + mau + '"/>';
+  }
+  return '<g transform="translate(' + x + ',' + y + ') rotate(' + goc + ') scale(' + s + ')">' +
+         lop(MUC, 9) + lop("#f9dac0", 0) +
+         '<path d="M-14,8 q14,12 28,2" fill="none" stroke="#d79a78" stroke-width="4" stroke-linecap="round"/></g>';
+}
+
+// Bàn tay nắm tự nhiên
+function tayNam(x, y, goc, s) {
+  return '<g transform="translate(' + x + ',' + y + ') rotate(' + goc + ') scale(' + s + ')">' +
+         '<path d="M-36,2 C-38,-26 -16,-34 4,-33 C28,-32 40,-18 38,4 C37,26 20,33 0,33 C-22,33 -35,24 -36,2Z" fill="#f9dac0" ' + NET + '/>' +
+         '<path d="M-14,8 q3,13 0,22 M4,9 q3,12 0,22 M21,7 q3,10 -1,19" fill="none" stroke="' + MUC + '" stroke-width="4" stroke-linecap="round"/>' +
+         '<path d="M-32,-6 q20,14 40,4" fill="none" stroke="' + MUC + '" stroke-width="4" stroke-linecap="round"/></g>';
+}
+
+// Một mắt, gốc toạ độ ở giữa mắt để chớp bằng cách ép dẹt
+function mat(x, y, to) {
+  to = to || 1;
+  return '<g transform="translate(' + x + ',' + y + ') scale(' + to + ')"><g class="mat">' +
+         '<ellipse rx="11" ry="15" fill="#33241c"/><circle cx="4" cy="-6" r="4.4" fill="#fffaf0"/></g></g>';
+}
+
+function maHong(x, y) {
+  return '<ellipse cx="' + -x + '" cy="' + y + '" rx="27" ry="17" fill="#ec8f78" opacity="0.34"/>' +
+         '<ellipse cx="' + x + '" cy="' + y + '" rx="27" ry="17" fill="#ec8f78" opacity="0.34"/>';
+}
+
+var KHUON_MAT = "M-118,-20 C-124,68 -72,136 0,138 C72,136 124,68 118,-20 C115,-110 62,-142 0,-142 C-62,-142 -115,-110 -118,-20Z";
+
+/* ---- CÔ LAN: tóc đen ngang vai kẹp một bên, sơ mi vàng nghệ, tai nghe trắng ----
+   Gốc toạ độ ở giữa mặt. kieu: "gap" (hai tay để trước), "the" (giơ thẻ), "vay" (vẫy) */
+function coLan(x, y, s, kieu) {
+  var tocSau = '<g class="dau"><path d="M-150,-30 C-166,-150 -84,-192 0,-190 C86,-192 166,-150 152,-30 C156,60 176,128 164,196 C122,220 60,208 0,208 C-60,208 -122,220 -166,196 C-176,128 -156,60 -150,-30Z" fill="url(#gToc)" ' + NET + '/></g>';
+
+  var than =
+    '<path d="M-42,96 L-46,190 C-20,232 20,232 46,190 L42,96Z" fill="#efc4a4" ' + NET + '/>' +
+    '<path d="M-46,180 C-90,206 -192,216 -224,292 C-242,380 -242,560 -238,900 L238,900 C242,560 242,380 224,292 C192,216 90,206 46,180 C26,232 -26,232 -46,180Z" fill="url(#gVang)" ' + NET + '/>' +
+    '<ellipse cx="-120" cy="330" rx="66" ry="80" fill="#fff3cf" opacity="0.30"/>' +
+    '<ellipse cx="96" cy="440" rx="84" ry="110" fill="#c98717" opacity="0.16"/>' +
+    '<ellipse cx="40" cy="300" rx="40" ry="50" fill="#fff3cf" opacity="0.22"/>' +
+    '<path d="M0,232 L0,900" ' + NET + ' fill="none" opacity="0.65"/>' +
+    '<circle cx="14" cy="290" r="6" fill="' + MUC + '"/><circle cx="14" cy="370" r="6" fill="' + MUC + '"/><circle cx="14" cy="450" r="6" fill="' + MUC + '"/>' +
+    '<path d="M-46,178 L-80,214 L-24,268 L0,230 C-22,222 -38,204 -46,178Z" fill="#f9dc92" ' + NET + '/>' +
+    '<path d="M46,178 L80,214 L24,268 L0,230 C22,222 38,204 46,178Z" fill="#f9dc92" ' + NET + '/>';
+
+  var dau = '<g class="dau">' +
+    '<path d="' + KHUON_MAT + '" fill="url(#gDa)" ' + NET + '/>' + maHong(72, 54) +
+    '<path d="M-68,-28 q20,-13 40,-3 M28,-31 q20,-10 40,3" fill="none" stroke="#3b302b" stroke-width="6" stroke-linecap="round"/>' +
+    mat(-48, 12) + mat(48, 12) +
+    '<path d="M-64,-2 q16,-14 32,-2 M32,-4 q16,-12 32,2" fill="none" stroke="#33241c" stroke-width="5" stroke-linecap="round"/>' +
+    '<path d="M-4,38 q7,9 13,1" fill="none" stroke="#b9775a" stroke-width="4.5" stroke-linecap="round"/>' +
+    '<g transform="translate(0,82)">' +
+      '<path class="mieng-dong" d="M-27,-5 Q0,20 27,-5" fill="none" stroke="#9c4433" stroke-width="6" stroke-linecap="round"/>' +
+      '<g class="mieng-mo" style="display:none"><path d="M-25,-8 Q0,-14 25,-8 Q22,24 0,25 Q-22,24 -25,-8Z" fill="#9c4433" stroke="#5b2a20" stroke-width="4" stroke-linejoin="round"/>' +
+      '<path d="M-19,-8 Q0,-12 19,-8 Q17,-1 0,0 Q-17,-1 -19,-8Z" fill="#fffaf0"/></g>' +
+    '</g>' +
+    '<path d="M-123,14 C-146,-92 -98,-168 0,-168 C102,-168 146,-92 123,14 C119,-36 98,-74 52,-100 C12,-80 -58,-72 -94,-46 C-112,-30 -119,-10 -123,14Z" fill="url(#gToc)" ' + NET + '/>' +
+    '<path d="M-70,-118 C-40,-140 10,-146 40,-132 M-88,-90 C-60,-108 -20,-116 14,-112" fill="none" stroke="#8a786c" stroke-width="5" stroke-linecap="round" opacity="0.6"/>' +
+    '<g transform="translate(92,-66) rotate(48)"><rect x="-30" y="-9" width="60" height="18" rx="9" fill="#2f7a57" ' + NET + '/><path d="M-18,0 L18,0" stroke="#a9d3bd" stroke-width="4" stroke-linecap="round"/></g>' +
+    '<path d="M-138,-6 C-150,-256 150,-256 138,-6" fill="none" stroke="' + MUC + '" stroke-width="26" stroke-linecap="round"/>' +
+    '<path d="M-138,-6 C-150,-256 150,-256 138,-6" fill="none" stroke="#fffdf6" stroke-width="17" stroke-linecap="round"/>' +
+    '<rect x="-164" y="-30" width="48" height="84" rx="22" fill="#fffdf6" ' + NET + '/><rect x="116" y="-30" width="48" height="84" rx="22" fill="#fffdf6" ' + NET + '/>' +
+    '<path d="M-142,54 C-140,104 -104,122 -66,116" fill="none" stroke="' + MUC + '" stroke-width="6" stroke-linecap="round"/>' +
+    '<ellipse cx="-60" cy="115" rx="14" ry="9" fill="#fffdf6" ' + NET + '/>' +
+    '</g>';
+
+  var V = "#e7b03c", tay = "";
+  if (kieu === "gap") {
+    tay = ong("M198,306 C254,390 214,462 104,446", V) + tayNam(64, 440, 176, 1) +
+          ong("M-198,306 C-254,390 -214,466 -104,452", V) + tayNam(-52, 452, 4, 1);
+  } else if (kieu === "the") {
+    tay = ong("M-198,306 C-256,400 -210,470 -90,452", V) + tayNam(-50, 450, 4, 1) +
+          ong("M198,306 C250,392 352,350 372,190", V) + '<g class="cam-the">' + theMeo(382, -40) + tayNam(378, 126, -6, 1.05) + '</g>';
+  } else if (kieu === "vay") {
+    tay = ong("M198,306 C262,410 214,470 110,470", V) + tayNam(66, 468, 176, 1) +
+          '<g class="vay" data-tam="-268,412">' + ong("M-268,412 L-254,205", V, 74) + tayXoe(-250, 134, -4, 1.12) + '</g>' +
+          ong("M-196,306 C-226,366 -256,396 -268,412", V);
+  }
+  return '<g class="lan" transform="translate(' + x + ',' + y + ') scale(' + s + ')"><g class="tho">' + tocSau + than + dau + tay + '</g></g>';
+}
+
+// Thẻ hình con mèo cô Lan giơ lên
+function theMeo(x, y) {
+  return '<g transform="translate(' + x + ',' + y + ')">' +
+    '<rect x="-128" y="-142" width="256" height="284" rx="20" fill="#fffbf0" ' + NET + '/>' +
+    '<rect x="-108" y="-122" width="216" height="244" rx="12" fill="#cfe4d4" opacity="0.75"/>' +
+    '<path d="M-56,108 C-66,50 -44,24 0,24 C44,24 66,50 56,108Z" fill="#e59a5b" ' + NET + '/>' +
+    '<path d="M54,92 C92,92 96,50 76,36" fill="none" stroke="' + MUC + '" stroke-width="22" stroke-linecap="round"/>' +
+    '<path d="M54,92 C92,92 96,50 76,36" fill="none" stroke="#e59a5b" stroke-width="13" stroke-linecap="round"/>' +
+    '<path d="M-68,-28 L-62,-96 L-28,-68 C-10,-74 10,-74 28,-68 L62,-96 L68,-28 C70,18 38,42 0,42 C-38,42 -70,18 -68,-28Z" fill="#eda768" ' + NET + '/>' +
+    '<path d="M-8,-68 L-6,-48 M8,-68 L6,-48" stroke="#b5683a" stroke-width="6" stroke-linecap="round"/>' +
+    '<ellipse cx="-27" cy="-18" rx="7" ry="10" fill="#33241c"/><ellipse cx="27" cy="-18" rx="7" ry="10" fill="#33241c"/>' +
+    '<path d="M-6,2 L6,2 L0,9Z" fill="#a34e3b"/><path d="M0,9 q-9,12 -18,4 M0,9 q9,12 18,4" fill="none" stroke="' + MUC + '" stroke-width="4" stroke-linecap="round"/>' +
+    '<path d="M-44,4 L-80,-2 M-44,14 L-78,20 M44,4 L80,-2 M44,14 L78,20" stroke="' + MUC + '" stroke-width="3.5" stroke-linecap="round"/>' +
+    '</g>';
+}
+
+/* ---- BÉ: tóc ngắn, áo xanh. mieng: "mim" hoặc "cuoi" ---- */
+function be(x, y, s, mieng) {
+  var m = mieng === "cuoi"
+    ? '<path d="M-28,66 Q0,74 28,66 Q24,100 0,101 Q-24,100 -28,66Z" fill="#9c4433" stroke="#5b2a20" stroke-width="4" stroke-linejoin="round"/><path d="M-21,68 Q0,74 21,68 Q18,77 0,78 Q-18,77 -21,68Z" fill="#fffaf0"/>'
+    : '<path d="M-18,84 Q0,75 18,84" fill="none" stroke="#9c4433" stroke-width="6" stroke-linecap="round"/>';
+  var may = mieng === "cuoi"
+    ? "M-64,-14 q18,-13 36,-3 M28,-17 q18,-10 36,3"
+    : "M-64,-8 q16,-14 36,-15 M28,-23 q20,1 36,15";
+  return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')"><g class="tho">' +
+    '<path d="M-34,96 L-38,166 C-16,196 16,196 38,166 L34,96Z" fill="#efc4a4" ' + NET + '/>' +
+    '<path d="M-38,156 C-86,176 -158,186 -180,262 C-196,360 -196,500 -192,800 L192,800 C196,500 196,360 180,262 C158,186 86,176 38,156 C20,196 -20,196 -38,156Z" fill="url(#gXanh)" ' + NET + '/>' +
+    '<ellipse cx="-90" cy="300" rx="58" ry="66" fill="#ffffff" opacity="0.24"/><ellipse cx="80" cy="370" rx="66" ry="70" fill="#4b8791" opacity="0.16"/>' +
+    '<path d="M-44,166 C-24,214 24,214 44,166" fill="none" stroke="#fffaf0" stroke-width="13" stroke-linecap="round"/>' +
+    ong("M-156,286 C-206,360 -160,416 -88,402", "#8cbcc3", 66) + tayNam(-46, 400, 4, 0.86) +
+    ong("M156,286 C206,360 160,416 88,402", "#8cbcc3", 66) + tayNam(46, 402, 176, 0.86) +
+    '<g class="dau-be">' +
+      '<circle cx="-118" cy="16" r="24" fill="#f3c9ab" ' + NET + '/><circle cx="118" cy="16" r="24" fill="#f3c9ab" ' + NET + '/>' +
+      '<path d="' + KHUON_MAT + '" fill="url(#gDa)" ' + NET + '/>' +
+      '<g class="net-be">' + maHong(74, 58) +
+        '<path d="' + may + '" fill="none" stroke="#3b302b" stroke-width="6" stroke-linecap="round"/>' +
+        '<g class="mat-be">' + mat(-46, 20, 1.08) + mat(46, 20, 1.08) + '</g>' +
+        '<path d="M-4,44 q6,8 11,1" fill="none" stroke="#b9775a" stroke-width="4.5" stroke-linecap="round"/>' + m +
+      '</g>' +
+      '<g class="toc-be"><path d="M-126,8 C-154,-112 -84,-176 0,-174 C88,-176 154,-112 126,8 C114,-28 102,-50 84,-64 C52,-46 22,-72 0,-58 C-26,-74 -56,-46 -84,-64 C-102,-50 -114,-28 -126,8Z" fill="url(#gToc)" ' + NET + '/>' +
+      '<path d="M-12,-174 q4,-26 24,-30" fill="none" stroke="' + MUC + '" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M-78,-116 C-50,-142 -12,-150 22,-142" fill="none" stroke="#8a786c" stroke-width="5" stroke-linecap="round" opacity="0.6"/></g>' +
+    '</g></g></g>';
+}
+
+/* ---- MẸ: tóc búi, áo cam đất, vẻ lo ---- */
+function me(x, y, s) {
+  return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')"><g class="tho">' +
+    '<circle cx="0" cy="-196" r="54" fill="url(#gToc)" ' + NET + '/>' +
+    '<path d="M-40,96 L-44,186 C-20,222 20,222 44,186 L40,96Z" fill="#efc4a4" ' + NET + '/>' +
+    '<path d="M-44,176 C-90,204 -186,212 -214,290 C-230,380 -230,560 -226,900 L226,900 C230,560 230,380 214,290 C186,212 90,204 44,176 C24,232 -24,232 -44,176Z" fill="url(#gCam)" ' + NET + '/>' +
+    '<ellipse cx="-104" cy="330" rx="60" ry="76" fill="#fff" opacity="0.18"/>' +
+    '<path d="' + KHUON_MAT + '" fill="url(#gDa)" ' + NET + '/>' + maHong(72, 56) +
+    '<path d="M-68,-16 q16,-16 38,-20 M30,-36 q22,4 38,20" fill="none" stroke="#3b302b" stroke-width="6" stroke-linecap="round"/>' +
+    mat(-46, 14) + mat(46, 14) +
+    '<path d="M-4,40 q6,8 12,1" fill="none" stroke="#b9775a" stroke-width="4.5" stroke-linecap="round"/>' +
+    '<path d="M-20,88 Q0,74 20,88" fill="none" stroke="#9c4433" stroke-width="6" stroke-linecap="round"/>' +
+    '<path d="M-124,24 C-148,-96 -92,-170 0,-168 C92,-170 148,-96 124,24 C118,-40 80,-88 0,-104 C-80,-88 -118,-40 -124,24Z" fill="url(#gToc)" ' + NET + '/>' +
+    ong("M190,304 C240,400 160,420 74,344", "#dd9576", 74) + tayNam(42, 316, 200, 0.98) +
+    '</g></g>';
+}
+
+function banGo(y) {
+  return '<path d="M-20,' + (y + 6) + ' C260,' + (y - 6) + ' 760,' + (y + 8) + ' 1100,' + (y - 2) + ' L1100,1940 L-20,1940Z" fill="url(#gGo)" ' + NET + '/>' +
+    '<path d="M40,' + (y + 70) + ' C300,' + (y + 58) + ' 620,' + (y + 84) + ' 1040,' + (y + 66) + ' M-10,' + (y + 300) + ' C320,' + (y + 280) + ' 700,' + (y + 316) + ' 1090,' + (y + 292) + ' M60,' + (y + 470) + ' C400,' + (y + 486) + ' 800,' + (y + 456) + ' 1060,' + (y + 474) + '" fill="none" stroke="#9c6c41" stroke-width="5" stroke-linecap="round" opacity="0.45"/>' +
+    '<ellipse cx="240" cy="' + (y + 200) + '" rx="220" ry="60" fill="#f1cfa2" opacity="0.35"/><ellipse cx="820" cy="' + (y + 400) + '" rx="240" ry="80" fill="#8d5f38" opacity="0.14"/>';
+}
+
+function sach(x, y, ds) {   // hàng sách đứng, chân sách ở y
+  var o = "";
+  ds.forEach(function (c) {
+    o += '<rect x="' + x + '" y="' + (y - c[1]) + '" width="' + c[0] + '" height="' + c[1] + '" rx="4" fill="' + c[2] + '" ' + NET + '/>';
+    x += c[0] + 3;
+  });
+  return o;
+}
+
+function chauCay(x, y, s) {  // chậu cây, đáy chậu ở (x, y)
+  return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' +
+    '<path d="M0,-90 C-10,-150 -60,-190 -96,-186 C-92,-140 -50,-104 0,-90Z M0,-90 C-4,-170 10,-230 34,-252 C62,-210 44,-130 0,-90Z M0,-90 C30,-140 80,-160 110,-146 C96,-106 50,-86 0,-90Z" fill="#6f9f78" ' + NET + '/>' +
+    '<path d="M-52,-92 L52,-92 L40,0 L-40,0Z" fill="#d58a63" ' + NET + '/></g>';
+}
+
+/* ================= NỀN 4 CẢNH (đứng yên) ================= */
+var NEN = [
+  // 1. Phòng học ở nhà, ban ngày
+  '<g filter="url(#mau)"><rect x="-60" y="-60" width="1200" height="2040" fill="#f4dcc3"/>' +
+  '<ellipse cx="830" cy="520" rx="420" ry="330" fill="#eebfa0" opacity="0.55"/><ellipse cx="160" cy="1130" rx="330" ry="260" fill="#f9ebcf" opacity="0.8"/>' +
+  '<rect x="76" y="486" width="290" height="250" fill="#bfdde2"/><ellipse cx="150" cy="700" rx="110" ry="54" fill="#9cc3a0"/><ellipse cx="300" cy="712" rx="100" ry="50" fill="#85b18c"/></g>' +
+  '<rect x="70" y="480" width="302" height="262" rx="8" fill="none" stroke="' + MUC + '" stroke-width="9"/><path d="M221,484 L221,738 M74,608 L368,608" stroke="' + MUC + '" stroke-width="6"/>' +
+  '<path d="M52,470 C60,560 40,660 56,770 L112,770 C104,660 118,560 110,470Z M334,470 C328,560 342,660 332,770 L390,770 C400,660 382,560 392,470Z" fill="#e9b98f" ' + NET + ' opacity="0.95"/>' +
+  '<path d="M36,470 L406,470" stroke="' + MUC + '" stroke-width="10" stroke-linecap="round"/>' +
+  '<path d="M872,700 L1040,700" stroke="' + MUC + '" stroke-width="12" stroke-linecap="round"/>' + sach(890, 694, [[26, 108, "#8fb7a0"], [32, 92, "#e2a25f"], [24, 118, "#a9c5d6"], [30, 100, "#d98c78"]]),
+
+  // 2. Màn hình laptop buổi tối
+  '<g filter="url(#mau)"><rect x="-60" y="-60" width="1200" height="2040" fill="#b7cedb"/>' +
+  '<ellipse cx="860" cy="260" rx="380" ry="260" fill="#93b3c7" opacity="0.7"/><ellipse cx="160" cy="300" rx="280" ry="220" fill="#d8e5e6" opacity="0.8"/>' +
+  '<rect x="-60" y="1420" width="1200" height="560" fill="#b98f6a"/></g>' +
+  '<path d="M20,1318 L950,1318 L1010,1560 L-40,1560Z" fill="#cfc6bb" ' + NET + '/>' +
+  '<path d="M70,1352 L910,1352 M58,1396 L924,1396 M46,1440 L936,1440 M34,1484 L950,1484" stroke="#8d8177" stroke-width="16" stroke-dasharray="52 14" stroke-linecap="butt" opacity="0.7"/>' +
+  '<rect x="34" y="466" width="896" height="850" rx="34" fill="#6a5a50" ' + NET + '/>' +
+  '<g filter="url(#mau)"><rect x="66" y="498" width="832" height="786" fill="#f3d5bd"/><ellipse cx="250" cy="620" rx="260" ry="170" fill="#fae9d2" opacity="0.85"/><ellipse cx="780" cy="900" rx="200" ry="260" fill="#e5b797" opacity="0.5"/></g>' +
+  '<path d="M640,700 L896,700" stroke="' + MUC + '" stroke-width="11"/>' + sach(664, 694, [[34, 120, "#7fae93"], [26, 98, "#e6b34f"], [38, 130, "#c9806a"], [28, 106, "#9dbccc"], [34, 118, "#e3c48d"]]) +
+  '<rect x="60" y="492" width="844" height="798" rx="18" fill="none" stroke="' + MUC + '" stroke-width="10"/>',
+
+  // 3. Góc dạy của cô Lan: tường xanh, bảng ABC, xem qua khung lớp online
+  '<g filter="url(#mau)"><rect x="-60" y="-60" width="1200" height="2040" fill="#f6e2ab"/>' +
+  '<ellipse cx="180" cy="250" rx="360" ry="240" fill="#fbf0cf" opacity="0.9"/><ellipse cx="900" cy="1650" rx="420" ry="330" fill="#e8c27a" opacity="0.6"/><ellipse cx="150" cy="1700" rx="300" ry="240" fill="#efd08f" opacity="0.7"/></g>' +
+  '<rect x="34" y="466" width="896" height="850" rx="40" fill="#fffaf0" ' + NET + '/>' +
+  '<g filter="url(#mau)"><rect x="62" y="496" width="840" height="790" fill="#b9d6c0"/><ellipse cx="690" cy="640" rx="260" ry="180" fill="#dbeadb" opacity="0.85"/><ellipse cx="190" cy="1120" rx="220" ry="190" fill="#94bda1" opacity="0.6"/></g>' +
+  '<g transform="rotate(-2 160 620)"><rect x="78" y="520" width="150" height="112" rx="8" fill="#3f7a5d" stroke="#a87547" stroke-width="12"/><text x="153" y="594" text-anchor="middle" font-size="50" fill="#fff6e0" ' + FONT + '>ABC</text></g>' +
+  '<rect x="56" y="490" width="852" height="802" rx="22" fill="none" stroke="' + MUC + '" stroke-width="9"/>' +
+  '<g transform="translate(70,1840)"><rect x="-8" y="-170" width="20" height="150" fill="#d98c78" ' + NET + '/><rect x="24" y="-196" width="20" height="170" fill="#7fae93" ' + NET + '/><rect x="56" y="-160" width="20" height="140" fill="#e6b34f" ' + NET + '/><path d="M-26,-90 L94,-90 L84,40 L-16,40Z" fill="#a9c5d6" ' + NET + '/></g>',
+
+  // 4. Bàn làm việc của cô Lan, nắng ấm bên cửa sổ
+  '<g filter="url(#mau)"><rect x="-60" y="-60" width="1200" height="2040" fill="#dfe8d2"/>' +
+  '<ellipse cx="760" cy="620" rx="420" ry="360" fill="#f7eccb" opacity="0.95"/><ellipse cx="120" cy="1040" rx="280" ry="300" fill="#bfd3b4" opacity="0.7"/>' +
+  '<rect x="600" y="490" width="310" height="290" fill="#cfe6ea"/><circle cx="812" cy="572" r="46" fill="#f2c25a"/><ellipse cx="690" cy="776" rx="130" ry="44" fill="#a4c9a0"/><ellipse cx="860" cy="780" rx="90" ry="40" fill="#8bb58e"/></g>' +
+  '<rect x="594" y="484" width="322" height="302" rx="8" fill="none" stroke="' + MUC + '" stroke-width="9"/><path d="M755,488 L755,782" stroke="' + MUC + '" stroke-width="6"/><path d="M576,792 L934,792" stroke="' + MUC + '" stroke-width="13" stroke-linecap="round"/>' +
+  '<g transform="translate(120,560)"><path d="M-60,-50 L60,-56 L64,44 L-56,50Z" fill="#fffaf0" ' + NET + '/><path d="M-38,26 q22,-50 44,-14 q14,-30 36,8" fill="none" stroke="#7fae93" stroke-width="8" stroke-linecap="round"/></g>'
+];
+
+/* ================= HÌNH CỬ ĐỘNG 4 CẢNH ================= */
+var HINH = [
+  // Cảnh 1
+  me(706, 716, 0.86) + be(300, 868, 1.0, "mim") + banGo(1290) +
+  '<g transform="translate(730,1136) skewY(-3)">' +
+    '<rect x="-206" y="-148" width="412" height="282" rx="20" fill="#6a5a50" ' + NET + '/>' +
+    '<clipPath id="kep1"><rect x="-186" y="-130" width="372" height="246" rx="8"/></clipPath>' +
+    '<g clip-path="url(#kep1)"><rect x="-190" y="-134" width="380" height="254" fill="#cfe3d2"/><ellipse cx="90" cy="-60" rx="130" ry="80" fill="#eef5e6" opacity="0.8"/>' + coLan(0, -22, 0.5, "gap") + '</g>' +
+    '<path d="M-206,136 L206,136 L240,172 L-240,172Z" fill="#cfc6bb" ' + NET + '/>' +
+  '</g>',
+
+  // Cảnh 2
+  '<clipPath id="kep2"><rect x="65" y="497" width="834" height="788" rx="14"/></clipPath>' +
+  '<g clip-path="url(#kep2)">' + coLan(370, 790, 1.08, "gap") + '</g>' +
+  '<clipPath id="kep2b"><rect x="614" y="984" width="272" height="286" rx="22"/></clipPath>' +
+  '<g clip-path="url(#kep2b)"><rect x="610" y="980" width="280" height="294" fill="#f7e6c8"/><ellipse cx="690" cy="1040" rx="110" ry="80" fill="#fff6e2" opacity="0.8"/>' + be(750, 1128, 0.74, "mim") + '</g>' +
+  '<rect x="614" y="984" width="272" height="286" rx="22" fill="none" stroke="#fffaf0" stroke-width="16"/><rect x="605" y="975" width="290" height="304" rx="28" fill="none" ' + NET + '/>' +
+  '<g transform="translate(716,968)"><g class="bong-bong">' +
+    '<path d="M-96,-134 C-40,-150 60,-150 100,-130 C124,-110 122,-50 98,-34 C70,-22 40,-22 24,-22 L6,4 L-10,-22 C-50,-22 -84,-24 -102,-38 C-124,-58 -122,-116 -96,-134Z" fill="#fffaf0" ' + NET + '/>' +
+    '<circle class="cham" cx="-44" cy="-82" r="13" fill="' + MUC + '"/><circle class="cham" cx="0" cy="-82" r="13" fill="' + MUC + '"/><circle class="cham" cx="44" cy="-82" r="13" fill="' + MUC + '"/>' +
+  '</g></g>',
+
+  // Cảnh 3
+  '<clipPath id="kep3"><rect x="61" y="495" width="842" height="792" rx="18"/></clipPath>' +
+  '<g clip-path="url(#kep3)">' + coLan(312, 838, 0.98, "the") + '</g>' +
+  '<g transform="translate(690,560)"><path d="M-176,-44 C-120,-58 130,-58 178,-44 C200,-26 200,24 178,38 C130,50 -60,50 -110,46 L-168,72 L-150,40 C-194,34 -200,-26 -176,-44Z" fill="#fffaf0" ' + NET + '/>' +
+    '<text x="4" y="19" text-anchor="middle" font-size="56" fill="#1f6546" ' + FONT + '>Is it a cat?</text></g>' +
+  '<clipPath id="kep3b"><rect x="626" y="1020" width="258" height="250" rx="22"/></clipPath>' +
+  '<g clip-path="url(#kep3b)"><rect x="620" y="1014" width="270" height="262" fill="#5d6f66"/><ellipse cx="700" cy="1080" rx="120" ry="80" fill="#7f9187" opacity="0.6"/>' +
+    '<g transform="translate(755,1145)" stroke="#fffaf0" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="-56" y="-34" width="76" height="68" rx="14"/><path d="M20,-10 L54,-30 L54,30 L20,10 M-70,-54 L66,54"/></g>' +
+    '<g class="o-sang" opacity="0"><rect x="620" y="1014" width="270" height="262" fill="#fbe6b4"/><ellipse cx="700" cy="1070" rx="120" ry="80" fill="#fff8e2" opacity="0.85"/>' + be(755, 1150, 0.68, "cuoi") + '</g></g>' +
+  '<rect x="626" y="1020" width="258" height="250" rx="22" fill="none" stroke="#fffaf0" stroke-width="16"/><rect x="617" y="1011" width="276" height="268" rx="28" fill="none" ' + NET + '/>' +
+  '<g transform="translate(630,1120)"><g class="chu-yes">' +
+    '<path d="M-226,-62 C-170,-82 -60,-82 -22,-64 C2,-48 4,-22 -4,-4 L24,18 L-20,26 C-60,46 -190,44 -224,28 C-250,8 -250,-46 -226,-62Z" fill="#fffaf0" ' + NET + '/>' +
+    '<text x="-124" y="13" text-anchor="middle" font-size="90" fill="#d0672f" ' + FONT + '>Yes!</text></g></g>',
+
+  // Cảnh 4
+  coLan(392, 800, 1.06, "vay") + banGo(1262) + chauCay(82, 1300, 0.62) +
+  '<g transform="translate(770,1040) rotate(3)">' +
+    '<rect x="-150" y="-232" width="300" height="478" rx="42" fill="#4d4039" ' + NET + '/>' +
+    '<rect x="-132" y="-210" width="264" height="434" rx="26" fill="#eef3e6"/>' +
+    '<path d="M-132,-184 C-132,-202 -122,-210 -106,-210 L106,-210 C122,-210 132,-202 132,-184 L132,-134 L-132,-134Z" fill="#2f7a57"/>' +
+    '<circle cx="-94" cy="-172" r="24" fill="#f6cf72" stroke="#fffaf0" stroke-width="4"/><path d="M-110,-168 q16,20 32,0" fill="none" stroke="' + MUC + '" stroke-width="4" stroke-linecap="round"/>' +
+    '<text x="-58" y="-160" font-size="36" fill="#fffaf0" ' + FONT + '>Cô Lan</text>' +
+    '<g transform="translate(118,20)"><g class="tin-nhan"><path d="M-218,-130 C-226,-130 -232,-122 -232,-112 L-232,-8 C-232,4 -226,10 -214,10 L-24,10 L4,26 L-4,2 L-4,-112 C-4,-124 -10,-130 -22,-130Z" fill="#f8d98f" ' + NET + '/>' +
+      '<text font-size="33" fill="#4a2e1d" ' + FONT + '><tspan x="-214" y="-86">Em ơi, cho</tspan><tspan x="-214" y="-46">bé học thử</tspan><tspan x="-214" y="-6">nha!</tspan></text></g></g>' +
+    '<rect x="-114" y="164" width="228" height="42" rx="21" fill="#fffdf6" stroke="#9fb3a4" stroke-width="4"/>' +
+  '</g>'
+];
+
+/* ================= DỰNG KHUNG ================= */
+var khung = document.getElementById("khung");
+var hop = document.getElementById("cac-canh");
+var man = document.getElementById("man");
+var nut = document.getElementById("nut");
+var dem = document.getElementById("dem");
+
+var CANH = CHU.map(function (c, i) {
+  var d = document.createElement("div");
+  d.className = "canh";
+  d.innerHTML =
+    '<svg class="nen" viewBox="0 0 1080 1920" aria-hidden="true">' + NEN[i] + '</svg>' +
+    '<svg viewBox="0 0 1080 1920" aria-hidden="true">' + HINH[i] + '</svg>' +
+    '<div class="tua">' + c.tua.map(function (t) {
+      return t.charAt(0) === "*" ? '<span class="nhan">' + t.slice(1) + '</span>' : '<span>' + t + '</span>';
+    }).join("<br>") + '</div>' +
+    '<div class="phude"><div></div></div>' +
+    (i === 3 ? '<div class="the-cuoi"><div class="ten">Cô Lan</div><div class="day">Tiếng Anh giao tiếp online 1 kèm 1, lớp 3 đến lớp 5</div><div class="moi">Nhắn em để cho bé học thử 30 phút</div></div>' : '');
+  hop.appendChild(d);
+  function tim(q) { return Array.prototype.slice.call(d.querySelectorAll(q)); }
+  return {
+    el: d, tua: tim(".tua span"), pd: d.querySelector(".phude div"), cuoi: d.querySelector(".the-cuoi"),
+    tho: tim(".tho"), dau: tim(".dau"), mat: tim(".mat"), dong: tim(".mieng-dong"), mo: tim(".mieng-mo"),
+    dauBe: tim(".dau-be"), netBe: tim(".net-be"), matBe: tim(".mat-be"), tocBe: tim(".toc-be"),
+    vay: d.querySelector(".vay"), camThe: d.querySelector(".cam-the"),
+    bong: d.querySelector(".bong-bong"), cham: tim(".cham"),
+    yes: d.querySelector(".chu-yes"), sang: d.querySelector(".o-sang"), tin: d.querySelector(".tin-nhan"),
+    cumCu: -1
+  };
+});
+
+/* ================= HÀM THỜI GIAN ================= */
+function kep(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+function mem(v) { v = kep(v); return v * v * (3 - 2 * v); }
+function nay(v) { v = kep(v); if (v === 0) return 0; var c = 1.7, p = v - 1; return 1 + (c + 1) * p * p * p + c * p * p; }
+function dat(el, t) { el.setAttribute("transform", t); }
+function tong() { return GIAY.reduce(function (a, b) { return a + b; }, 0); }
+
+// Chia thời gian lời thoại của một cảnh theo độ dài từng cụm
+function chiaCum(i) {
+  var D = GIAY[i], dau = Math.min(0.35, D * 0.06), cuoi = i === 3 ? D - Math.min(1.4, D * 0.2) : D - Math.min(0.4, D * 0.06);
+  var dai = CHU[i].cum.map(function (s) { return s.length + 5; });
+  var tg = dai.reduce(function (a, b) { return a + b; }, 0), x = dau;
+  var moc = dai.map(function (n) { var a = x; x += (cuoi - dau) * n / tg; return a; });
+  moc.push(cuoi);
+  return moc;
+}
+
+/* ================= VẼ MỘT CẢNH TẠI GIÂY t ================= */
+function veCanh(i, t, nghi) {
+  var c = CANH[i], D = GIAY[i], moc = chiaCum(i), n = CHU[i].cum.length;
+
+  // Chữ to hiện từng cụm
+  c.tua.forEach(function (s, k) {
+    var v = (t - 0.2 - k * 0.55) / 0.35;
+    s.style.opacity = kep(v * 1.5);
+    s.style.transform = "scale(" + (0.75 + 0.25 * nay(v)).toFixed(3) + ")";
+  });
+
+  // Phụ đề từng cụm
+  var k = -1;
+  for (var j = 0; j < n; j++) if (t >= moc[j]) k = j;
+  if (k !== c.cumCu) { c.cumCu = k; c.pd.textContent = k < 0 ? "" : CHU[i].cum[k]; }
+  if (k < 0) { c.pd.style.opacity = 0; }
+  else {
+    var vp = (t - moc[k]) / 0.18, an = i === 3 ? 1 - kep((t - moc[n]) / 0.25) : 1;
+    c.pd.style.opacity = kep(0.3 + vp) * an;
+    c.pd.style.transform = "translateY(" + ((1 - mem(vp)) * 14).toFixed(1) + "%)";
+  }
+
+  // Thở và nghiêng đầu nhẹ
+  c.tho.forEach(function (e, q) { dat(e, "translate(0," + (nghi ? 0 : 4.5 * Math.sin(t * 2.1 + q * 1.3)).toFixed(2) + ")"); });
+  var ng = nghi ? 0 : 1.8 * Math.sin(t * 1.25 + i);
+  c.dau.forEach(function (e) { dat(e, "rotate(" + ng.toFixed(2) + ",0,150)"); });
+
+  // Chớp mắt: hai mắt của một người chớp cùng lúc
+  c.mat.forEach(function (e, q) {
+    var p = (t + 1.9 + Math.floor(q / 2) * 0.9) % 3.1, s = p < 0.18 ? Math.max(0.08, Math.abs(p - 0.09) / 0.09) : 1;
+    dat(e, "scale(1," + (nghi ? 1 : s).toFixed(2) + ")");
+  });
+
+  // Miệng cô Lan cử động khi có lời thoại
+  var noi = !nghi && k >= 0 && t < moc[n] && t < moc[k + 1] - 0.14;
+  var ha = 0.25 + 0.75 * Math.abs(0.6 * Math.sin(t * 10.5) + 0.4 * Math.sin(t * 17));
+  c.dong.forEach(function (e) { e.style.display = noi ? "none" : ""; });
+  c.mo.forEach(function (e) { e.style.display = noi ? "" : "none"; dat(e, "scale(" + (1.06 - 0.16 * ha).toFixed(2) + "," + ha.toFixed(2) + ")"); });
+
+  if (i === 0) {
+    // Bé từ từ cúi đầu
+    var g = mem((t - moc[1]) / 1.9);
+    dat(c.dauBe[0], "translate(0," + (48 * g).toFixed(1) + ")");
+    dat(c.netBe[0], "translate(0," + (30 * g).toFixed(1) + ")");
+    dat(c.matBe[0], "translate(0," + (20 * 0.6 * g).toFixed(1) + ") scale(1," + (1 - 0.6 * g).toFixed(2) + ")");
+    dat(c.tocBe[0], "translate(0,-174) scale(1," + (1 + 0.24 * g).toFixed(3) + ") translate(0,174)");
+  }
+  if (i === 1) {
+    // Bong bóng "..." hiện lên rồi xẹp xuống
+    var len = nay((t - moc[1]) / 0.45), xep = mem((t - moc[3]) / 0.8);
+    dat(c.bong, "scale(" + (len * (1 - 0.35 * xep)).toFixed(3) + "," + (len * (1 - xep)).toFixed(3) + ")");
+    c.bong.style.display = len * (1 - xep) < 0.01 ? "none" : "";
+    c.cham.forEach(function (e, q) { e.setAttribute("opacity", (0.45 + 0.55 * Math.abs(Math.sin(t * 2.6 - q * 0.6))).toFixed(2)); });
+  }
+  if (i === 2) {
+    // Thẻ mèo lắc nhẹ, chữ "Yes!" bật ra, rồi ô của bé sáng lên
+    dat(c.camThe, "rotate(" + (2.4 * Math.sin(t * 2.3)).toFixed(2) + ",378,190)");
+    var y = nay((t - moc[2] - 0.7) / 0.4);
+    dat(c.yes, "scale(" + y.toFixed(3) + ") rotate(" + (-4 + 2 * Math.sin(t * 5)).toFixed(2) + ")");
+    c.yes.style.display = y < 0.01 ? "none" : "";
+    c.sang.setAttribute("opacity", mem((t - moc[3] - 0.35) / 0.7).toFixed(2));
+  }
+  if (i === 3) {
+    // Cô Lan vẫy tay, tin nhắn hiện lên, cuối cảnh hiện tên và lời mời
+    var tam = c.vay.getAttribute("data-tam");
+    dat(c.vay, "rotate(" + (nghi ? -2 : -2 + 7 * Math.sin(t * 6.2)).toFixed(2) + "," + tam + ")");
+    var tn = nay((t - moc[0] - 1.0) / 0.45);
+    dat(c.tin, "scale(" + tn.toFixed(3) + ")");
+    c.tin.style.display = tn < 0.01 ? "none" : "";
+    var vc = (t - moc[n] - 0.1) / 0.4;
+    c.cuoi.style.opacity = kep(vc * 1.4);
+    c.cuoi.style.transform = "translateY(" + ((1 - mem(vc)) * 12).toFixed(1) + "%)";
+  }
+}
+
+/* ================= VẼ CẢ VIDEO TẠI GIÂY T ================= */
+var CHUYEN = 0.5;   // số giây chuyển cảnh
+function ve(T, nghi) {
+  var bd = 0;
+  for (var i = 0; i < 4; i++) {
+    var c = CANH[i], kt = bd + GIAY[i], cuoi = i === 3;
+    var hien = T >= bd && (cuoi || T < kt + CHUYEN);
+    if (hien) {
+      c.el.style.visibility = "visible";
+      c.el.style.opacity = i === 0 ? 1 : mem((T - bd) / CHUYEN);
+      veCanh(i, T - bd, nghi && cuoi);
+    } else {
+      c.el.style.visibility = "hidden";
+      c.el.style.opacity = 0;
+    }
+    bd = kt;
+  }
+}
+
+/* ================= ĐIỀU KHIỂN ================= */
+var trangThai = "cho";   // cho, dem, chay, xong
+var goc = 0;
+
+function batDau() {
+  if (trangThai === "dem" || trangThai === "chay") return;
+  trangThai = "dem";
+  khung.className = "dang-chay";
+  ve(0, false);
+  nut.hidden = true;
+  dem.hidden = false;
+  man.hidden = false;
+  var so = 3;
+  dem.textContent = so;
+  var hen = setInterval(function () {
+    so--;
+    if (so > 0) { dem.textContent = so; return; }
+    clearInterval(hen);
+    man.hidden = true;
+    dem.hidden = true;
+    trangThai = "chay";
+    goc = performance.now();
+    requestAnimationFrame(vong);
+  }, 1000);
+}
+
+function vong(luc) {
+  var T = Math.max(0, (luc - goc) / 1000), het = tong();
+  if (T >= het) {
+    ve(het, true);
+    trangThai = "xong";
+    khung.className = "xong";
+    return;
+  }
+  ve(T, false);
+  requestAnimationFrame(vong);
+}
+
+nut.addEventListener("click", function (e) { e.stopPropagation(); batDau(); });
+document.addEventListener("click", function () { if (trangThai === "xong") batDau(); });
+
+ve(0, false);
+</script>
+</body>
+</html>

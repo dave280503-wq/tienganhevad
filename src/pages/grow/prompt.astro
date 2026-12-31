@@ -1,0 +1,88 @@
+---
+// Quà "Prompt": 2 prompt làm video hoạt hình, khớp với video "Revolution 2027" (1 tuần 1 video, 4 câu).
+// Lời prompt ở src/grow/prompt-1.txt và prompt-2.txt. public/grow/vi-du.html là kết quả một lần chạy thử.
+import Grow from '../../layouts/Grow.astro';
+import Chep from '../../components/Chep.astro';
+import p1 from '../../grow/prompt-1.txt?raw';
+import p2 from '../../grow/prompt-2.txt?raw';
+
+const filled = `THÔNG TIN CỦA MÌNH
+- Mình tên: Lan, xưng là em, gọi khách là anh chị
+- Mình dạy: tiếng Anh giao tiếp, cho học sinh lớp 3 đến lớp 5, online, 1 kèm 1
+- Câu khách từng hỏi, chép nguyên văn: "Bé nhát thì học online được không em?"
+- Việc mình thật sự làm trong buổi đầu để xử lý chuyện đó: Cho bé tắt camera, chỉ cần trả lời yes hoặc no. Bé quen rồi mới mở camera và nói câu dài hơn.
+- Lời mời cuối video: nhắn em để cho bé học thử 30 phút`;
+const out = [
+  ['Nỗi lo', 'Bé nhà mình nhát, cô gọi tới tên là cúi mặt, không nói tiếng nào, đúng không anh chị?'],
+  ['Lý do', 'Gặp cô lạ, lại thấy mặt mình trên màn hình, bé sợ nói sai nên im luôn.'],
+  ['Cách làm', 'Buổi đầu, em cho bé tắt camera, chỉ cần trả lời yes hoặc no, quen rồi mới mở camera.'],
+  ['Lời mời', 'Anh chị nhắn em một tiếng, em cho bé học thử 30 phút xem bé có hợp không nha.'],
+];
+const fixes = [
+  { label: 'Hình chạy nhanh hoặc chậm hơn giọng đọc', text: 'Đổi GIAY thành [6, 8, 9, 7]. Giữ nguyên mọi thứ khác, trả lại toàn bộ file.' },
+  { label: 'Chữ đè lên hình', text: 'Ở cảnh [SỐ], chữ đang đè lên mặt nhân vật. Dời hình xuống hoặc thu chữ nhỏ lại, trả lại toàn bộ file.' },
+  { label: 'Nhân vật nhìn cứng', text: 'Vẽ lại nhân vật tròn và mềm hơn: vai xuôi, tóc có vài lọn rời, tay cong tự nhiên, má hơi hồng. Giữ nguyên lời, chữ và thời gian. Trả lại toàn bộ file.' },
+  { label: 'File bị cắt giữa chừng', text: 'File bị cắt. Viết tiếp đúng từ chỗ dừng, không viết lại phần đầu.' },
+];
+const weekly = [
+  ['Thứ 2', 'Mở tin nhắn cũ, chép một câu khách từng hỏi.'],
+  ['Thứ 4', 'Chạy Prompt 1, sửa lại lời cho giống bạn nói.'],
+  ['Thứ 6', 'Chạy Prompt 2, quay màn hình, lồng giọng, xem lại từng chữ rồi đăng.'],
+];
+---
+<Grow gift="prompt" title="Prompt tạo video hoạt hình cho lớp của bạn" lead="Hai prompt: một cái viết kịch bản 4 câu, một cái dựng thành hoạt hình chạy trên màn hình. Bạn quay màn hình lại, lồng giọng vào là có video.">
+  <section aria-labelledby="can">
+    <h2 id="can">Bạn sẽ có gì, cần gì</h2>
+    <ul class="grid gap-3">
+      <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-heading">AI làm:</strong> kịch bản, chữ trên hình, caption, và một file hoạt hình khoảng 30 giây chưa có tiếng.</li>
+      <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-heading">Bạn làm:</strong> đọc giọng, quay màn hình, ghép hai thứ trong CapCut.</li>
+      <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-heading">Công cụ:</strong> Claude (claude.ai). Mình chạy thử hai prompt này bằng Claude. AI khác viết được code HTML cũng dùng được, nhưng mình chưa thử.</li>
+    </ul>
+    <p>Hình sẽ đơn giản hơn video của mình, vì video của mình được dựng và chỉnh riêng từng cảnh. Dưới đây là kết quả thật của một lần chạy.</p>
+    <div class="mx-auto w-full max-w-[17rem] overflow-hidden rounded-3xl bg-white ring-1 ring-sky/60">
+      <iframe src="/grow/vi-du.html" title="Ví dụ hoạt hình do Prompt 2 tạo ra" loading="lazy" class="block aspect-[9/16] w-full border-0"></iframe>
+    </div>
+    <p class="text-center text-sm">Ví dụ, cô Lan là nhân vật hư cấu. Bấm vào khung để chạy.</p>
+  </section>
+
+  <section aria-labelledby="b1">
+    <h2 id="b1">Bước 1. Ra kịch bản</h2>
+    <p>Mở một chat mới, dán prompt này, điền chỗ tô vàng rồi gửi. Câu khách hỏi nên chép đúng từng chữ từ tin nhắn cũ.</p>
+    <Chep label="Prompt 1: kịch bản" text={p1} tall />
+    <h3>Ví dụ điền xong</h3>
+    <Chep label="Phần thông tin đã điền" text={filled} />
+    <h3>AI trả về lời thoại</h3>
+    <ol class="grid gap-2">
+      {out.map(([k, v]) => <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-glow">{k}.</strong> {v}</li>)}
+    </ol>
+    <p>Đọc to một lần. Câu nào bạn không bao giờ nói ngoài đời thì sửa ngay trong chat đó trước khi qua bước 2.</p>
+  </section>
+
+  <section aria-labelledby="b2">
+    <h2 id="b2">Bước 2. Dựng hoạt hình</h2>
+    <p>Vẫn trong chat đó, dán prompt này. AI trả về một file HTML. Trên Claude, hoạt hình hiện ngay bên cạnh, bấm vào là chạy. AI khác thì tải file về, mở bằng Chrome.</p>
+    <Chep label="Prompt 2: hoạt hình" text={p2} tall />
+    <h3>Chưa ưng thì nhắn tiếp</h3>
+    {fixes.map((f) => <Chep label={f.label} text={f.text} />)}
+  </section>
+
+  <section aria-labelledby="b3">
+    <h2 id="b3">Bước 3. Thành video</h2>
+    <ol class="grid list-decimal gap-3 pl-5 marker:font-extrabold marker:text-glow">
+      <li>Ghi âm 4 câu thoại bằng điện thoại, trong phòng yên. Bấm giờ xem mỗi câu dài mấy giây.</li>
+      <li>Nhắn AI đổi <strong>GIAY</strong> theo số giây vừa đo, cộng thêm nửa giây mỗi cảnh.</li>
+      <li>Mở hoạt hình toàn màn hình, bật quay màn hình của điện thoại hoặc máy tính, rồi bấm chạy.</li>
+      <li>Vào CapCut, đặt khung 9:16, cắt bỏ đoạn đếm 3-2-1, thả file giọng vào.</li>
+      <li>Xem lại từng chữ trên hình và từng câu bạn hứa. Đúng hết mới đăng.</li>
+    </ol>
+    <p>Dùng giọng máy thì khi đăng TikTok nên bật nhãn nội dung do AI tạo.</p>
+  </section>
+
+  <section aria-labelledby="tuan">
+    <h2 id="tuan">Làm đều: 1 tuần 1 video</h2>
+    <ul class="grid gap-2">
+      {weekly.map(([d, t]) => <li class="flex gap-4 rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="w-14 shrink-0 text-glow">{d}</strong><span>{t}</span></li>)}
+    </ul>
+    <p>Lần sau có người hỏi trúng câu cũ, bạn gửi luôn video đó.</p>
+  </section>
+</Grow>

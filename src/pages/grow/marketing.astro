@@ -1,0 +1,119 @@
+---
+// Quà "Marketing": bài quảng cáo khoá học, khớp với video "30 like, 0 tin nhắn" (sửa 3 dòng).
+import Grow from '../../layouts/Grow.astro';
+import Chep from '../../components/Chep.astro';
+
+const lines = [
+  { no: 'Dòng đầu', bad: 'Khai giảng lớp tiếng Anh 2027!', good: 'Một cảnh người đọc từng gặp',
+    ask: 'Tuần rồi học viên của bạn kẹt ở đâu? Họ đang làm gì, ở chỗ nào, lúc đó họ im, né hay nhờ người khác?' },
+  { no: 'Dòng giữa', bad: 'Giáo viên tận tâm, lộ trình bài bản.', good: 'Việc sẽ làm trong 4 buổi đầu',
+    ask: 'Sau 4 buổi, người học tập được 3 câu hay 3 việc nào? Kể tên từng cái.' },
+  { no: 'Dòng cuối', bad: 'Inbox để được tư vấn.', good: 'Một câu hỏi có sẵn lựa chọn',
+    ask: 'Hỏi câu gì để người ta trả lời được bằng một, hai chữ?' },
+];
+const frame = `Bạn từng [CẢNH NGƯỜI ĐỌC HAY GẶP] rồi [HỌ LÀM GÌ LÚC ĐÓ: im, né, nhờ người khác] chưa?
+
+[CÂU HỎI VỀ ĐIỀU HỌ MUỐN LÀM ĐƯỢC]
+
+4 buổi đầu, bạn tập đúng 3 thứ: [VIỆC 1], [VIỆC 2] và [VIỆC 3].
+
+Mình dạy [ONLINE / OFFLINE], [1 KÈM 1 / NHÓM MẤY NGƯỜI], mỗi buổi [SỐ] phút.
+
+Bạn hay kẹt lúc nào nhất: [LỰA CHỌN 1], [LỰA CHỌN 2] hay [LỰA CHỌN 3]?`;
+const samples = [
+  { label: 'Người đi làm', text: `Năm 2026, cứ họp tiếng Anh là bạn tắt mic. Năm 2027, bạn muốn nói được câu nào đầu tiên?
+
+4 buổi đầu, bạn tập ba câu: chào cả phòng, xin người ta nói lại, và báo việc mình đang làm.
+
+Mình dạy online 1 kèm 1, mỗi buổi 60 phút, sau giờ làm.
+
+Bạn hay kẹt lúc nào: họp, gọi điện, hay viết email?` },
+  { label: 'Phụ huynh có con nhát nói', text: `Ở nhà bé nói cả ngày. Vào giờ tiếng Anh, cô hỏi "What's your name?" là bé cúi mặt.
+
+4 buổi đầu, bé chưa phải nói câu dài. Buổi 1 bé chỉ trả lời yes hoặc no. Tới buổi 4, bé tập tự nói tên, tuổi và món mình thích.
+
+Em dạy online 1 kèm 1, mỗi buổi 45 phút. Sau buổi em gửi ba mẹ một đoạn ghi âm bé nói.
+
+Bé nhà mình ngại nhất lúc nào: gặp cô lạ, sợ nói sai, hay không hiểu câu hỏi ạ?` },
+  { label: 'Người mất gốc', text: `Bạn tải app học từ vựng, học được 5 ngày rồi bỏ. Lần sau mở lại, vẫn bắt đầu từ "hello".
+
+4 buổi đầu, mình không dạy từ mới tràn lan. Bạn tập đúng 3 mẫu: "I need...", "I want to...", "Can I...?", rồi ghép với việc bạn làm mỗi ngày.
+
+Mình dạy online nhóm 3 người, mỗi buổi 60 phút, ai cũng tới lượt nói.
+
+Bạn bỏ dở lần trước vì lý do nào: quá khó, không có giờ, hay học một mình thấy chán?` },
+];
+const swaps = [
+  ['Nhận dạy mọi trình độ', 'Mình nhận người đi làm, đọc email được nhưng chưa dám nói'],
+  ['Phương pháp hiện đại', 'Mỗi buổi 60 phút, bạn nói ít nhất 30 phút'],
+  ['Giáo viên giàu kinh nghiệm', 'Mình từng [việc bạn làm thật], nên hay cho học viên tập [tình huống]'],
+  ['Cam kết giỏi sau 3 tháng', 'Sau 4 buổi, bạn tự giới thiệu được trong 1 phút, mình ghi âm buổi 1 và buổi 4 để bạn nghe lại'],
+  ['Số lượng có hạn, nhanh tay', 'Mình còn trống tối thứ 3 và sáng thứ 7'],
+];
+const replies = [
+  { label: 'Họ trả lời câu hỏi trong bài: "Họp."', text: `Buổi họp tới của bạn là hôm nào? Mình tập thử với bạn 15 phút trước hôm đó nhé.` },
+  { label: 'Phụ huynh trả lời: "Bé sợ nói sai."', text: `Dạ em hiểu. Bé đang học lớp mấy ạ? Em cho bé thử 30 phút, bé chỉ cần trả lời yes hoặc no. Tối thứ 4 hay sáng thứ 7 tiện hơn cho mình ạ?` },
+  { label: 'Họ chỉ nhắn: "Xin thông tin."', text: `Chào bạn, mình hỏi 1 câu để gửi đúng phần bạn cần nhé: bạn học để đi làm, đi thi, hay cho bé nhà mình?` },
+  { label: 'Họ hỏi luôn học phí', text: `Dạ [HỌC PHÍ] một buổi [SỐ] phút, [1 KÈM 1 / NHÓM MẤY NGƯỜI]. Bạn đang muốn nói tốt hơn ở chỗ nào trước, để mình nói bạn nghe 4 buổi đầu tập gì?` },
+];
+const checks = [
+  'Dòng đầu tả một cảnh, không có tên lớp hay chữ "khai giảng".',
+  'Đọc xong 2 dòng đầu, người bạn muốn dạy nhận ra mình trong đó.',
+  'Dòng giữa kể được 3 việc cụ thể trong 4 buổi đầu, và bạn thật sự sẽ dạy như vậy.',
+  'Câu cuối trả lời được bằng một, hai chữ.',
+  'Không có câu nào mà lớp khác chép về dùng y nguyên được.',
+];
+---
+<Grow gift="marketing" title="Viết bài quảng cáo khoá học: sửa đúng 3 dòng" lead="Bài có like mà không ai nhắn, thường vì cả bài nói về lớp của bạn. Làm theo 4 bước dưới đây để đổi sang nói về người đọc.">
+  <section aria-labelledby="b1">
+    <h2 id="b1">1. Ba dòng cần sửa</h2>
+    <ol class="grid gap-4">
+      {lines.map((l) => (
+        <li class="rounded-3xl bg-white p-5 ring-1 ring-sky/60">
+          <p class="text-sm font-extrabold text-glow">{l.no}</p>
+          <p class="bo mt-1">{l.bad}</p>
+          <p class="text-lg font-extrabold text-heading">{l.good}</p>
+          <p class="mt-2"><strong>Tự hỏi:</strong> {l.ask}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section aria-labelledby="b2">
+    <h2 id="b2">2. Khung để điền</h2>
+    <p>Chép về, thay chỗ tô vàng bằng chuyện thật của lớp bạn. Chọn một nhóm người đọc cho mỗi bài.</p>
+    <Chep label="Khung bài 3 dòng" text={frame} />
+  </section>
+
+  <section aria-labelledby="b3">
+    <h2 id="b3">3. Ba bài mẫu</h2>
+    <p>Đây là ví dụ. Đổi số phút, giờ dạy và 3 việc cho đúng lớp của bạn trước khi đăng.</p>
+    {samples.map((s) => <Chep label={`Ví dụ: ${s.label}`} text={s.text} />)}
+  </section>
+
+  <section aria-labelledby="b3b">
+    <h2 id="b3b">Câu nên bỏ, câu nên thay</h2>
+    <ul class="grid gap-3">
+      {swaps.map(([bad, good]) => (
+        <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><span class="bo block">{bad}</span><span class="mt-1 block font-bold text-heading">{good}</span></li>
+      ))}
+    </ul>
+    <p>Chỉ viết điều bạn làm thật. Câu nào chưa làm được thì bỏ, đừng chép.</p>
+  </section>
+
+  <section aria-labelledby="b4">
+    <h2 id="b4">4. Có người nhắn thì đáp gì</h2>
+    <p>Mỗi tin một ý, kết bằng một câu hỏi hoặc hai giờ để chọn.</p>
+    {replies.map((r) => <Chep label={r.label} text={r.text} />)}
+  </section>
+
+  <section aria-labelledby="b5">
+    <h2 id="b5">Trước khi bấm đăng</h2>
+    <ul class="grid gap-2">
+      {checks.map((c) => (
+        <li><label class="flex cursor-pointer items-start gap-3 rounded-2xl bg-white p-4 ring-1 ring-sky/60"><input type="checkbox" class="mt-1 size-5 shrink-0 accent-[#2f6fe0]" /><span>{c}</span></label></li>
+      ))}
+    </ul>
+    <p>Đăng xong 2 ngày mà chưa ai nhắn thì đổi dòng đầu sang cảnh khác, giữ nguyên hai dòng còn lại. Đổi từng dòng một, bạn mới biết dòng nào có tác dụng.</p>
+  </section>
+</Grow>

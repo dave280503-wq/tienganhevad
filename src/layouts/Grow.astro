@@ -1,0 +1,63 @@
+---
+// Khung chung cho 4 trang bài của /grow. Ai chưa điền thông tin thì được đưa về /grow (nhớ sẵn món quà đang xem).
+import Base from './Base.astro';
+import { gifts, type GiftId } from '../grow/qua';
+interface Props { gift: GiftId; title: string; lead: string; ask?: boolean; }
+const { gift, title, lead, ask = true } = Astro.props;
+const g = gifts.find((x) => x.id === gift)!;
+---
+<Base title={title} description={lead} image="/og/grow.jpg" noindex>
+  <header class="page-hero">
+    <div class="mx-auto max-w-3xl px-5 pb-20 pt-24 sm:px-8 sm:pb-24 sm:pt-28">
+      <p class="w-fit rounded-full bg-gold px-3.5 py-1 text-sm font-extrabold text-deep">Quà {g.key}</p>
+      <h1 class="mt-3 text-balance text-[1.9rem] font-extrabold leading-tight sm:text-5xl">{title}</h1>
+      <p class="mt-4 text-lg leading-relaxed text-ink">{lead}</p>
+    </div>
+  </header>
+  <div class="sheet theme-light" data-grow-gift={gift}>
+    <div class="grow-body mx-auto grid max-w-3xl gap-12 px-5 py-10 sm:px-8 sm:py-14 [&>*]:min-w-0">
+      <slot />
+      {ask && (
+        <section class="theme-dark rounded-[2rem] p-6 sm:p-8" aria-labelledby="hoi">
+          <h2 id="hoi" class="text-2xl">Bạn đang dạy mấy học viên, kẹt nhất chỗ nào?</h2>
+          <p class="mt-3">Trả lời mình ngay trong tin nhắn đã gửi bạn link này. Hoặc đặt một buổi trial, mình cùng bạn vạch việc cần làm 3-6 tháng tới.</p>
+          <a href="/grow/trial" class="btn btn-cta mt-5 w-full sm:w-auto">Xem buổi trial</a>
+        </section>
+      )}
+      <p class="text-center"><a href="/grow?doi=1" class="inline-block py-3 font-bold text-glow underline underline-offset-4">Xem quà khác</a></p>
+    </div>
+  </div>
+</Base>
+<style is:global>
+  .grow-body h2 { font-size: 1.5rem; }
+  .grow-body h3 { font-size: 1.125rem; }
+  .grow-body section { display: grid; gap: 1rem; }
+  .grow-body section > * { min-width: 0; margin-top: 0; }
+  .grow-body p, .grow-body li { line-height: 1.65; }
+  .grow-body .bo { color: #b3262b; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  @media (min-width: 640px) { .grow-body h2 { font-size: 1.875rem; } }
+</style>
+<script>
+  import { readLead } from '../grow/luu';
+  document.addEventListener('astro:page-load', () => {
+    const page = document.querySelector<HTMLElement>('[data-grow-gift]');
+    if (!page || readLead()) return;
+    // Trình duyệt chặn lưu thì cứ cho đọc, không đưa đi vòng quanh
+    try { localStorage.setItem('evad-grow-thu', '1'); localStorage.removeItem('evad-grow-thu'); } catch { return; }
+    location.replace(`/grow?qua=${page.dataset.growGift}`);
+  });
+  document.addEventListener('click', async (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-copy]');
+    if (!btn) return;
+    const text = btn.dataset.copy!;
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch {
+      // Trình duyệt trong app Facebook, TikTok có khi chặn clipboard
+      const t = document.createElement('textarea');
+      t.value = text; t.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(t); t.select();
+      ok = document.execCommand('copy'); t.remove();
+    }
+    btn.textContent = ok ? 'Đã chép' : 'Giữ chữ để chép';
+    setTimeout(() => { btn.textContent = 'Chép'; }, 2000);
+  });
+</script>

@@ -1,0 +1,16 @@
+---
+// Khối chữ để chép: tiêu đề nhỏ, nút Chép, nội dung giữ nguyên xuống dòng. Chỗ [cần điền] được tô vàng.
+interface Props { text: string; label?: string; note?: string; tall?: boolean; }
+const { text, label, note, tall } = Astro.props;
+const body = text.trim();
+const esc = body.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+  .replace(/\[[^\]\d][^\]]*\]/g, '<mark class="rounded bg-gold/45 px-0.5 text-heading">$&</mark>');
+---
+<div class="overflow-hidden rounded-3xl bg-white ring-1 ring-sky/60">
+  <div class="flex items-center justify-between gap-3 bg-baby px-4 py-2 sm:px-5">
+    <p class="text-sm font-bold text-heading">{label}</p>
+    <button type="button" data-copy={body} class="min-h-11 shrink-0 rounded-full bg-azure px-5 text-sm font-bold text-white transition active:scale-95">Chép</button>
+  </div>
+  <div class:list={['whitespace-pre-line break-words px-4 py-4 text-[0.98rem] leading-relaxed text-ink sm:px-5', tall && 'max-h-80 overflow-y-auto']} tabindex={tall ? 0 : undefined} set:html={esc} />
+  {note && <p class="border-t border-sky/40 px-4 py-3 text-sm text-ink/80 sm:px-5">{note}</p>}
+</div>
