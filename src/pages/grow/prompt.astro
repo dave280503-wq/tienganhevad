@@ -5,6 +5,7 @@ import Grow from '../../layouts/Grow.astro';
 import Chep from '../../components/Chep.astro';
 import p1 from '../../grow/prompt-1.txt?raw';
 import p2 from '../../grow/prompt-2.txt?raw';
+import p3 from '../../grow/prompt-3.txt?raw';
 
 const filled = `THÔNG TIN CỦA MÌNH
 - Mình tên: Lan, xưng là em, gọi khách là anh chị
@@ -30,12 +31,12 @@ const weekly = [
   ['Thứ 6', 'Chạy Prompt 2, quay màn hình, lồng giọng, xem lại từng chữ rồi đăng.'],
 ];
 ---
-<Grow gift="prompt" toc={[['can', 'Bạn sẽ có gì, cần gì'], ['b1', 'Ra kịch bản'], ['b2', 'Dựng hoạt hình'], ['b3', 'Thành video'], ['tuan', 'Làm đều mỗi tuần']]} title="Prompt tạo video hoạt hình cho lớp của bạn" lead="Hai prompt: một cái viết kịch bản 4 câu, một cái dựng thành hoạt hình chạy trên màn hình. Bạn quay màn hình lại, lồng giọng vào là có video.">
+<Grow gift="prompt" toc={[['can', 'Bạn sẽ có gì, cần gì'], ['b1', 'Ra kịch bản'], ['b2', 'Dựng hoạt hình'], ['giong', 'Lấy giọng đọc miễn phí'], ['b3', 'Thành video'], ['tuan', 'Làm đều mỗi tuần']]} title="Prompt tạo video hoạt hình cho lớp của bạn" lead="Prompt viết kịch bản 4 câu, prompt dựng thành hoạt hình, và cách lấy giọng đọc miễn phí. Quay màn hình lại, lồng giọng vào là có video.">
   <section aria-labelledby="can">
     <h2 id="can" data-so="1">Bạn sẽ có gì, cần gì</h2>
     <ul class="grid gap-3">
       <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-heading">AI làm:</strong> kịch bản, chữ trên hình, caption, và một file hoạt hình khoảng 30 giây chưa có tiếng.</li>
-      <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-heading">Bạn làm:</strong> đọc giọng, quay màn hình, ghép hai thứ trong CapCut.</li>
+      <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-heading">Bạn làm:</strong> lấy giọng đọc (tự ghi âm, hoặc giọng máy miễn phí của Azure), quay màn hình, ghép hai thứ trong CapCut.</li>
       <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-heading">Công cụ:</strong> Claude (claude.ai). Mình chạy thử hai prompt này bằng Claude. AI khác viết được code HTML cũng dùng được, nhưng mình chưa thử.</li>
     </ul>
     <p>Mỗi lần chạy, hình ra một kiểu và có chỗ cần nhờ AI sửa lại. Video của mình được chỉnh thêm từng cảnh nên mượt hơn. Dưới đây là kết quả của một lần chạy thử, chưa sửa gì.</p>
@@ -66,10 +67,23 @@ const weekly = [
     {fixes.map((f) => <Chep label={f.label} text={f.text} />)}
   </section>
 
+  <section aria-labelledby="giong">
+    <h2 id="giong" data-so="4">Lấy giọng đọc miễn phí</h2>
+    <p>Tự ghi âm bằng điện thoại là nhanh nhất. Ngại giọng mình thì dùng giọng máy của Azure: gói Free F0 cho 500.000 ký tự mỗi tháng, dư cho 1 tuần 1 video. Video để quảng cáo thì xem điều khoản dùng giọng của gói Free trước, Prompt 3 có sẵn câu hỏi đó.</p>
+    <ol class="grid list-decimal gap-2 pl-5 marker:font-extrabold marker:text-glow">
+      <li>Tạo tài khoản Azure. Cần một thẻ để xác minh.</li>
+      <li>Tạo <strong>Speech resource</strong>, chọn gói <strong>Free F0</strong>.</li>
+      <li>Vào Speech Studio (speech.microsoft.com), mở <strong>Audio Content Creation</strong>.</li>
+      <li>Dán lời thoại, chọn giọng <strong>HoaiMy</strong> (nữ) hoặc <strong>NamMinh</strong> (nam), bấm <strong>Export</strong> để lấy file mp3.</li>
+    </ol>
+    <h3>Vướng chỗ nào, để AI chỉ từng bước</h3>
+    <Chep label="Prompt 3: AI chỉ lấy giọng Azure" text={p3} tall />
+  </section>
+
   <section aria-labelledby="b3">
-    <h2 id="b3" data-so="4">Thành video</h2>
+    <h2 id="b3" data-so="5">Thành video</h2>
     <ol class="grid list-decimal gap-3 pl-5 marker:font-extrabold marker:text-glow">
-      <li>Ghi âm 4 câu thoại bằng điện thoại, trong phòng yên. Bấm giờ xem mỗi câu dài mấy giây.</li>
+      <li>Mở file giọng vừa có, xem mỗi câu dài mấy giây.</li>
       <li>Nhắn AI đổi <strong>GIAY</strong> theo số giây vừa đo, cộng thêm nửa giây mỗi cảnh.</li>
       <li>Mở hoạt hình toàn màn hình, bật quay màn hình của điện thoại hoặc máy tính, rồi bấm chạy.</li>
       <li>Vào CapCut, đặt khung 9:16, cắt bỏ đoạn đếm 3-2-1, thả file giọng vào.</li>
@@ -79,7 +93,7 @@ const weekly = [
   </section>
 
   <section aria-labelledby="tuan">
-    <h2 id="tuan" data-so="5">Làm đều: 1 tuần 1 video</h2>
+    <h2 id="tuan" data-so="6">Làm đều: 1 tuần 1 video</h2>
     <ul class="grid gap-2">
       {weekly.map(([d, t]) => <li class="flex gap-4 rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="w-14 shrink-0 text-glow">{d}</strong><span>{t}</span></li>)}
     </ul>

@@ -12,7 +12,7 @@ export const gifts: Gift[] = [
   { id: 'marketing', key: 'Marketing', title: 'Cách viết bài quảng cáo khoá học', open: 'Mở quà Marketing', img: marketing,
     alt: 'Duy ngồi trước bài đăng còn trống, chưa biết viết gì', has: ['Khung 3 dòng để điền', '3 bài mẫu', 'Câu đáp khi có người nhắn'], tone: '#b0481a', soft: '#fdeadc' },
   { id: 'prompt', key: 'Prompt', title: 'Prompt tạo video cho lớp của bạn', open: 'Mở quà Prompt', img: prompt,
-    alt: 'Duy đưa 4 câu cho AI trên laptop', has: ['Prompt viết kịch bản', 'Prompt dựng hoạt hình', 'Cách ghép thành video'], tone: '#6f45b5', soft: '#eee6fb' },
+    alt: 'Duy đưa 4 câu cho AI trên laptop', has: ['Prompt viết kịch bản', 'Prompt dựng hoạt hình', 'Cách lấy giọng đọc miễn phí'], tone: '#6f45b5', soft: '#eee6fb' },
   { id: 'sale', key: 'Sale', title: 'Kịch bản chốt sale bằng tin nhắn', open: 'Mở quà Sale', img: sale,
     alt: 'Duy giữa mười tin nhắn hỏi học phí', has: ['Đáp khi hỏi giá, chê mắc', 'Đáp khi học thử xong im', 'Tin xác nhận đăng ký'], tone: '#1b7553', soft: '#def3e7' },
   { id: 'trial', key: 'Trial', title: 'Buổi Trial Coaching 1:1 với Duy', open: 'Đăng kí Trial miễn phí', img: trial,

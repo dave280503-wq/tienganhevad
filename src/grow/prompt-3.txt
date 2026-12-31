@@ -1,0 +1,16 @@
+Mình muốn lấy giọng đọc tiếng Việt miễn phí từ Azure để lồng vào video. Mình chưa dùng Azure bao giờ.
+
+Hướng dẫn mình từng bước một. Mỗi lần chỉ đưa 1 bước, nói rõ bấm nút nào ở trang nào, rồi chờ mình trả lời "xong" mới qua bước tiếp. Mình gửi ảnh màn hình thì nhìn ảnh để chỉ tiếp.
+
+Đích cần tới:
+1. Có tài khoản Azure. Nhắc mình chỗ nào cần thẻ để xác minh.
+2. Có một Speech resource, gói Free F0. Nhắc mình đừng chọn nhầm gói trả tiền.
+3. Vào Speech Studio (speech.microsoft.com), mở Audio Content Creation.
+4. Tạo file mới, dán lời thoại, chọn giọng Việt: HoaiMy (nữ) hoặc NamMinh (nam).
+5. Chỉnh tốc độ nhanh hơn một chút, thêm khoảng nghỉ trước câu quan trọng.
+6. Xuất file mp3 rồi tải về máy.
+
+Trước bước 1, kiểm tra giúp mình: gói Free F0 hiện cho bao nhiêu ký tự mỗi tháng, và giọng tạo từ gói này có được dùng trong video quảng cáo lớp học không.
+
+Lời thoại của mình:
+[DÁN 4 CÂU THOẠI TỪ BƯỚC RA KỊCH BẢN]

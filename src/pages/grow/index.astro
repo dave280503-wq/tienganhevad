@@ -49,11 +49,13 @@ const formats = ['Online 1 kèm 1', 'Online nhóm', 'Offline 1 kèm 1', 'Offline
         <ul class="grid gap-6 md:grid-cols-2" data-grow-list>
           {gifts.map((g) => (
             <li data-gift={g.id}>
-              <a href={`/grow/${g.id}`} class="the group relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-card transition hover:-translate-y-1 active:scale-[0.98]" style={`--tone:${g.tone};--soft:${g.soft}`}>
-                <span data-yours hidden class="absolute left-4 top-4 z-10 rounded-full bg-gold px-4 py-1.5 text-sm font-extrabold text-deep shadow-lg">Quà bạn xin</span>
-                <span class="block overflow-hidden"><Image src={g.img} alt={g.alt} widths={[400, 800]} sizes="(min-width: 768px) 440px, 92vw" loading="eager" class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105" /></span>
+              <a href={`/grow/${g.id}`} class="group flex h-full flex-col overflow-hidden rounded-[2rem] bg-white shadow-card transition hover:-translate-y-1 active:scale-[0.98]" style={`--tone:${g.tone};--soft:${g.soft}`}>
+                <span class="block overflow-hidden"><Image src={g.img} alt={g.alt} widths={[400, 800]} sizes="(min-width: 768px) 440px, 92vw" loading="eager" class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" /></span>
                 <span class="flex flex-1 flex-col p-5 sm:p-6">
-                  <span class="w-fit rounded-full px-4 py-1.5 text-base font-extrabold text-white" style="background:var(--tone)">{g.key}</span>
+                  <span class="flex flex-wrap gap-2 text-base font-extrabold">
+                    <span class="rounded-full px-4 py-1.5 text-white" style="background:var(--tone)">{g.key}</span>
+                    <span data-yours hidden class="rounded-full bg-gold px-4 py-1.5 text-deep">Quà bạn xin</span>
+                  </span>
                   <span class="mt-3 block text-balance text-2xl font-extrabold leading-tight text-heading">{g.title}</span>
                   <span class="mb-5 mt-3 grid gap-1.5">
                     {g.has.map((x) => (
