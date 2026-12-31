@@ -4,7 +4,7 @@ interface Props { text: string; label?: string; note?: string; tall?: boolean; }
 const { text, label, note, tall } = Astro.props;
 const body = text.trim();
 const esc = body.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-  .replace(/\[[^\]\d][^\]]*\]/g, '<mark class="rounded bg-gold/45 px-0.5 text-heading">$&</mark>');
+  .replace(/\[(?![\d, ]+\])[^\]]+\]/g, '<mark class="rounded bg-gold/45 px-0.5 text-heading">$&</mark>');
 ---
 <div class="overflow-hidden rounded-3xl bg-white ring-1 ring-sky/60">
   <div class="flex items-center justify-between gap-3 bg-baby px-4 py-2 sm:px-5">

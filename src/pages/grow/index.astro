@@ -15,7 +15,7 @@ const formats = ['Online 1 kèm 1', 'Online nhóm', 'Offline 1 kèm 1', 'Offline
   </header>
   <div class="sheet theme-light">
     <div class="mx-auto max-w-2xl px-5 py-10 sm:px-8 sm:py-14">
-      <form data-grow-form class="rounded-[2rem] bg-white p-5 shadow-card ring-1 ring-sky/40 sm:p-8">
+      <form data-grow-form method="post" class="rounded-[2rem] bg-white p-5 shadow-card ring-1 ring-sky/40 sm:p-8">
         <label class="block text-sm font-bold text-heading">Tên của bạn
           <input name="name" type="text" required maxlength="80" autocomplete="name" placeholder="Nguyễn Văn A" class={input} />
         </label>
@@ -86,6 +86,7 @@ const formats = ['Online 1 kèm 1', 'Online nhóm', 'Offline 1 kèm 1', 'Offline
     show(lead ? 'pick' : 'form');
   });
 
+  // true (capture): chạy trước ClientRouter, nếu không nó tự chuyển trang và đưa tên, email lên địa chỉ web
   document.addEventListener('submit', (e) => {
     const form = (e.target as HTMLElement).closest<HTMLFormElement>('[data-grow-form]');
     if (!form) return;
@@ -106,7 +107,7 @@ const formats = ['Online 1 kèm 1', 'Online nhóm', 'Offline 1 kèm 1', 'Offline
     if (!get('website')) saveLead(lead);
     show('pick');
     scrollTo({ top: 0 });
-  });
+  }, true);
 
   document.addEventListener('click', (e) => {
     const t = e.target as HTMLElement;
