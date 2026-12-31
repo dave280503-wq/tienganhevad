@@ -58,6 +58,11 @@ const isTrial = gift === 'trial';
       </nav>
     </div>
   </div>
+  {!isTrial && (
+    <div data-thanh-trial class="fixed inset-x-0 bottom-0 z-40 translate-y-full bg-deep/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-10px_30px_-12px_rgb(2_8_24/0.6)] transition-transform duration-300 invisible data-[on]:visible data-[on]:translate-y-0">
+      <a href="/grow/trial" class="btn btn-cta mx-auto flex w-full max-w-md">Đăng kí Trial Coaching MIỄN PHÍ</a>
+    </div>
+  )}
 </Base>
 <style is:global>
   .grow-body h2 { font-size: 1.5rem; }
@@ -79,6 +84,17 @@ const isTrial = gift === 'trial';
     // Trình duyệt chặn lưu thì cứ cho đọc, không đưa đi vòng quanh
     try { localStorage.setItem('evad-grow-thu', '1'); localStorage.removeItem('evad-grow-thu'); } catch { return; }
     location.replace(`/grow?qua=${page.dataset.growGift}`);
+  });
+  // Thanh nút Trial cuối màn hình: chỉ hiện khi không thấy nút Trial nào khác trong bài
+  document.addEventListener('astro:page-load', () => {
+    const bar = document.querySelector<HTMLElement>('[data-thanh-trial]');
+    if (!bar) return;
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((es) => {
+      for (const x of es) x.isIntersecting ? seen.add(x.target) : seen.delete(x.target);
+      bar.toggleAttribute('data-on', seen.size === 0);
+    });
+    document.querySelectorAll('.nut-trial, footer').forEach((x) => io.observe(x));
   });
   document.addEventListener('click', async (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-copy]');
