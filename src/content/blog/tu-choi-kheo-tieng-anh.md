@@ -113,7 +113,7 @@ Dùng khi đã từ chối một lần mà người kia vẫn nài. Nói chậm,
 | I'm just looking, thanks. | Trung tính | Trong cửa hàng |
 | Thanks, but it's not for me. | Rõ ràng | Từ chối dứt khoát |
 
-Nếu muốn đổi cách xin lỗi cho đỡ lặp *"Sorry"*, bạn xem thêm bài [xin lỗi tiếng Anh ngoài "Sorry"](/blog/xin-loi-tieng-anh). Còn khi người ta bảo bạn tự quyết, bài [“tùy bạn” tiếng Anh là gì](/blog/tuy-ban-tieng-anh) sẽ giúp bạn đáp cho tự nhiên.
+Nếu muốn đổi cách xin lỗi cho đỡ lặp *"Sorry"*, bạn xem thêm bài [xin lỗi tiếng Anh ngoài "Sorry"](/blog/xin-loi-tieng-anh). Còn khi người ta bảo bạn tự quyết, bài [“tùy bạn” tiếng Anh là gì](/blog/tuy-ban-tieng-anh) sẽ giúp bạn đáp cho tự nhiên. Ngược lại, khi muốn gật đầu với ý của ai đó, bạn có thể dùng [15 cách nói "tôi đồng ý" bằng tiếng Anh](/blog/toi-dong-y-tieng-anh).
 
 ## Tóm lại
 
