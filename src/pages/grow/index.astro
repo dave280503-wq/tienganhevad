@@ -101,6 +101,7 @@ const formats = ['Online 1 kèm 1', 'Online nhóm', 'Offline 1 kèm 1', 'Offline
     if (!format.length) { form.querySelector<HTMLInputElement>('[name=format]')!.focus(); return; }
     let source = '';
     try { source = new URLSearchParams(location.search).get('utm_source') || (document.referrer && new URL(document.referrer).host) || ''; } catch {}
+    if (source === location.host) source = '';
     lead = { id: lead?.id ?? newId(), name: get('name'), email: get('email'), subject: get('subject'), format, source };
     keepLead(lead);
     // Ô ẩn có chữ là máy tự điền: không lưu
