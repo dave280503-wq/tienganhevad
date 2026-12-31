@@ -3,6 +3,7 @@
 // Giá: theo video (báo giá kèm 1 câu hỏi); ai kể tình hình trước thì hỏi thêm rồi mới báo giá.
 import Grow from '../../layouts/Grow.astro';
 import Chep from '../../components/Chep.astro';
+import MoiTrial from '../../components/MoiTrial.astro';
 
 const cases = [
   { h: 'Họ hỏi: "Học phí sao em?"', why: 'Chỉ gửi một con số thì họ chỉ còn cách so giá. Báo giá kèm một câu hỏi để biết họ cần gì.',
@@ -56,14 +57,15 @@ Em gửi link lớp trước buổi đầu 15 phút. Chị xem đúng hết chư
       <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-heading">Mỗi tin một ý, kết bằng câu dễ đáp.</strong> "Thứ 3 hay thứ 5?" dễ trả lời hơn "chị thấy sao ạ?".</li>
     </ol>
   </section>
-  {cases.map((c, i) => (
+  {cases.map((c, i) => (<>
     <section aria-labelledby={`c${i}`}>
       <h2 id={`c${i}`} data-so={i + 1}>{c.h}</h2>
       <p>{c.why}</p>
       {c.msgs.map((m) => <Chep label={m.label} text={m.text} />)}
       {c.tip && <p class="rounded-2xl bg-gold/25 p-4 font-semibold text-heading">{c.tip}</p>}
     </section>
-  ))}
+    {i === 2 && <MoiTrial />}
+  </>))}
   <section aria-labelledby="ghi">
     <h2 id="ghi">Ghi lại để biết mình rớt ở đâu</h2>
     <p>Với mỗi người hỏi, ghi 4 thứ: ngày hỏi, họ lo gì, đang ở lúc nào trong 6 lúc trên, ngày nhắn lại. Sau 10 người, xem đa số dừng ở lúc nào rồi sửa đúng tin đó trước.</p>

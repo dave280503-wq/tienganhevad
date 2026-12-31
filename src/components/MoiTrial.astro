@@ -1,0 +1,9 @@
+---
+// Nút mời Trial đặt giữa bài quà. Chữ trên nút là lời của Duy, giữ nguyên.
+import { Image } from 'astro:assets';
+import trial from '../assets/grow/trial.jpg';
+---
+<aside class="flex flex-col items-center gap-4 rounded-[2rem] bg-baby p-5 sm:flex-row sm:gap-6 sm:p-6" aria-label="Trial Coaching">
+  <Image src={trial} alt="" width={192} height={192} fit="cover" class="size-20 shrink-0 rounded-full object-cover ring-4 ring-white sm:size-24" />
+  <a href="/grow/trial" class="btn btn-cta nut-trial !w-full sm:!w-auto sm:flex-1">Mình muốn có thêm các tips hay như vậy, tham gia Trial Coaching</a>
+</aside>

@@ -3,6 +3,7 @@
 // Lời prompt ở src/grow/prompt-1.txt và prompt-2.txt. public/grow/vi-du.html là kết quả một lần chạy thử.
 import Grow from '../../layouts/Grow.astro';
 import Chep from '../../components/Chep.astro';
+import MoiTrial from '../../components/MoiTrial.astro';
 import p1 from '../../grow/prompt-1.txt?raw';
 import p2 from '../../grow/prompt-2.txt?raw';
 import p3 from '../../grow/prompt-3.txt?raw';
@@ -66,6 +67,8 @@ const weekly = [
     <h3>Chưa ưng thì nhắn tiếp</h3>
     {fixes.map((f) => <Chep label={f.label} text={f.text} />)}
   </section>
+
+  <MoiTrial />
 
   <section aria-labelledby="giong">
     <h2 id="giong" data-so="4">Lấy giọng đọc miễn phí</h2>

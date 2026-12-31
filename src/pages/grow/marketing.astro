@@ -2,6 +2,7 @@
 // Quà "Marketing": bài quảng cáo khoá học, khớp với video "30 like, 0 tin nhắn" (sửa 3 dòng).
 import Grow from '../../layouts/Grow.astro';
 import Chep from '../../components/Chep.astro';
+import MoiTrial from '../../components/MoiTrial.astro';
 
 const lines = [
   { no: 'Dòng đầu', bad: 'Khai giảng lớp tiếng Anh 2027!', good: 'Một cảnh người đọc từng gặp',
@@ -90,6 +91,8 @@ const checks = [
     <p>Đây là ví dụ. Đổi số phút, giờ dạy và 3 việc cho đúng lớp của bạn trước khi đăng.</p>
     {samples.map((s) => <Chep label={`Ví dụ: ${s.label}`} text={s.text} />)}
   </section>
+
+  <MoiTrial />
 
   <section aria-labelledby="b3b">
     <h2 id="b3b" data-so="4">Câu nên bỏ, câu nên thay</h2>
