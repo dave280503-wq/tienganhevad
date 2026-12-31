@@ -7,7 +7,7 @@ const { next, endpoint } = Astro.props;
 const input = 'mt-1.5 block min-h-13 w-full rounded-2xl border-2 border-sky/60 bg-mist px-4 text-base font-semibold text-heading placeholder:font-normal placeholder:text-ink/60 focus:border-azure focus:outline-none';
 ---
 <dialog id="join" aria-labelledby="join-h" class="theme-light m-auto w-[calc(100%-2rem)] max-w-md rounded-[2rem] p-0 shadow-lift backdrop:bg-deep/80 backdrop:backdrop-blur-sm">
-  <form data-join-form data-next={next} data-endpoint={endpoint || undefined} class="relative p-6 sm:p-8">
+  <form method="post" data-join-form data-next={next} data-endpoint={endpoint || undefined} class="relative p-6 sm:p-8">
     <button type="button" data-join-close aria-label="Đóng" class="absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-baby text-2xl font-bold text-heading transition active:scale-90">×</button>
     <h2 id="join-h" class="pr-12 text-2xl font-extrabold">Đăng ký Coaching 1-1</h2>
     <p class="mt-2 text-ink/80">Điền tên và email để sang bước thanh toán.</p>
@@ -33,6 +33,7 @@ const input = 'mt-1.5 block min-h-13 w-full rounded-2xl border-2 border-sky/60 b
     // Bấm nút × hoặc bấm ra nền ngoài thì đóng
     else if (el.closest('[data-join-close]') || el === dialog) dialog.close();
   });
+  // Bắt ở pha capture để chạy trước ClientRouter; nếu không, ClientRouter gửi form kiểu GET và tên, email nằm trong địa chỉ trang.
   document.addEventListener('submit', (e) => {
     const form = (e.target as HTMLElement).closest<HTMLFormElement>('[data-join-form]');
     if (!form) return;
@@ -50,5 +51,5 @@ const input = 'mt-1.5 block min-h-13 w-full rounded-2xl border-2 border-sky/60 b
       .catch(() => {});
     form.closest('dialog')?.close();
     navigate(form.dataset.next!);
-  });
+  }, true);
 </script>
