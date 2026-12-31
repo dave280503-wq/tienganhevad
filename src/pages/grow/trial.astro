@@ -4,9 +4,28 @@
 import Grow from '../../layouts/Grow.astro';
 import { trialLine } from '../../grow/qua';
 const input = 'mt-1.5 block min-h-13 w-full rounded-2xl border-2 border-sky/60 bg-mist px-4 py-3 text-base font-semibold text-heading placeholder:font-normal placeholder:text-ink/60 focus:border-azure focus:outline-none';
+const plan = [
+  ['Xem lớp bạn đang kẹt ở đâu', 'Bạn mang theo bài đăng gần nhất, hoặc một đoạn tin nhắn với khách đã che tên.'],
+  ['Chỉ ra chỗ cần sửa trước', 'Sửa ngay trên bài đăng hoặc tin nhắn thật của bạn.'],
+  ['Chọn cùng bạn một việc làm liền', 'Một việc thôi, làm được ngay trong tuần đó.'],
+  ['Định hướng 3-6 tháng tới', 'Dạy ai, tìm học viên ở đâu, mỗi tháng xong việc gì.'],
+];
 const times = ['Sáng', 'Trưa', 'Chiều', 'Tối'];
 ---
 <Grow gift="trial" title="Buổi Trial Coaching hoàn toàn miễn phí" lead={trialLine}>
+  <section aria-labelledby="co">
+    <h2 id="co">Ở buổi này Duy sẽ:</h2>
+    <ol class="grid gap-3 sm:grid-cols-2 sm:gap-4">
+      {plan.map(([t, d], i) => (
+        <li class="flex gap-4 rounded-3xl bg-white p-5 shadow-card ring-2 ring-sky/40">
+          <span aria-hidden="true" class="grid size-14 shrink-0 place-items-center rounded-2xl bg-gold text-3xl font-extrabold leading-none text-deep">{i + 1}</span>
+          <div><h3 class="!text-xl">{t}</h3><p class="mt-1.5">{d}</p></div>
+        </li>
+      ))}
+    </ol>
+    <a href="#dk" class="btn btn-cta nut-trial">Đăng kí buổi Trial, hoàn toàn MIỄN PHÍ</a>
+  </section>
+
   <section aria-labelledby="dk">
     <h2 id="dk">Đăng kí buổi Trial</h2>
     <form data-trial method="post" class="grid gap-6 rounded-[2rem] bg-white p-5 shadow-card ring-1 ring-sky/40 sm:p-8">
@@ -33,15 +52,6 @@ const times = ['Sáng', 'Trưa', 'Chiều', 'Tối'];
       <h3 class="!text-2xl">Mình nhận được rồi</h3>
       <p class="mt-2">Mình sẽ nhắn bạn qua Zalo để chốt ngày giờ và gửi link Meet.</p>
     </div>
-  </section>
-
-  <section aria-labelledby="co">
-    <h2 id="co">Trong buổi Trial</h2>
-    <ol class="grid gap-3">
-      <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-heading">Xem chỗ đang kẹt.</strong> Bạn mang theo bài đăng gần nhất, hoặc một đoạn tin nhắn với khách đã che tên.</li>
-      <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-heading">Chọn một việc gỡ trước.</strong> Một việc thôi, làm được ngay trong tuần đó.</li>
-      <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-heading">Định hướng 3-6 tháng tới.</strong> Dạy ai, tìm học viên ở đâu, mỗi tháng xong việc gì.</li>
-    </ol>
   </section>
 </Grow>
 <script>
