@@ -30,9 +30,9 @@ const weekly = [
   ['Thứ 6', 'Chạy Prompt 2, quay màn hình, lồng giọng, xem lại từng chữ rồi đăng.'],
 ];
 ---
-<Grow gift="prompt" title="Prompt tạo video hoạt hình cho lớp của bạn" lead="Hai prompt: một cái viết kịch bản 4 câu, một cái dựng thành hoạt hình chạy trên màn hình. Bạn quay màn hình lại, lồng giọng vào là có video.">
+<Grow gift="prompt" toc={[['can', 'Bạn sẽ có gì, cần gì'], ['b1', 'Ra kịch bản'], ['b2', 'Dựng hoạt hình'], ['b3', 'Thành video'], ['tuan', 'Làm đều mỗi tuần']]} title="Prompt tạo video hoạt hình cho lớp của bạn" lead="Hai prompt: một cái viết kịch bản 4 câu, một cái dựng thành hoạt hình chạy trên màn hình. Bạn quay màn hình lại, lồng giọng vào là có video.">
   <section aria-labelledby="can">
-    <h2 id="can">Bạn sẽ có gì, cần gì</h2>
+    <h2 id="can" data-so="1">Bạn sẽ có gì, cần gì</h2>
     <ul class="grid gap-3">
       <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-heading">AI làm:</strong> kịch bản, chữ trên hình, caption, và một file hoạt hình khoảng 30 giây chưa có tiếng.</li>
       <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-heading">Bạn làm:</strong> đọc giọng, quay màn hình, ghép hai thứ trong CapCut.</li>
@@ -46,7 +46,7 @@ const weekly = [
   </section>
 
   <section aria-labelledby="b1">
-    <h2 id="b1">Bước 1. Ra kịch bản</h2>
+    <h2 id="b1" data-so="2">Ra kịch bản</h2>
     <p>Mở một chat mới, dán prompt này, điền chỗ tô vàng rồi gửi. Câu khách hỏi nên chép đúng từng chữ từ tin nhắn cũ.</p>
     <Chep label="Prompt 1: kịch bản" text={p1} tall />
     <h3>Ví dụ điền xong</h3>
@@ -55,11 +55,11 @@ const weekly = [
     <ol class="grid gap-2">
       {out.map(([k, v]) => <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-glow">{k}.</strong> {v}</li>)}
     </ol>
-    <p>Đọc to một lần. Câu nào bạn không bao giờ nói ngoài đời thì sửa ngay trong chat đó trước khi qua bước 2.</p>
+    <p>Đọc to một lần. Câu nào bạn không bao giờ nói ngoài đời thì sửa ngay trong chat đó, rồi mới dựng hoạt hình.</p>
   </section>
 
   <section aria-labelledby="b2">
-    <h2 id="b2">Bước 2. Dựng hoạt hình</h2>
+    <h2 id="b2" data-so="3">Dựng hoạt hình</h2>
     <p>Vẫn trong chat đó, dán prompt này. AI trả về một file HTML. Trên Claude, hoạt hình hiện ngay bên cạnh, bấm vào là chạy. AI khác thì tải file về, mở bằng Chrome.</p>
     <Chep label="Prompt 2: hoạt hình" text={p2} tall />
     <h3>Chưa ưng thì nhắn tiếp</h3>
@@ -67,7 +67,7 @@ const weekly = [
   </section>
 
   <section aria-labelledby="b3">
-    <h2 id="b3">Bước 3. Thành video</h2>
+    <h2 id="b3" data-so="4">Thành video</h2>
     <ol class="grid list-decimal gap-3 pl-5 marker:font-extrabold marker:text-glow">
       <li>Ghi âm 4 câu thoại bằng điện thoại, trong phòng yên. Bấm giờ xem mỗi câu dài mấy giây.</li>
       <li>Nhắn AI đổi <strong>GIAY</strong> theo số giây vừa đo, cộng thêm nửa giây mỗi cảnh.</li>
@@ -79,7 +79,7 @@ const weekly = [
   </section>
 
   <section aria-labelledby="tuan">
-    <h2 id="tuan">Làm đều: 1 tuần 1 video</h2>
+    <h2 id="tuan" data-so="5">Làm đều: 1 tuần 1 video</h2>
     <ul class="grid gap-2">
       {weekly.map(([d, t]) => <li class="flex gap-4 rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="w-14 shrink-0 text-glow">{d}</strong><span>{t}</span></li>)}
     </ul>

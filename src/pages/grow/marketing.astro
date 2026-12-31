@@ -64,9 +64,9 @@ const checks = [
   'Không có câu nào mà lớp khác chép về dùng y nguyên được.',
 ];
 ---
-<Grow gift="marketing" title="Viết bài quảng cáo khoá học: sửa đúng 3 dòng" lead="Bài có like mà không ai nhắn, thường vì cả bài nói về lớp của bạn. Làm theo 4 bước dưới đây để đổi sang nói về người đọc.">
+<Grow gift="marketing" toc={[['b1', 'Ba dòng cần sửa'], ['b2', 'Khung để điền'], ['b3', 'Ba bài mẫu'], ['b3b', 'Câu nên bỏ, nên thay'], ['b4', 'Có người nhắn thì đáp gì'], ['b5', 'Trước khi bấm đăng']]} title="Viết bài quảng cáo khoá học: sửa đúng 3 dòng" lead="Bài có like mà không ai nhắn, thường vì cả bài nói về lớp của bạn. Làm theo các bước dưới đây để đổi sang nói về người đọc.">
   <section aria-labelledby="b1">
-    <h2 id="b1">1. Ba dòng cần sửa</h2>
+    <h2 id="b1" data-so="1">Ba dòng cần sửa</h2>
     <ol class="grid gap-4">
       {lines.map((l) => (
         <li class="rounded-3xl bg-white p-5 ring-1 ring-sky/60">
@@ -80,19 +80,19 @@ const checks = [
   </section>
 
   <section aria-labelledby="b2">
-    <h2 id="b2">2. Khung để điền</h2>
+    <h2 id="b2" data-so="2">Khung để điền</h2>
     <p>Chép về, thay chỗ tô vàng bằng chuyện thật của lớp bạn. Chọn một nhóm người đọc cho mỗi bài.</p>
     <Chep label="Khung bài 3 dòng" text={frame} />
   </section>
 
   <section aria-labelledby="b3">
-    <h2 id="b3">3. Ba bài mẫu</h2>
+    <h2 id="b3" data-so="3">Ba bài mẫu</h2>
     <p>Đây là ví dụ. Đổi số phút, giờ dạy và 3 việc cho đúng lớp của bạn trước khi đăng.</p>
     {samples.map((s) => <Chep label={`Ví dụ: ${s.label}`} text={s.text} />)}
   </section>
 
   <section aria-labelledby="b3b">
-    <h2 id="b3b">Câu nên bỏ, câu nên thay</h2>
+    <h2 id="b3b" data-so="4">Câu nên bỏ, câu nên thay</h2>
     <ul class="grid gap-3">
       {swaps.map(([bad, good]) => (
         <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><span class="bo block">{bad}</span><span class="mt-1 block font-bold text-heading">{good}</span></li>
@@ -102,13 +102,13 @@ const checks = [
   </section>
 
   <section aria-labelledby="b4">
-    <h2 id="b4">4. Có người nhắn thì đáp gì</h2>
+    <h2 id="b4" data-so="5">Có người nhắn thì đáp gì</h2>
     <p>Mỗi tin một ý, kết bằng một câu hỏi hoặc hai giờ để chọn.</p>
     {replies.map((r) => <Chep label={r.label} text={r.text} />)}
   </section>
 
   <section aria-labelledby="b5">
-    <h2 id="b5">Trước khi bấm đăng</h2>
+    <h2 id="b5" data-so="6">Trước khi bấm đăng</h2>
     <ul class="grid gap-2">
       {checks.map((c) => (
         <li><label class="flex cursor-pointer items-start gap-3 rounded-2xl bg-white p-4 ring-1 ring-sky/60"><input type="checkbox" class="mt-1 size-5 shrink-0 accent-[#2f6fe0]" /><span>{c}</span></label></li>

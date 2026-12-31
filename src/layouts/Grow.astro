@@ -1,30 +1,61 @@
 ---
 // Khung chung cho 4 trang bài của /grow. Ai chưa điền thông tin thì được đưa về /grow (nhớ sẵn món quà đang xem).
+import { Image } from 'astro:assets';
 import Base from './Base.astro';
-import { gifts, type GiftId } from '../grow/qua';
-interface Props { gift: GiftId; title: string; lead: string; ask?: boolean; }
-const { gift, title, lead, ask = true } = Astro.props;
+import { gifts, trialCta, trialLine, type GiftId } from '../grow/qua';
+interface Props { gift: GiftId; title: string; lead: string; toc?: [string, string][]; }
+const { gift, title, lead, toc = [] } = Astro.props;
 const g = gifts.find((x) => x.id === gift)!;
+const rest = gifts.filter((x) => x.id !== gift && x.id !== 'trial');
+const isTrial = gift === 'trial';
 ---
 <Base title={title} description={lead} image="/og/grow.jpg" noindex>
   <header class="page-hero">
-    <div class="mx-auto max-w-3xl px-5 pb-20 pt-24 sm:px-8 sm:pb-24 sm:pt-28">
-      <p class="w-fit rounded-full bg-gold px-3.5 py-1 text-sm font-extrabold text-deep">Quà {g.key}</p>
-      <h1 class="mt-3 text-balance text-[1.9rem] font-extrabold leading-tight sm:text-5xl">{title}</h1>
-      <p class="mt-4 text-lg leading-relaxed text-ink">{lead}</p>
+    <div class="mx-auto grid max-w-5xl items-center gap-8 px-5 pb-20 pt-24 sm:px-8 sm:pb-24 sm:pt-28 md:grid-cols-[1.25fr_1fr]">
+      <div>
+        <Image src={g.img} alt={g.alt} widths={[400, 800]} sizes="(min-width: 768px) 1px, 92vw" loading="eager" class="mb-5 aspect-[2/1] w-full rounded-3xl object-cover object-[50%_65%] ring-4 ring-white/90 md:hidden" />
+        <p class="w-fit rounded-full px-4 py-1.5 text-sm font-extrabold text-white" style={`background:${g.tone}`}>Quà {g.key}</p>
+        <h1 class="mt-3 text-balance text-[1.9rem] font-extrabold leading-tight sm:text-5xl">{title}</h1>
+        <p class="mt-4 text-lg leading-relaxed text-ink">{lead}</p>
+        {!isTrial && <a href="/grow/trial" class="btn btn-cta nut-trial mt-6">{trialCta}</a>}
+      </div>
+      <Image src={g.img} alt="" widths={[480, 960]} sizes="(min-width: 768px) 420px, 1px" loading="eager" class="hidden aspect-[4/3] w-full rotate-2 rounded-[2rem] object-cover ring-8 ring-white/90 md:block" />
     </div>
   </header>
-  <div class="sheet theme-light" data-grow-gift={gift}>
-    <div class="grow-body mx-auto grid max-w-3xl gap-12 px-5 py-10 sm:px-8 sm:py-14 [&>*]:min-w-0">
-      <slot />
-      {ask && (
-        <section class="theme-dark rounded-[2rem] p-6 sm:p-8" aria-labelledby="hoi">
-          <h2 id="hoi" class="text-2xl">Bạn đang dạy mấy học viên, kẹt nhất chỗ nào?</h2>
-          <p class="mt-3">Trả lời mình ngay trong tin nhắn đã gửi bạn link này. Hoặc đặt một buổi trial, mình cùng bạn vạch việc cần làm 3-6 tháng tới.</p>
-          <a href="/grow/trial" class="btn btn-cta mt-5 w-full sm:w-auto">Xem buổi trial</a>
-        </section>
+  <div class="sheet theme-light" data-grow-gift={gift} style={`--color-azure:${g.tone};--color-glow:${g.tone};--color-baby:${g.soft}`}>
+    <div class="grow-body mx-auto grid max-w-3xl gap-14 px-5 py-10 sm:px-8 sm:py-14 [&>*]:min-w-0">
+      {toc.length > 0 && (
+        <nav aria-label="Trong bài này" class="rounded-3xl bg-baby p-5">
+          <p class="font-extrabold text-heading">Trong bài này</p>
+          <ol class="mt-3 grid gap-x-6 sm:grid-cols-2">
+            {toc.map(([id, label], i) => (
+              <li><a href={`#${id}`} class="flex min-h-11 items-center gap-3 font-bold text-heading hover:text-glow"><span class="grid size-7 shrink-0 place-items-center rounded-full bg-azure text-sm font-extrabold text-white">{i + 1}</span>{label}</a></li>
+            ))}
+          </ol>
+        </nav>
       )}
-      <p class="text-center"><a href="/grow?doi=1" class="inline-block py-3 font-bold text-glow underline underline-offset-4">Xem quà khác</a></p>
+      <slot />
+      {!isTrial && (
+        <aside class="theme-dark overflow-hidden rounded-[2rem]" aria-labelledby="hoi">
+          <Image src={gifts[3].img} alt={gifts[3].alt} widths={[400, 800]} sizes="(min-width: 640px) 704px, 92vw" class="aspect-[2/1] w-full object-cover object-[50%_45%]" />
+          <div class="p-6 sm:p-8">
+            <h2 id="hoi">Làm theo rồi mà vẫn kẹt?</h2>
+            <p class="mt-3">{trialLine}</p>
+            <a href="/grow/trial" class="btn btn-cta nut-trial mt-5">{trialCta}</a>
+          </div>
+        </aside>
+      )}
+      <nav aria-labelledby="khac">
+        <h2 id="khac" class="!text-xl">Quà khác</h2>
+        <ul class:list={['mt-4 grid gap-3', isTrial ? 'sm:grid-cols-3' : 'sm:grid-cols-2']}>
+          {rest.map((r) => (
+            <li><a href={`/grow/${r.id}`} class="flex items-center gap-4 overflow-hidden rounded-2xl bg-white pr-4 ring-2 ring-sky/40 transition hover:ring-azure sm:block sm:pb-4 sm:pr-0">
+              <Image src={r.img} alt="" widths={[240, 480]} sizes="(min-width: 640px) 220px, 112px" class="aspect-[4/3] w-28 shrink-0 object-cover sm:w-full" />
+              <span class="min-w-0 sm:mt-3 sm:block sm:px-4"><strong class="block text-sm" style={`color:${r.tone}`}>{r.key}</strong><span class="block font-bold leading-snug text-heading">{r.title}</span></span>
+            </a></li>
+          ))}
+        </ul>
+      </nav>
     </div>
   </div>
 </Base>
@@ -35,6 +66,9 @@ const g = gifts.find((x) => x.id === gift)!;
   .grow-body section > * { min-width: 0; margin-top: 0; }
   .grow-body p, .grow-body li { line-height: 1.65; }
   .grow-body .bo { color: #b3262b; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+  .grow-body h2[data-so]::before { content: attr(data-so); display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; margin-right: 0.65rem; border-radius: 0.8rem; background: var(--color-azure); color: #fff; font-size: 1.15rem; letter-spacing: 0; vertical-align: 0.1em; }
+  .nut-trial { width: 100%; white-space: normal; text-align: center; text-wrap: balance; line-height: 1.3; padding-block: 0.9rem; }
+  @media (min-width: 640px) { .nut-trial { width: fit-content; } }
   @media (min-width: 640px) { .grow-body h2 { font-size: 1.875rem; } }
 </style>
 <script>

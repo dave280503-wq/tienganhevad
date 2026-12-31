@@ -1,81 +1,55 @@
 ---
-// Quà "Trial": đăng ký buổi trial coaching + bảng tự định hướng 3-6 tháng.
-// Câu trả lời lưu vào cột trial của bảng grow_leads và báo Telegram cho Duy.
+// Quà "Trial": đăng ký buổi Trial Coaching 1:1 miễn phí. Email đã có từ form đầu ở /grow.
+// Câu trả lời lưu vào cột trial của bảng grow_leads, vào sheet tab Grow và báo Telegram cho Duy.
 import Grow from '../../layouts/Grow.astro';
-import Chep from '../../components/Chep.astro';
+import { trialLine } from '../../grow/qua';
 const input = 'mt-1.5 block min-h-13 w-full rounded-2xl border-2 border-sky/60 bg-mist px-4 py-3 text-base font-semibold text-heading placeholder:font-normal placeholder:text-ink/60 focus:border-azure focus:outline-none';
-const chip = 'cursor-pointer rounded-full bg-mist px-4 py-3 text-sm font-bold text-heading ring-2 ring-sky/60 transition has-[:checked]:bg-azure has-[:checked]:text-white has-[:checked]:ring-azure has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-glow';
-const count = ['Chưa có ai', '1-3', '4-10', 'Hơn 10'];
-const stuck = ['Không ai hỏi', 'Hỏi rồi im', 'Học thử rồi không đăng ký', 'Học viên hay nghỉ', 'Chưa biết bắt đầu từ đâu'];
-const times = ['Tối trong tuần', 'Trưa trong tuần', 'Sáng cuối tuần', 'Chiều cuối tuần', 'Tối cuối tuần'];
-const phases = [
-  { t: 'Tháng 1', h: 'Chọn đúng người để dạy', items: ['Chọn 1 nhóm muốn dạy nhất, viết một câu: "Mình giúp [ai] làm được [việc gì]".', 'Chốt hình thức, số phút mỗi buổi và học phí.', 'Làm một trang giới thiệu: bạn là ai, dạy ai, hình lớp học, cách liên hệ.', 'Soạn bài kiểm tra đầu vào 15 phút cho nhóm đó.'] },
-  { t: 'Tháng 2-3', h: 'Có người hỏi đều', items: ['Mỗi tuần 1 bài hoặc 1 video trả lời một câu khách từng hỏi.', 'Dạy thử theo một kịch bản cố định, 10 phút cuối để nhận xét và hỏi lịch.', 'Ghi lại từng người hỏi: họ dừng ở lúc nào, vì sao.'] },
-  { t: 'Tháng 4-6', h: 'Giữ học viên và tăng giờ dạy', items: ['Cứ 4 buổi gửi học viên một nhận xét: làm được gì, tháng tới tập gì.', 'Xếp nội dung thành 3 mức trình độ để khỏi soạn lại từ đầu.', 'Xem lại học phí và thử một nhóm nhỏ, khi lịch 1 kèm 1 đã gần kín.'] },
-];
-const plan = `ĐỊNH HƯỚNG LỚP CỦA MÌNH, 6 THÁNG TỚI
-
-Hiện tại: [SỐ] học viên, [SỐ] buổi một tuần.
-Mình muốn dạy nhất: [AI, ví dụ: người đi làm ngại họp tiếng Anh].
-Mình giúp họ làm được: [VIỆC CỤ THỂ].
-Kẹt nhất lúc này: [KHÔNG AI HỎI / HỎI RỒI IM / HỌC THỬ RỒI THÔI / HAY NGHỈ].
-
-Tháng 1, mình xong: [1 VIỆC].
-Tháng 2-3, mỗi tuần mình đăng [SỐ] bài ở [KÊNH], ghi lại từng người hỏi.
-Tháng 4-6, mình muốn có [SỐ] học viên học đều, dạy tối đa [SỐ] buổi một tuần.
-
-Ngày xem lại: [NGÀY CUỐI MỖI THÁNG].`;
+const times = ['Sáng', 'Trưa', 'Chiều', 'Tối'];
 ---
-<Grow gift="trial" ask={false} title="Buổi trial coaching: lớp của bạn 3-6 tháng tới" lead="Bạn trả lời vài câu ngắn, mình xem trước, rồi mình cùng bạn vạch ra việc cần làm.">
-  <section aria-labelledby="co">
-    <h2 id="co">Trong buổi trial</h2>
-    <ol class="grid gap-3">
-      <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-heading">Xem chỗ đang kẹt.</strong> Mang theo bài đăng gần nhất, hoặc một đoạn tin nhắn với khách đã che tên.</li>
-      <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-heading">Chọn một việc gỡ trước.</strong> Một việc thôi, làm được ngay trong tuần đó.</li>
-      <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-heading">Vạch 3-6 tháng.</strong> Dạy ai, tìm học viên ở đâu, mỗi tháng xong việc gì.</li>
-    </ol>
-  </section>
-
+<Grow gift="trial" title="Buổi Trial Coaching hoàn toàn miễn phí" lead={trialLine}>
   <section aria-labelledby="dk">
-    <h2 id="dk">Đăng ký buổi trial</h2>
+    <h2 id="dk">Đăng kí buổi Trial</h2>
     <form data-trial method="post" class="grid gap-6 rounded-[2rem] bg-white p-5 shadow-card ring-1 ring-sky/40 sm:p-8">
-      <fieldset><legend class="font-bold text-heading">1. Bạn đang dạy mấy học viên?</legend>
-        <div class="mt-3 flex flex-wrap gap-2">{count.map((v) => <label class={chip}><input type="radio" name="count" value={v} required class="sr-only" />{v}</label>)}</div></fieldset>
-      <fieldset><legend class="font-bold text-heading">2. Kẹt nhất chỗ nào?</legend>
-        <div class="mt-3 flex flex-wrap gap-2">{stuck.map((v) => <label class={chip}><input type="radio" name="stuck" value={v} required class="sr-only" />{v}</label>)}</div></fieldset>
-      <label class="block font-bold text-heading">3. Bạn muốn dạy ai nhất?
-        <input name="who" required maxlength="200" placeholder="Ví dụ: người đi làm ngại họp tiếng Anh" class={input} /></label>
-      <label class="block font-bold text-heading">4. Học viên gần nhất tìm thấy bạn từ đâu?
-        <input name="from" required maxlength="200" placeholder="Ví dụ: người quen giới thiệu, chưa có ai" class={input} /></label>
-      <label class="block font-bold text-heading">5. Sáu tháng nữa bạn muốn lớp mình thế nào?
-        <textarea name="goal" required maxlength="400" rows="3" placeholder="Ví dụ: 8 học viên học đều, nghỉ dạy chủ nhật" class={input}></textarea></label>
-      <fieldset><legend class="font-bold text-heading">Bạn rảnh lúc nào? <span class="font-normal">(chọn được nhiều)</span></legend>
-        <div class="mt-3 flex flex-wrap gap-2">{times.map((v) => <label class={chip}><input type="checkbox" name="time" value={v} class="sr-only" />{v}</label>)}</div></fieldset>
-      <label class="block font-bold text-heading">Mình nhắn bạn qua đâu?
-        <input name="contact" required maxlength="200" placeholder="Số Zalo hoặc link Facebook" class={input} /></label>
-      <button type="submit" class="btn btn-cta w-full">Gửi đăng ký</button>
+      <label class="block font-bold text-heading">1. Tên của bạn
+        <input name="name" type="text" required maxlength="80" autocomplete="name" class={input} /></label>
+      <label class="block font-bold text-heading">2. Số Zalo
+        <input name="zalo" type="tel" required maxlength="20" autocomplete="tel" inputmode="tel" pattern="[+]?[0-9][0-9 .]{7,17}" title="Nhập số điện thoại Zalo, ví dụ 0901 234 567" placeholder="0901 234 567" class={input} /></label>
+      <label class="block font-bold text-heading">3. Khó khăn đang gặp phải <span class="font-normal">(không bắt buộc)</span>
+        <textarea name="hard" maxlength="600" rows="3" placeholder="Ví dụ: đăng bài hoài mà không ai nhắn" class={input}></textarea></label>
+      <fieldset><legend class="font-bold text-heading">4. Thời gian bạn có thể lên Meet với Duy <span class="font-normal">(chọn được nhiều)</span></legend>
+        <div class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {times.map((v) => (
+            <label class="grid min-h-14 cursor-pointer place-items-center rounded-2xl bg-mist font-bold text-heading ring-2 ring-sky/60 transition has-[:checked]:bg-azure has-[:checked]:text-white has-[:checked]:ring-azure has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-glow">
+              <input type="checkbox" name="time" value={v} class="sr-only" />{v}
+            </label>
+          ))}
+        </div>
+        <p data-time-err hidden role="alert" class="mt-2 text-sm font-bold text-[#b3262b]">Chọn ít nhất một buổi nhé.</p>
+      </fieldset>
+      <button type="submit" class="btn btn-cta w-full">Gửi đăng kí</button>
       <p data-trial-err hidden role="alert" class="text-center font-bold text-[#b3262b]">Chưa gửi được, bạn kiểm tra mạng rồi bấm lại nhé.</p>
     </form>
     <div data-trial-ok hidden tabindex="-1" class="theme-dark rounded-[2rem] p-6 sm:p-8">
       <h3 class="!text-2xl">Mình nhận được rồi</h3>
-      <p class="mt-2">Mình sẽ nhắn bạn để chốt ngày giờ. Trong lúc chờ, bạn điền thử bảng dưới đây, tới buổi trial mình xem cùng.</p>
+      <p class="mt-2">Mình sẽ nhắn bạn qua Zalo để chốt ngày giờ và gửi link Meet.</p>
     </div>
   </section>
 
-  <section aria-labelledby="kh">
-    <h2 id="kh">Khung 3-6 tháng để tự làm trước</h2>
-    {phases.map((p) => (
-      <div class="rounded-3xl bg-white p-5 ring-1 ring-sky/60">
-        <p class="text-sm font-extrabold text-glow">{p.t}</p>
-        <h3>{p.h}</h3>
-        <ul class="mt-3 grid list-disc gap-2 pl-5">{p.items.map((x) => <li>{x}</li>)}</ul>
-      </div>
-    ))}
-    <Chep label="Bảng để điền" text={plan} />
+  <section aria-labelledby="co">
+    <h2 id="co">Trong buổi Trial</h2>
+    <ol class="grid gap-3">
+      <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-heading">Xem chỗ đang kẹt.</strong> Bạn mang theo bài đăng gần nhất, hoặc một đoạn tin nhắn với khách đã che tên.</li>
+      <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-heading">Chọn một việc gỡ trước.</strong> Một việc thôi, làm được ngay trong tuần đó.</li>
+      <li class="rounded-2xl bg-white p-4 ring-1 ring-sky/60"><strong class="text-heading">Định hướng 3-6 tháng tới.</strong> Dạy ai, tìm học viên ở đâu, mỗi tháng xong việc gì.</li>
+    </ol>
   </section>
 </Grow>
 <script>
-  import { readLead, saveLead } from '../../grow/luu';
+  import { readLead, keepLead, saveLead } from '../../grow/luu';
+  document.addEventListener('astro:page-load', () => {
+    const name = document.querySelector<HTMLInputElement>('[data-trial] [name=name]');
+    if (name && !name.value) name.value = readLead()?.name ?? '';
+  });
   // true (capture): chạy trước ClientRouter, xem ghi chú ở index.astro
   document.addEventListener('submit', async (e) => {
     const form = (e.target as HTMLElement).closest<HTMLFormElement>('[data-trial]');
@@ -83,15 +57,20 @@ Ngày xem lại: [NGÀY CUỐI MỖI THÁNG].`;
     e.preventDefault();
     const d = new FormData(form);
     const get = (k: string) => String(d.get(k) ?? '').trim();
-    const lead = readLead();
+    const old = readLead();
+    if (!old) { location.href = '/grow?qua=trial'; return; }
+    const time = d.getAll('time').join(', ');
+    form.querySelector<HTMLElement>('[data-time-err]')!.hidden = !!time;
+    if (!time) { form.querySelector<HTMLInputElement>('[name=time]')!.focus(); return; }
     const btn = form.querySelector<HTMLButtonElement>('[type=submit]')!;
     const err = form.querySelector<HTMLElement>('[data-trial-err]')!;
-    if (!lead) { location.href = '/grow?qua=trial'; return; }
+    const lead = { ...old, name: get('name') || old.name };
+    keepLead(lead);
     btn.disabled = true; btn.textContent = 'Đang gửi...'; err.hidden = true;
-    const ok = await saveLead(lead, { gift: 'trial', trial: {
-      '1. Số học viên': get('count'), '2. Kẹt nhất': get('stuck'), '3. Muốn dạy': get('who'), '4. Nguồn học viên': get('from'),
-      '5. Sáu tháng nữa': get('goal'), '6. Giờ rảnh': d.getAll('time').join(', '), '7. Liên hệ': get('contact') } });
-    btn.disabled = false; btn.textContent = 'Gửi đăng ký';
+    const trial: Record<string, string> = { '1. Zalo': get('zalo'), '3. Giờ lên Meet': time };
+    if (get('hard')) trial['2. Khó khăn'] = get('hard');
+    const ok = await saveLead(lead, { gift: 'trial', trial });
+    btn.disabled = false; btn.textContent = 'Gửi đăng kí';
     if (!ok) { err.hidden = false; return; }
     form.hidden = true;
     const done = document.querySelector<HTMLElement>('[data-trial-ok]')!;

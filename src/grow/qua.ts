@@ -1,8 +1,23 @@
-// 4 món quà của trang /grow. Từ khoá trùng với CTA cuối các video hoạt hình Coaching.
-export const gifts = [
-  { id: 'marketing', key: 'Marketing', title: 'Cách viết bài quảng cáo khoá học', text: 'Khung 3 dòng để điền, 3 bài mẫu, câu đáp khi có người nhắn.' },
-  { id: 'prompt', key: 'Prompt', title: 'Prompt tạo video cho lớp của bạn', text: '2 prompt chép là dùng: ra kịch bản, rồi ra hoạt hình để quay lại.' },
-  { id: 'sale', key: 'Sale', title: 'Kịch bản chốt sale bằng tin nhắn', text: 'Tin mẫu cho 6 lúc hay kẹt: hỏi giá, chê mắc, học thử xong im...' },
-  { id: 'trial', key: 'Trial', title: 'Buổi trial coaching với Duy', text: 'Định hướng lớp của bạn 3-6 tháng tới. Có bảng tự làm trước.' },
-] as const;
-export type GiftId = (typeof gifts)[number]['id'];
+// 4 món quà của trang /grow. Từ khoá trùng với CTA cuối các video hoạt hình Coaching; hình cắt từ chính các video đó.
+import type { ImageMetadata } from 'astro';
+import marketing from '../assets/grow/marketing.jpg';
+import prompt from '../assets/grow/prompt.jpg';
+import sale from '../assets/grow/sale.jpg';
+import trial from '../assets/grow/trial.jpg';
+
+type Gift = { id: 'marketing' | 'prompt' | 'sale' | 'trial'; key: string; title: string; has: string[]; open: string; img: ImageMetadata; alt: string; tone: string; soft: string };
+export type GiftId = Gift['id'];
+// tone: màu riêng của mỗi quà (đủ đậm để đặt chữ trắng), soft: nền nhạt cùng màu
+export const gifts: Gift[] = [
+  { id: 'marketing', key: 'Marketing', title: 'Cách viết bài quảng cáo khoá học', open: 'Mở quà Marketing', img: marketing,
+    alt: 'Duy ngồi trước bài đăng còn trống, chưa biết viết gì', has: ['Khung 3 dòng để điền', '3 bài mẫu', 'Câu đáp khi có người nhắn'], tone: '#b0481a', soft: '#fdeadc' },
+  { id: 'prompt', key: 'Prompt', title: 'Prompt tạo video cho lớp của bạn', open: 'Mở quà Prompt', img: prompt,
+    alt: 'Duy đưa 4 câu cho AI trên laptop', has: ['Prompt viết kịch bản', 'Prompt dựng hoạt hình', 'Cách ghép thành video'], tone: '#6f45b5', soft: '#eee6fb' },
+  { id: 'sale', key: 'Sale', title: 'Kịch bản chốt sale bằng tin nhắn', open: 'Mở quà Sale', img: sale,
+    alt: 'Duy giữa mười tin nhắn hỏi học phí', has: ['Đáp khi hỏi giá, chê mắc', 'Đáp khi học thử xong im', 'Tin xác nhận đăng ký'], tone: '#1b7553', soft: '#def3e7' },
+  { id: 'trial', key: 'Trial', title: 'Buổi Trial Coaching 1:1 với Duy', open: 'Đăng kí Trial miễn phí', img: trial,
+    alt: 'Chân dung Duy trước vầng trăng', has: ['Coach trực tiếp 1:1 qua Meet', 'Định hướng 3-6 tháng tới', 'Hoàn toàn miễn phí'], tone: '#1f5fd6', soft: '#e4eefe' },
+];
+export const trialCta = 'Đăng kí buổi Trial Coaching hoàn toàn MIỄN PHÍ';
+// Lời của Duy, giữ nguyên
+export const trialLine = 'Ở buổi này Duy sẽ trực tiếp Coach bạn 1:1 để định hướng việc kinh doanh ngoại ngữ của bạn trong 3-6 tháng tới, hoàn toàn miễn phí.';

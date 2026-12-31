@@ -5,39 +5,39 @@ import Grow from '../../layouts/Grow.astro';
 import Chep from '../../components/Chep.astro';
 
 const cases = [
-  { h: '1. Họ hỏi: "Học phí sao em?"', why: 'Chỉ gửi một con số thì họ chỉ còn cách so giá. Báo giá kèm một câu hỏi để biết họ cần gì.',
+  { h: 'Họ hỏi: "Học phí sao em?"', why: 'Chỉ gửi một con số thì họ chỉ còn cách so giá. Báo giá kèm một câu hỏi để biết họ cần gì.',
     msgs: [
       { label: 'Tin 1: giá + 1 câu hỏi', text: 'Dạ [HỌC PHÍ] một buổi [SỐ] phút ạ. Bé học lớp mấy, và chị muốn bé khá lên chỗ nào trước ạ?' },
       { label: 'Tin 2: việc sẽ làm trong tháng đầu', text: 'Dạ, vậy tháng đầu em cho bé tập [VIỆC CỤ THỂ, ví dụ: trả lời 5 câu hỏi quen về tên, tuổi, trường, món ăn, sở thích].' },
       { label: 'Tin 3: mời học thử, đưa sẵn 2 giờ', text: 'Bé học thử 30 phút nhé chị. [GIỜ 1, ví dụ: 7 giờ tối thứ 4] hay [GIỜ 2, ví dụ: 9 giờ sáng thứ 7] tiện hơn ạ?' },
     ],
     tip: 'Nếu họ kể tình hình của con trước khi hỏi giá, hãy hỏi thêm 1-2 câu về chuyện đó rồi mới báo giá.' },
-  { h: '2. Họ nói: "Chỗ kia rẻ hơn"', why: 'Đừng giảm giá ngay, cũng đừng chê chỗ kia. Giúp họ so cho đúng thứ.',
+  { h: 'Họ nói: "Chỗ kia rẻ hơn"', why: 'Đừng giảm giá ngay, cũng đừng chê chỗ kia. Giúp họ so cho đúng thứ.',
     msgs: [
       { label: 'Giúp họ so', text: 'Dạ, chị hỏi giúp em lớp đó mấy bé, mỗi bé được nói bao nhiêu phút ạ. Rồi chị cho bé học thử cả hai, hợp ai thì mình chọn.' },
       { label: 'Vượt ngân sách thật: đổi gói, giữ giá', text: 'Dạ em hiểu. Vậy mình học 1 buổi một tuần trước, em gửi thêm bài cho bé tập ở nhà [SỐ] phút mỗi ngày. Khi nào chị thấy hợp thì mình tăng buổi ạ.' },
     ],
     tip: 'Bớt giá mà không bớt gì khác, họ sẽ nghĩ giá đầu là nói thách. Muốn nhẹ tiền hơn thì đổi số buổi, số phút hoặc chuyển sang nhóm.' },
-  { h: '3. Học thử xong rồi im', why: 'Thường vì buổi thử kết thúc bằng "có gì chị nhắn em nhé", nên họ không biết làm gì tiếp. Dừng dạy trước 10 phút để làm phần này.',
+  { h: 'Học thử xong rồi im', why: 'Thường vì buổi thử kết thúc bằng "có gì chị nhắn em nhé", nên họ không biết làm gì tiếp. Dừng dạy trước 10 phút để làm phần này.',
     msgs: [
       { label: 'Nói ngay cuối buổi, hoặc nhắn trong tối đó', text: 'Dạ hôm nay bé [1 ĐIỂM TỐT, ví dụ: nghe hiểu nhanh]. Bé còn hay [1 ĐIỂM CẦN TẬP, ví dụ: quên chữ s ở cuối], tháng đầu em tập chỗ này trước. Bé hợp tối thứ 3 hay tối thứ 5 hơn ạ?' },
       { label: 'Đã im 2-3 ngày', text: 'Chị ơi, em gửi chị đoạn ghi âm đầu buổi và cuối buổi hôm trước của bé. Em đang còn tối [THỨ], chị muốn em giữ giờ đó cho bé không ạ?' },
     ],
     tip: 'Muốn gửi ghi âm thì xin phép phụ huynh trước buổi thử. Không có ghi âm thì gửi 2 câu bé nói được hôm đó.' },
-  { h: '4. Họ nói: "Để chị suy nghĩ thêm"', why: 'Cho họ một cái hẹn, để hai bên khỏi đoán.',
+  { h: 'Họ nói: "Để chị suy nghĩ thêm"', why: 'Cho họ một cái hẹn, để hai bên khỏi đoán.',
     msgs: [
       { label: 'Giữ giờ có hạn', text: 'Dạ được chị. Em giữ giờ [THỨ, GIỜ] cho bé tới tối [THỨ], hôm đó em nhắn chị nhé.' },
       { label: 'Tới hẹn, nhắn đúng một lần', text: 'Chị ơi, tới hẹn em nhắn chị về giờ [THỨ, GIỜ] của bé ạ. Chị lấy giờ này thì em xếp lịch, chưa tiện thì em mở cho bạn khác, khi nào cần chị cứ nhắn em nhé.' },
     ],
     tip: 'Chỉ hẹn giữ giờ khi bạn giữ thật. Họ không trả lời thì thôi, mở giờ đó cho người khác.' },
-  { h: '5. Báo giá xong, họ xem rồi im', why: 'Có khi họ bận rồi quên. Mỗi lần nhắn, đưa một thứ mới, đừng hỏi "chị thấy sao ạ?".',
+  { h: 'Báo giá xong, họ xem rồi im', why: 'Có khi họ bận rồi quên. Mỗi lần nhắn, đưa một thứ mới, đừng hỏi "chị thấy sao ạ?".',
     msgs: [
       { label: 'Sau 1 ngày: hỏi câu dễ', text: 'Chị ơi, chị muốn bé học buổi tối trong tuần hay cuối tuần ạ? Để em xem còn giờ nào hợp với bé.' },
       { label: 'Sau 3 ngày: đưa thứ dùng được', text: 'Em gửi chị 3 câu bé tập ở nhà tuần này, mỗi tối 5 phút là đủ: [CÂU 1], [CÂU 2], [CÂU 3]. Chị muốn em nghe bé nói thử thì nhắn em nhé.' },
       { label: 'Sau 7 ngày: chào lịch sự', text: 'Chắc dạo này chị bận nên em không nhắn thêm nữa ạ. Khi nào bé cần, chị cứ nhắn em nhé.' },
     ],
     tip: 'Ba lần là dừng.' },
-  { h: '6. Họ đồng ý rồi', why: 'Chốt bằng một tin đủ thông tin, để không ai nhớ nhầm.',
+  { h: 'Họ đồng ý rồi', why: 'Chốt bằng một tin đủ thông tin, để không ai nhớ nhầm.',
     msgs: [
       { label: 'Tin xác nhận', text: `Dạ em xác nhận lại nhé chị:
 - Bé học [THỨ, GIỜ], bắt đầu ngày [NGÀY]
@@ -47,7 +47,7 @@ Em gửi link lớp trước buổi đầu 15 phút. Chị xem đúng hết chư
     ] },
 ];
 ---
-<Grow gift="sale" title="Kịch bản chốt sale bằng tin nhắn" lead="Tin mẫu cho 6 lúc hay kẹt nhất. Chép về, thay chỗ tô vàng, đổi cách xưng hô cho đúng giọng bạn.">
+<Grow gift="sale" toc={['Hỏi học phí', 'Chê mắc', 'Học thử xong im', 'Để suy nghĩ thêm', 'Báo giá xong im', 'Đồng ý rồi'].map((t, i): [string, string] => [`c${i}`, t])} title="Kịch bản chốt sale bằng tin nhắn" lead="Tin mẫu cho 6 lúc hay kẹt nhất. Chép về, thay chỗ tô vàng, đổi cách xưng hô cho đúng giọng bạn.">
   <section aria-labelledby="qt">
     <h2 id="qt">Ba quy tắc trước khi nhắn</h2>
     <ol class="grid gap-3">
@@ -58,7 +58,7 @@ Em gửi link lớp trước buổi đầu 15 phút. Chị xem đúng hết chư
   </section>
   {cases.map((c, i) => (
     <section aria-labelledby={`c${i}`}>
-      <h2 id={`c${i}`}>{c.h}</h2>
+      <h2 id={`c${i}`} data-so={i + 1}>{c.h}</h2>
       <p>{c.why}</p>
       {c.msgs.map((m) => <Chep label={m.label} text={m.text} />)}
       {c.tip && <p class="rounded-2xl bg-gold/25 p-4 font-semibold text-heading">{c.tip}</p>}
