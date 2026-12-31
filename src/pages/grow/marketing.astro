@@ -86,13 +86,13 @@ const checks = [
     <Chep label="Khung bài 3 dòng" text={frame} />
   </section>
 
+  <MoiTrial />
+
   <section aria-labelledby="b3">
     <h2 id="b3" data-so="3">Ba bài mẫu</h2>
     <p>Đây là ví dụ. Đổi số phút, giờ dạy và 3 việc cho đúng lớp của bạn trước khi đăng.</p>
     {samples.map((s) => <Chep label={`Ví dụ: ${s.label}`} text={s.text} />)}
   </section>
-
-  <MoiTrial />
 
   <section aria-labelledby="b3b">
     <h2 id="b3b" data-so="4">Câu nên bỏ, câu nên thay</h2>
@@ -103,6 +103,8 @@ const checks = [
     </ul>
     <p>Chỉ viết điều bạn làm thật. Câu nào chưa làm được thì bỏ, đừng chép.</p>
   </section>
+
+  <MoiTrial />
 
   <section aria-labelledby="b4">
     <h2 id="b4" data-so="5">Có người nhắn thì đáp gì</h2>

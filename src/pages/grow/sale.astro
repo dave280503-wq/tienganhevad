@@ -64,7 +64,7 @@ Em gửi link lớp trước buổi đầu 15 phút. Chị xem đúng hết chư
       {c.msgs.map((m) => <Chep label={m.label} text={m.text} />)}
       {c.tip && <p class="rounded-2xl bg-gold/25 p-4 font-semibold text-heading">{c.tip}</p>}
     </section>
-    {i === 2 && <MoiTrial />}
+    {(i === 1 || i === 3) && <MoiTrial />}
   </>))}
   <section aria-labelledby="ghi">
     <h2 id="ghi">Ghi lại để biết mình rớt ở đâu</h2>
