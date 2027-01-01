@@ -115,4 +115,6 @@ Lúc tính tiền, nhân viên hay hỏi rất nhanh. Đây là các câu bạn 
 - First name là tên, last name là họ. Ngày tháng viết theo kiểu tháng/ngày/năm.
 - Ở quầy tính tiền: nghe kỹ "debit or credit", "need a bag", "receipt".
 
+Nếu bạn còn chưa sang và đang chuẩn bị phỏng vấn visa, xem thêm bài [phỏng vấn visa Mỹ bằng tiếng Anh](/blog/phong-van-visa-my-tieng-anh).
+
 Mỗi người sang Mỹ có hoàn cảnh khác nhau: đi làm, đi học, đoàn tụ gia đình. Nếu bạn muốn luyện đúng những tình huống mình sắp gặp, [khóa học cá nhân hóa](/khoa-hoc/ca-nhan-hoa) sẽ thiết kế bài học theo đúng cuộc sống của bạn ở bên đó. Chưa rõ trình độ mình tới đâu thì làm [bài test đầu vào miễn phí](/testdauvao/) trước, hoặc [nhận quà tặng tự học tiếng Anh](/quatang/?src=blog-tieng-anh-khi-moi-sang-my) để luyện mỗi ngày trước khi bay.
