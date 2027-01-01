@@ -57,7 +57,7 @@ Gói dài có thể giảm nhẹ mỗi buổi để khuyến khích học đều
 
 ## 5. Báo giá rõ ràng và tự tin
 
-Cách bạn nói về giá ảnh hưởng nhiều hơn bạn nghĩ. Hãy viết sẵn một tin nhắn báo giá gồm: học viên sẽ đạt được gì, gói gồm bao nhiêu buổi, có gì kèm theo, cách đóng học phí và quy định đổi buổi.
+Cách bạn nói về giá ảnh hưởng nhiều hơn bạn nghĩ. Hãy viết sẵn một tin nhắn báo giá gồm: học viên sẽ đạt được gì, gói gồm bao nhiêu buổi, có gì kèm theo, cách đóng học phí và quy định đổi buổi. Nếu còn phân vân nên thu trước hay thu sau, bài [gia sư có nên thu học phí trước không](/blog/gia-su-thu-hoc-phi-truoc) có sẵn 4 cách thu và mẫu tin nhắn nhắc phí.
 
 Nếu bạn dạy cả học viên nói tiếng Anh, đây là vài câu nên dùng khi bàn chuyện học phí:
 
