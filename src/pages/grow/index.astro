@@ -7,6 +7,8 @@ import { gifts } from '../../grow/qua';
 const input = 'mt-1.5 block min-h-13 w-full rounded-2xl border-2 border-sky/60 bg-mist px-4 text-base font-semibold text-heading placeholder:font-normal placeholder:text-ink/60 focus:border-azure focus:outline-none';
 const heading = 'Tặng bạn các “bí kíp” kinh doanh ngoại ngữ';
 const formats = ['Online 1 kèm 1', 'Online nhóm', 'Offline 1 kèm 1', 'Offline nhóm', 'Chưa bắt đầu dạy'];
+// Ai tick thì dòng này nằm chung cột Hình thức trong sheet; sheet "Evad - Email tự động" tìm đúng chữ này, đừng đổi.
+const mailOk = 'Nhận mẹo qua email';
 ---
 <Base title="Tặng bạn các “bí kíp” kinh doanh ngoại ngữ" description="4 món quà cho gia sư: viết bài quảng cáo khoá học, prompt tạo video, kịch bản chốt sale bằng tin nhắn, buổi Trial Coaching 1:1 miễn phí." image="/og/grow.jpg">
   <header class="page-hero">
@@ -41,6 +43,10 @@ const formats = ['Online 1 kèm 1', 'Online nhóm', 'Offline 1 kèm 1', 'Offline
           </div>
           <p data-grow-err hidden class="mt-2 text-sm font-bold text-[#b3262b]" role="alert">Chọn ít nhất một hình thức nhé.</p>
         </fieldset>
+        <label class="mt-5 flex cursor-pointer items-start gap-3 rounded-2xl bg-mist p-4 text-sm text-heading">
+          <input type="checkbox" name="mail" value={mailOk} class="mt-0.5 size-5 shrink-0 accent-azure" />
+          <span>Gửi mình mẹo tìm học viên và thông tin Coaching qua email, khoảng 2 ngày một lần. Không muốn nữa thì trả lời "dừng". <span class="font-normal">(không bắt buộc)</span></span>
+        </label>
         <label class="absolute -left-[9999px]" aria-hidden="true">Bỏ trống ô này<input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
         <button type="submit" class="btn btn-cta mt-7 w-full">Tiếp tục chọn quà</button>
         <p class="mt-3 text-center text-sm text-ink/80">Duy dùng email này để liên hệ với bạn về việc dạy học và Coaching.</p>
@@ -111,7 +117,7 @@ const formats = ['Online 1 kèm 1', 'Online nhóm', 'Offline 1 kèm 1', 'Offline
     let source = '';
     try { source = new URLSearchParams(location.search).get('utm_source') || (document.referrer && new URL(document.referrer).host) || ''; } catch {}
     if (source === location.host) source = '';
-    lead = { id: lead?.id ?? newId(), name: get('name'), email: get('email'), subject: get('subject'), format, source };
+    lead = { id: lead?.id ?? newId(), name: get('name'), email: get('email'), subject: get('subject'), format: [...format, ...d.getAll('mail').map(String)], source };
     keepLead(lead);
     // Ô ẩn có chữ là máy tự điền: không lưu
     if (!get('website')) saveLead(lead);
@@ -125,7 +131,7 @@ const formats = ['Online 1 kèm 1', 'Online nhóm', 'Offline 1 kèm 1', 'Offline
       const form = $<HTMLFormElement>('[data-grow-form]')!;
       if (lead) {
         for (const k of ['name', 'email', 'subject'] as const) (form.elements.namedItem(k) as HTMLInputElement).value = lead[k];
-        form.querySelectorAll<HTMLInputElement>('[name=format]').forEach((c) => { c.checked = lead!.format.includes(c.value); });
+        form.querySelectorAll<HTMLInputElement>('[name=format], [name=mail]').forEach((c) => { c.checked = lead!.format.includes(c.value); });
       }
       show('form');
       return;
