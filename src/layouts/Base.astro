@@ -80,6 +80,18 @@ const jsonLd = Astro.url.pathname === '/' ? [organization, website, ...schema] :
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {jsonLd.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+    {/* Link trong email tự động có ?thu=mã: ghi là đã bấm, rồi bỏ mã khỏi địa chỉ. Mã là số ngẫu nhiên, không phải tên hay email. */}
+    <script is:inline>
+      (() => {
+        const u = new URL(location.href), t = u.searchParams.get('thu');
+        if (!t) return;
+        u.searchParams.delete('thu');
+        history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+        if (/^[0-9a-f]{8}-([0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(t)) fetch('https://dsipklawvncczaywdikc.supabase.co/rest/v1/rpc/mail_mark', {
+          method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_8hputXgDw-gKxxgiHK5PEg_XmX_Qs6y' }, body: JSON.stringify({ p_t: t, p_kind: 'click' }),
+        }).catch(() => {});
+      })();
+    </script>
     <MetaPixel />
     <ClientRouter />
   </head>
