@@ -65,7 +65,7 @@ Với học sinh, người quyết định học tiếp là phụ huynh. Nếu p
 
 > "Dạ chị, em gửi nhận xét tháng này của bé An ạ. Bé đã tự kể về gia đình và sở thích được khoảng 8 câu, phát âm đuôi -s rõ hơn. Bé còn ngại nói khi gặp câu hỏi lạ, nên tháng tới em cho bé luyện trả lời nhanh với câu hỏi mới. Em có gửi kèm đoạn ghi âm bé nói để chị nghe thử ạ."
 
-Người lớn tự học cũng cần bản tóm tắt này. Nó nhắc họ rằng tiền và thời gian bỏ ra đang có kết quả.
+Người lớn tự học cũng cần bản tóm tắt này. Nó nhắc họ rằng tiền và thời gian bỏ ra đang có kết quả. Những lúc học viên hài lòng với tiến bộ của mình cũng là dịp tốt để [xin feedback và review từ học viên](/blog/xin-feedback-review-tu-hoc-vien).
 
 ## 5. Làm mới nội dung khi học viên bắt đầu chán
 
