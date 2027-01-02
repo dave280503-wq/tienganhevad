@@ -74,7 +74,7 @@ Câu 19 và 20 rất hữu ích: vừa là small talk, vừa khéo léo cho sế
 | You look fat/thin today. | Bình luận ngoại hình, dễ gây khó chịu | **Nice jacket!** hoặc không nhắc ngoại hình |
 | Sorry, my English is bad. | Tự hạ mình, không cần thiết | **Sorry, could you say that again?** |
 
-Chủ đề an toàn với sếp: thời tiết, đồ ăn, cuối tuần, du lịch, thể thao, dự án chung. Nên tránh: lương, chính trị, tôn giáo, chuyện nói xấu đồng nghiệp.
+Chủ đề an toàn với sếp: thời tiết, đồ ăn, cuối tuần, du lịch, thể thao, dự án chung. Nên tránh: lương, chính trị, tôn giáo, chuyện nói xấu đồng nghiệp. Chuyện lương nên để dành cho một buổi gặp riêng, cách mở lời có trong bài [xin tăng lương bằng tiếng Anh](/blog/xin-tang-luong-tieng-anh).
 
 ## Hội thoại mẫu: gặp sếp ở pantry
 

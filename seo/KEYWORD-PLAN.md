@@ -7,7 +7,7 @@ File này do scheduled task "SEO – viết bài blog" đọc và cập nhật m
 - Được thêm từ khóa mới vào cuối nhóm phù hợp (tối đa 3 dòng mỗi lần chạy), không xoá dòng của người khác.
 - Không viết trùng ý với bài đã có (xem src/content/blog).
 
-Lượt tiếp theo: C
+Lượt tiếp theo: G
 
 ## Vòng xoay nhóm cho lượt SÁNG (lặp lại theo thứ tự)
 A → B → A → C → A → D → B → A → F → C → G → D → (quay lại A)
@@ -69,11 +69,13 @@ A → B → A → C → A → D → B → A → F → C → G → D → (quay l�
 - [x] tiếng anh cho nhân viên sales → tieng-anh-cho-nhan-vien-sales (2026-12-18)
 - [x] small talk với sếp nước ngoài → small-talk-voi-sep-nuoc-ngoai (2026-12-22)
 - [x] gọi điện thoại công việc bằng tiếng anh → goi-dien-thoai-cong-viec-tieng-anh (2026-12-27)
-- [ ] xin tăng lương bằng tiếng anh
+- [x] xin tăng lương bằng tiếng anh → xin-tang-luong-tieng-anh (2027-01-02)
 - [ ] mở đầu bài thuyết trình bằng tiếng anh
 - [ ] đàm phán giá bằng tiếng anh
 - [ ] viết email follow-up khách hàng bằng tiếng anh
 - [ ] tiếng anh khi onboarding đồng nghiệp mới
+- [ ] performance review bằng tiếng anh: tự đánh giá và trả lời sếp
+- [ ] viết email xin nghỉ việc bằng tiếng anh
 
 ## D. Phụ huynh có con 6–18 tuổi (CTA: /quatang, /testdauvao, /lien-he)
 - [x] con mất gốc tiếng anh phải làm sao → con-mat-goc-tieng-anh (2026-12-04)
